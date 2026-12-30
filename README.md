@@ -241,3 +241,8 @@ A fifth advanced Cell Lab investigation models the G1/S, G2/M and spindle-assemb
 ## BioVerse 5.3 — Advanced neuroscience experiments
 
 The Neuroscience Lab now adds interactive neurotransmitter/receptor comparisons (glutamate, GABA, acetylcholine, dopamine and serotonin), a qualitative LTP/LTD-style plasticity experiment, excitatory/inhibitory temporal and spatial summation, an illustrative myelination/conduction comparison, and refractory-period explanations linked to the action-potential walkthrough. These are teaching models with explicit simplifications, not quantitative electrophysiology or clinical predictions.
+
+
+## BioVerse 5.4 — Neural circuits and sensory coding
+
+The Neuroscience Lab adds a Hill-style receptor occupancy explorer with EC₅₀ and efficacy controls, a small sensory/inhibitory/motor feed-forward circuit, and an exponential sensory adaptation experiment. These qualitative models teach saturation, inhibitory gating and adaptation; they are not fitted pharmacology, detailed network dynamics or predictions of real neural responses.
