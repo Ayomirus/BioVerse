@@ -656,6 +656,23 @@
           <div class="phys-homeostasis"><div><span>ILLUSTRATIVE HOMEOSTASIS INDEX</span><b id="phys-homeostasis">100/100</b></div><div class="phys-homeostasis-track"><i id="phys-homeostasis-bar"></i></div><p id="physiologyNarrative" aria-live="polite">At rest, cardiac output and ventilation are near baseline.</p></div>
         </div>
         <div class="physiology-concepts"><article><span>01 / CARDIOVASCULAR</span><h3>Move the blood</h3><p>The heart generates pressure to drive blood through pulmonary and systemic circuits. Cardiac output is heart rate multiplied by stroke volume.</p></article><article><span>02 / RESPIRATORY</span><h3>Exchange gases</h3><p>Ventilation moves air; diffusion across the alveolar-capillary membrane exchanges O₂ and CO₂. Blood transports these gases between lungs and tissues.</p></article><article><span>03 / RENAL</span><h3>Regulate the internal fluid</h3><p>Kidneys filter plasma and selectively reabsorb water and solutes. ADH increases collecting-duct water permeability when water conservation is needed.</p></article><article><span>04 / ENDOCRINE</span><h3>Coordinate with hormones</h3><p>Insulin and glucagon help regulate blood glucose. Hormones also coordinate fluid balance, metabolism, stress responses and longer-term adaptation.</p></article></div>
+        <div class="physiology-simulation renal-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">INTEGRATED EXPERIMENT / RENAL PHYSIOLOGY 003</span><h3>Follow filtration through the nephron</h3><p>Change filtration, plasma solute concentration, tubular reabsorption and ADH effect. Compare filtered load, excretion and modelled urine volume.</p></div></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="renalGFR">Glomerular filtration rate <output id="renalGFRValue">120 mL/min</output></label><input id="renalGFR" type="range" min="10" max="180" value="120"><small>Illustrative filtration rate</small></div>
+            <div class="phys-control"><label for="renalPlasma">Plasma solute concentration <output id="renalPlasmaValue">100 mg/dL</output></label><input id="renalPlasma" type="range" min="0" max="500" value="100"><small>Example freely filtered solute</small></div>
+            <div class="phys-control"><label for="renalSolute">Tubular solute reabsorption <output id="renalSoluteValue">99.0%</output></label><input id="renalSolute" type="range" min="0" max="100" step="0.5" value="99"><small>Fraction reclaimed from filtrate</small></div>
+            <div class="phys-control"><label for="renalWater">Baseline water reabsorption <output id="renalWaterValue">99.0%</output></label><input id="renalWater" type="range" min="90" max="99.9" step=".1" value="99"><small>Before the modelled ADH adjustment</small></div>
+            <div class="phys-control"><label for="renalADH">ADH effect <output id="renalADHValue">70%</output></label><input id="renalADH" type="range" min="0" max="100" value="70"><small>Collecting-duct water permeability effect</small></div>
+          </div>
+          <div class="physiology-output-grid renal-output-grid">
+            <div class="phys-output-group"><span>GLOMERULAR FILTRATION</span><div class="phys-output"><small>Filtered solute load</small><b id="renalFilteredLoad">—</b></div><div class="phys-output"><small>Filtered water volume</small><b id="renalFilteredWater">—</b></div></div>
+            <div class="phys-output-group"><span>TUBULAR HANDLING</span><div class="phys-output"><small>Solute excretion</small><b id="renalExcretion">—</b></div><div class="phys-output"><small>Fractional excretion</small><b id="renalFractional">—</b></div></div>
+            <div class="phys-output-group"><span>WATER BALANCE</span><div class="phys-output"><small>Modelled urine volume</small><b id="renalUrine">—</b></div><div class="phys-output"><small>Water reabsorption</small><b id="renalWaterBarLabel">ADH-adjusted</b></div></div>
+          </div>
+          <div class="phys-homeostasis renal-bars"><div><span>SOLUTE REABSORPTION</span><b id="renalReabsorbBarLabel"> </b></div><div class="phys-homeostasis-track"><i id="renalReabsorbBar"></i></div><div><span>WATER REABSORPTION</span></div><div class="phys-homeostasis-track"><i id="renalWaterBar"></i></div><div><span>FRACTIONAL EXCRETION</span></div><div class="phys-homeostasis-track"><i id="renalExcretionBar"></i></div><p id="renalInsight">The nephron filters plasma, then selectively reabsorbs water and solutes.</p></div>
+          <small class="cell-model-note">Simplified renal handling model. Filtered load = GFR × plasma concentration; excretion = filtered load minus modelled reabsorption. Water handling is an illustrative fraction with an ADH-associated adjustment. Real nephron physiology includes segment-specific transport, secretion, countercurrent multiplication, medullary gradients and autoregulation. This is not a kidney-function test or clinical estimate.</small>
+        </div>
       </div>
     </section>
     <section class="cosmos-section" id="cosmos-explorer">
@@ -892,5 +909,6 @@
   <script type="module" src="ecology-interactions-lab.js?v=2.2.0"></script>
   <script type="module" src="ecology-interactions-lab.js?v=2.2.0"></script>
   <script type="module" src="microbiology-biofilm-lab.js?v=4.0.0"></script>
+  <script type="module" src="physiology-renal-lab.js?v=6.3.0"></script>
 </body>
 </html>
