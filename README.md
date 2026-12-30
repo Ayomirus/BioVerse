@@ -365,3 +365,10 @@ This is a schematic teaching model with deliberately simplified selection gradie
 The Ecology Lab now includes a two-species interaction experiment. Learners can change the starting abundance of each species, intrinsic growth setting and a symmetric interaction coefficient. Positive values represent competition; negative values represent reciprocal facilitation. Population trajectories and final abundances update as the controls change.
 
 The model is a simplified Lotka–Volterra-style interaction system with logistic self-limitation. It omits asymmetric effects, explicit resource identities, spatial structure, environmental variation and species-specific calibration. Mutualisms in nature can be conditional, asymmetric or costly; the model is not a field prediction.
+
+
+## Ecology 2.2 — Interspecific interactions
+
+The Ecology Lab adds a two-species interaction experiment based on a symmetric Lotka–Volterra-style model. Learners can vary initial population sizes, intrinsic growth scale and the interaction coefficient. Positive coefficients model competition; negative coefficients model reciprocal facilitation. The display plots both population trajectories.
+
+This is a teaching abstraction, not a field forecast. It omits asymmetric effects, explicit resource identities, spatial structure, environmental variation and species-specific parameterisation. Facilitation is not assumed to be universally beneficial in nature, and competition does not always exclude one species.
