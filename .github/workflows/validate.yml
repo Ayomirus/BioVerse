@@ -2,7 +2,7 @@ name: Validate BioVerse
 
 on:
   push:
-    branches: ["main", "bioverse-2.3-mitochondrion-prototype"]
+    branches: ["main", "bioverse-2.3-mitochondrion-prototype", "bioverse-3.0-genetics-laboratory"]
   pull_request:
     branches: ["main"]
 
