@@ -118,3 +118,14 @@ A base-pairing check reinforces complementary pairing (A–T and G–C in DNA; A
 The Genetics Lab is an educational introduction. Its 3D geometry is schematic rather than atomic-resolution, and its Mendelian cross is deliberately simplified. Many real traits are polygenic, influenced by the environment, or inherited through more complex patterns. Probabilities describe expected proportions over many offspring, not guaranteed outcomes for an individual family.
 
 Android/WebGL testing is required before this development branch is considered release-ready.
+
+
+## BioVerse 3.1 — Sequence-driven DNA replication
+
+The Genetics Lab now includes a separate deterministic replication teaching engine in `replication-engine.js`. Learners can enter a parental DNA template (8–36 bases, written 3′→5′ from left to right) and step through helicase-mediated strand opening, single-strand-binding protein stabilisation, priming, continuous leading-strand synthesis, discontinuous lagging-strand synthesis as Okazaki fragments, RNA-primer replacement and ligation.
+
+The simulator derives complementary sequences from the entered template and exposes each stage through previous, next, complete and reset controls. It is a sequence-aware educational model, not a real-time kinetic simulation, a full replisome reconstruction or an atomic-resolution model. The displayed enzyme actions and timing are simplified; bacterial and eukaryotic replication use different enzyme complexes.
+
+The model follows the core principles that DNA polymerases extend a primer in the 5′→3′ direction, the leading strand is synthesised continuously, the lagging strand is synthesised in fragments, RNA primers are replaced, and ligase seals remaining nicks. Background references: [OpenStax, DNA Replication](https://openstax.org/books/concepts-biology/pages/9-2-dna-replication) and [NCBI Bookshelf, DNA Replication Mechanisms](https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/).
+
+The new simulator is isolated from the existing 3D renderer and inheritance calculator. Android browser/WebGL testing remains necessary before treating this development branch as fully release-ready.

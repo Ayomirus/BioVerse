@@ -1,3 +1,4 @@
+import { createReplicationSimulation } from "./replication-engine.js";
 // BioVerse 3.0 — interactive Genetics Laboratory
 // Educational 3D models are schematic, not atomic-resolution molecular structures.
 export function createGeneticsLab(THREE, mount) {
@@ -123,7 +124,54 @@ export function createGeneticsLab(THREE, mount) {
   canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(5,Math.min(10,zoom+e.deltaY*.006));},{passive:false});
   const resize=new ResizeObserver(()=>{const w=mount.clientWidth,h=mount.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});resize.observe(mount);
   function animate(){frame=requestAnimationFrame(animate);if(playing){processProgress=Math.min(1,processProgress+.0035);if(processProgress>=1){playing=false;if(play){play.textContent="↻ Replay animation";play.setAttribute("aria-pressed","false");}}if(mode==="dna")root.rotation.y+=.008;if(mode==="chromosome")chromosome.rotation.y+=.006;if(mode==="replication"){replication.rotation.y=Math.sin(frame*.018)*.12;helicase.position.y=-1.5+processProgress*2.7;dnaPolymerases.forEach((p,i)=>{p.position.y=-1.2+processProgress*2.2+(i===0?0:.12);});replicationBeads.forEach((m,i)=>{m.scale.setScalar(processProgress>(i/replicationBeads.length)?1:.12);});primers.forEach((m,i)=>m.visible=processProgress>.22+i*.04);fragments.forEach((m,i)=>m.visible=processProgress>.48+i*.08);}if(mode==="transcription"){rna.position.x=Math.sin(frame*.025)*.2;rnaPolymerase.position.y=-1.25+processProgress*2.2;rnaBases.forEach((m,i)=>{m.visible=processProgress>(i/rnaBases.length);});}if(mode==="translation"){peptide.position.y=Math.sin(frame*.03)*.12;aminoAcids.forEach((m,i)=>{m.visible=processProgress>(i/aminoAcids.length);});tRNAs.forEach((t,i)=>{t.position.y=.25+Math.sin(frame*.035+i*2.1)*.08;t.visible=processProgress>.15+i*.2&&processProgress<.88;});ribosomeSites.forEach((s,i)=>s.material.opacity=1);codonBeads.forEach((b,i)=>b.material.emissiveIntensity=processProgress>(i/9)?.9:.15);}updateProcessReadout();}root.rotation.x+=(rotX-root.rotation.x)*.08;root.rotation.y+=(rotY-root.rotation.y)*.08;camera.position.z+=(zoom-camera.position.z)*.08;camera.lookAt(0,0,0);renderer.render(scene,camera);}
+  function bindReplicationSimulator(){
+    const input=document.querySelector("#replicationSequence");
+    const start=document.querySelector("#replicationStart");
+    const previous=document.querySelector("#replicationPrevious");
+    const next=document.querySelector("#replicationNext");
+    const runAll=document.querySelector("#replicationRunAll");
+    const reset=document.querySelector("#replicationReset");
+    const stage=document.querySelector("#replicationStage");
+    const description=document.querySelector("#replicationDescription");
+    const counter=document.querySelector("#replicationCounter");
+    const progress=document.querySelector("#replicationProgress");
+    const parental=document.querySelector("#replicationParental");
+    const leading=document.querySelector("#replicationLeading");
+    const lagging=document.querySelector("#replicationLagging");
+    const machinery=document.querySelector("#replicationMachinery");
+    const products=document.querySelector("#replicationProducts");
+    if(!input||!start||!next||!stage)return;
+    let simulation;
+    const render=(state)=>{
+      const step=simulation.getStep()+1,total=simulation.totalSteps;
+      stage.textContent=state.stage;
+      description.textContent=state.detail;
+      counter.textContent="STEP "+step+" / "+total;
+      progress.style.width=(step/total*100)+"%";
+      parental.textContent="3′ "+state.templateTop+" 5′\n5′ "+state.templateBottom+" 3′";
+      const leadingSequence=state.leadingPrimer+state.leadingNew;
+      leading.textContent=leadingSequence?"5′ "+leadingSequence+" 3′":"5′ — 3′";
+      lagging.textContent=state.laggingFragments.length?state.laggingFragments.map((fragment,i)=>(i+1)+". "+(fragment.primer+fragment.dna)+(fragment.joined?"  ✓ sealed":"")).join("\n"):"No fragments synthesised yet.";
+      machinery.textContent="Topoisomerase: "+(state.topoisomeraseRelaxed?"relaxed":"waiting")+" · Helicase: "+(state.opened===state.templateTop.length?"fork opened":"unwinding "+state.opened+"/"+state.templateTop.length)+" · SSB proteins: "+(state.ssbBound?"bound":"waiting")+" · Primase: "+(state.leadingPrimer?"active":"waiting")+" · DNA polymerase: "+(leadingSequence.length>state.leadingPrimer.length?"extending":"waiting")+" · Primer replacement: "+(state.primersReplaced?"complete":"pending")+" · Ligase: "+(state.ligated?"sealed":"pending");
+      products.textContent=state.ligated?"Daughter A:\n3′ "+state.templateTop+" 5′\n5′ "+leadingSequence+" 3′\n\nDaughter B:\n5′ "+state.templateBottom+" 3′\n3′ "+state.templateTop+" 5′":"Products appear when replication is complete.";
+      previous.disabled=step===1;
+      next.disabled=step===total;
+      runAll.disabled=step===total;
+    };
+    const load=()=>{
+      try{simulation=createReplicationSimulation(input.value);input.setAttribute("aria-invalid","false");render(simulation.getState());}
+      catch(error){simulation=null;input.setAttribute("aria-invalid","true");stage.textContent="Sequence not accepted";description.textContent=error.message;counter.textContent="CHECK INPUT";progress.style.width="0%";leading.textContent="5′ — 3′";lagging.textContent="No fragments synthesised yet.";products.textContent="Products appear when replication is complete.";previous.disabled=true;next.disabled=true;runAll.disabled=true;}
+    };
+    start.addEventListener("click",()=>{load();if(simulation)setMode("replication");});
+    next.addEventListener("click",()=>{if(simulation)render(simulation.next());});
+    previous?.addEventListener("click",()=>{if(simulation)render(simulation.previous());});
+    runAll?.addEventListener("click",()=>{if(simulation)render(simulation.runAll());});
+    reset?.addEventListener("click",()=>{if(simulation){input.value=simulation.template;render(simulation.reset());}});
+    input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();load();setMode("replication");}});
+    load();
+  }
   setMode("dna");animate();
+  bindReplicationSimulator();
   mount.dataset.state="ready";
   return {setMode,dispose(){cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();}};
 }

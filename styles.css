@@ -131,3 +131,29 @@
   .base-feedback,.inheritance-result{font-size:12px;line-height:1.6}
   .inheritance-caveat{font-size:11px;line-height:1.6}
 }
+
+/* BioVerse 3.1 — sequence-driven DNA replication simulator */
+.replication-simulator{margin-top:20px;padding:18px;border:1px solid rgba(84,230,237,.22);border-radius:7px;background:linear-gradient(145deg,rgba(12,27,43,.9),rgba(8,15,27,.94))}
+.replication-simulator-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.replication-simulator-heading h3{font:500 19px var(--display);margin:8px 0}
+.replication-simulator-heading p{max-width:560px;color:#91a4b8;font-size:11px;line-height:1.65;margin:0}
+.replication-engine-tag{flex:0 0 auto;padding:6px 8px;border:1px solid rgba(84,230,237,.25);border-radius:4px;color:var(--cyan);font:8px var(--display);letter-spacing:.7px}
+.replication-sequence-label{display:block;margin-top:18px;color:#8fa7bd;font:9px var(--display);letter-spacing:.7px}
+.replication-sequence-row{display:flex;gap:8px;margin-top:7px}
+.replication-sequence-row input{min-width:0;flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:#071321;color:#d6f4f0;font:600 13px ui-monospace,monospace;letter-spacing:1.5px}
+.replication-sequence-row input[aria-invalid="true"]{border-color:#f27c9a}
+.replication-hint{display:block;margin-top:6px;color:#71869c;font-size:9px}
+.replication-controls{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.replication-controls button:disabled{opacity:.35;cursor:not-allowed}
+.replication-progress-row{display:flex;align-items:center;gap:12px;color:var(--cyan);font:8px var(--display);letter-spacing:.6px}
+.replication-progress-track{height:4px;flex:1;overflow:hidden;border-radius:8px;background:rgba(116,145,172,.2)}
+.replication-progress-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .2s}
+.replication-readout{margin-top:13px;padding:13px;border-left:2px solid var(--cyan);background:rgba(42,111,139,.09)}
+.replication-readout b{font:500 13px var(--display);color:#d6f4f0}
+.replication-readout p{margin:6px 0 0;color:#a0b4c7;font-size:11px;line-height:1.65}
+.replication-strands{display:grid;gap:8px;margin-top:12px}
+.replication-strands>div{padding:10px 11px;border:1px solid rgba(110,172,213,.13);border-radius:4px;background:rgba(5,13,24,.55)}
+.replication-strands b{display:block;margin-bottom:6px;color:#89a5bc;font:8px var(--display);letter-spacing:.6px;text-transform:uppercase}
+.replication-strands code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:#bcecf0;font:10px/1.65 ui-monospace,monospace}
+.replication-model-note{margin:12px 0 0;color:#71869c;font-size:9px;line-height:1.6}
+@media(max-width:600px){.replication-simulator{padding:13px;margin-top:15px}.replication-simulator-heading{display:block}.replication-engine-tag{display:inline-block;margin-top:10px}.replication-simulator-heading h3{font-size:17px}.replication-simulator-heading p{font-size:12px}.replication-sequence-row{flex-direction:column}.replication-sequence-row input{width:100%;box-sizing:border-box;font-size:14px}.replication-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.replication-controls button{min-height:40px;font-size:10px}.replication-strands code{font-size:10px}}
