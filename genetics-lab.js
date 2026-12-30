@@ -2,10 +2,11 @@
 // Educational 3D models are schematic, not atomic-resolution molecular structures.
 export function createGeneticsLab(THREE, mount) {
   if (!mount) return null;
+  const compactScreen = window.matchMedia("(max-width: 700px)").matches;
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"default"}); }
+  try { renderer = new THREE.WebGLRenderer({antialias:!compactScreen,alpha:true,powerPreference:compactScreen?"low-power":"default"}); }
   catch (error) { mount.dataset.state="fallback"; return null; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,compactScreen?1.25:1.5));
   renderer.setSize(mount.clientWidth,mount.clientHeight);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
