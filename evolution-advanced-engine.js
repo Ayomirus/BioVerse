@@ -40,3 +40,22 @@ export function simulatePopulationDivergence(options={}){
  const last=history[history.length-1];
  return {populationSize:N,generations,initialA:start,selection:s,final:{...last,divergencePercent:last.divergence*100},history,note:"Two finite diploid populations are modelled as isolated and exposed to opposite allele-favouring selection. The divergence score is absolute allele-frequency difference, not a biological species test. Reproductive isolation, ecology, behaviour, polygenic architecture and gene flow after secondary contact are not modelled. Divergence alone does not prove speciation."};
 }
+
+/** BioVerse Evolution 4.3 — quantitative-trait selection teaching model. */
+function evoClamp(v,a,b,d){return Math.max(a,Math.min(b,Number.isFinite(Number(v))?Number(v):d));}
+function evoRng(seed){let s=(Number(seed)||2027)>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+export function simulateQuantitativeSelection(options={}){
+ const N=Math.round(evoClamp(options.populationSize,50,1500,400)),steps=Math.round(evoClamp(options.generations,1,100,35)),mode=["directional","stabilizing","disruptive"].includes(options.mode)?options.mode:"directional",strength=evoClamp(options.selectionStrength,0,100,65)/100,optimum=evoClamp(options.optimum,-3,3,1),mutation=evoClamp(options.mutationSd,.01,.8,.12),rng=evoRng(options.seed);
+ const normal=()=>{const u=Math.max(1e-12,rng()),v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+ let traits=Array.from({length:N},()=>normal()),history=[];
+ const stats=()=>{const mean=traits.reduce((a,b)=>a+b,0)/N,variance=traits.reduce((a,b)=>a+(b-mean)**2,0)/N;return {mean:Number(mean.toFixed(4)),sd:Number(Math.sqrt(variance).toFixed(4)),min:Number(Math.min(...traits).toFixed(3)),max:Number(Math.max(...traits).toFixed(3))};};
+ const histogram=()=>{const bins=Array(16).fill(0);for(const x of traits){const i=Math.max(0,Math.min(15,Math.floor((x+4)/.5)));bins[i]++;}return bins;};
+ history.push({generation:0,...stats()});
+ for(let g=1;g<=steps;g++){
+  const weights=traits.map(x=>{let fit;if(mode==="directional")fit=Math.exp(-.5*((x-optimum)/1.15)**2);else if(mode==="stabilizing")fit=Math.exp(-.5*(x/.75)**2);else fit=.2+.8*(1-Math.exp(-.5*((Math.abs(x)-1.7)/.55)**2));return 1-strength*(1-fit);});
+  const total=weights.reduce((a,b)=>a+b,0),next=[];
+  for(let i=0;i<N;i++){let pick=rng()*total,j=0;while(j<weights.length-1&&pick>=weights[j]){pick-=weights[j];j++;}next.push(traits[j]+normal()*mutation);}
+  traits=next;history.push({generation:g,...stats()});
+ }
+ return {mode,populationSize:N,generations:steps,selectionStrength:strength,optimum,mutationSd:mutation,final:stats(),history,histogram:histogram(),note:"A single quantitative trait is represented by continuous values. Selection changes reproductive contribution according to an illustrative fitness curve; offspring inherit a sampled parental value plus normally distributed variation. It omits genetic architecture, multiple loci, dominance, linkage, environment-by-genotype interactions, demography and real trait-specific fitness data. Distributions are conceptual, not empirical."};
+}
