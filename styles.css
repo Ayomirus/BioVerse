@@ -293,3 +293,6 @@
 .neuroscience-experiment-card>.lab-tool-button{min-height:40px}
 @media(max-width:850px){.neuroscience-heading{grid-template-columns:1fr;gap:14px}.neuroscience-experiment-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.neuroscience-section{padding:65px 0}.neuroscience-heading h2{font-size:38px}.neuron-model-card{padding:12px}.neuron-model{height:270px}.neuron-model-controls>span{width:100%;margin:3px 0 0}.neuroscience-experiment-card{padding:15px}.neuroscience-experiment-card>p{min-height:0;font-size:12px}.action-potential-readout p{font-size:12px}}
+
+.neuron-fallback{height:100%;min-height:220px;display:grid;align-content:center;justify-items:center;gap:16px;padding:25px;text-align:center;color:#b9d4e5}
+.neuron-fallback b{font:500 18px var(--display);color:#d8e8f5}.neuron-fallback span{color:#74ddd0;font:500 12px/1.8 var(--display)}.neuron-fallback small{color:#8194aa;font-size:10px;line-height:1.6}
