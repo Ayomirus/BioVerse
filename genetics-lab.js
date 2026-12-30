@@ -26,7 +26,7 @@ export function createGeneticsLab(THREE, mount) {
   const blue=mat(0x55c9ed,0x0b4259),violet=mat(0xb28aff,0x3c1d6c),aMat=mat(0x5ee4c1,0x124d3e),tMat=mat(0xf3c36d,0x69451a),gMat=mat(0x78a8ff,0x203e79),cMat=mat(0xf18cbd,0x642344),rnaMat=mat(0xffc36f,0x75420e);
   const spheres=[];
   function strand(points,material,r=.035){const curve=new THREE.CatmullRomCurve3(points);const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(40,points.length*3),r,8,false),material);dnaModel.add(mesh);return mesh;}
-  function bead(pos,material,r=.055){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);m.position.copy(pos);root.add(m);spheres.push(m);return m;}
+  function bead(pos,material,r=.055){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);m.position.copy(pos);dnaModel.add(m);spheres.push(m);return m;}
   const basePairs=[];
   for(let i=0;i<=64;i++){
     const y=(i/64-.5)*4.8,theta=i/64*Math.PI*5.5;
