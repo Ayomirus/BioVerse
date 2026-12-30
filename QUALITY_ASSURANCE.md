@@ -98,3 +98,10 @@ Automated tests cover motor-nerve thresholding, calcium-dependent ACh release, r
 Automated tests cover all-or-none threshold behaviour, absolute and relative refractory states, myelinated versus unmyelinated conduction estimates, and input/output bounds. The model is a qualitative teaching abstraction, not a Hodgkin–Huxley or cable-equation simulation.
 
 Manual acceptance: vary stimulus below and above threshold; set the interval below 1 ms, between 1 and 4 ms, and above 4 ms; compare myelinated and unmyelinated modes; verify the threshold, firing state and conduction estimate update without horizontal overflow on Android.
+
+
+## Neuroscience 5.8 coverage
+
+Automated tests cover excitatory spatial summation, frequency-dependent temporal summation, inhibitory opposition, postsynaptic threshold behaviour and input/voltage bounds. The model is intentionally linear and qualitative, not a multicompartment simulation.
+
+Manual acceptance: vary excitatory and inhibitory inputs independently, raise frequency to observe temporal summation, confirm threshold state updates, and check the card on a narrow mobile viewport.
