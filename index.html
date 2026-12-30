@@ -213,6 +213,33 @@
       </div>
     </section>
 
+    <section class="molecular-suite section-wrap" id="gene-expression-lab">
+      <div class="molecular-suite-heading"><div class="eyebrow">MOLECULAR PROCESS ENGINE / 002–004</div><h3>From DNA sequence to <span class="gradient-text">protein.</span></h3><p>Run transcription, decode an mRNA sequence with the genetic code, and explore how coding mutations can change a protein.</p></div>
+      <div class="molecular-grid">
+        <article class="molecular-card">
+          <span class="molecular-kicker">EXPERIMENT 002</span><h4>DNA transcription</h4><p>Enter the coding DNA strand in its 5′→3′ direction. The model generates the corresponding RNA sequence.</p>
+          <label for="transcriptionDNA">CODING DNA (5′→3′)</label><input id="transcriptionDNA" value="ATGGCTTTTGAATAG" maxlength="300" spellcheck="false" autocapitalize="characters">
+          <button class="lab-tool-button" id="runTranscription" type="button">Transcribe DNA → RNA</button>
+          <div class="molecular-result"><b>mRNA (5′→3′)</b><code id="transcriptionRNA">AUGGCUUUUGAAUAG</code><p id="transcriptionDetail" aria-live="polite">RNA polymerase makes RNA complementary to the template strand. The RNA matches the coding strand except U replaces T.</p></div>
+          <ol class="molecular-steps" id="transcriptionSteps"><li>Promoter recognition</li><li>Local DNA unwinding</li><li>RNA chain elongation</li><li>Termination</li><li>Eukaryotic RNA processing (overview)</li></ol>
+        </article>
+        <article class="molecular-card">
+          <span class="molecular-kicker">EXPERIMENT 003</span><h4>Ribosome translation</h4><p>Translate an mRNA sequence. Watch the codons map to amino acids until a stop codon or the sequence ends.</p>
+          <label for="translationRNA">mRNA (5′→3′)</label><input id="translationRNA" value="AUGGCUUUUGAAUAG" maxlength="300" spellcheck="false" autocapitalize="characters">
+          <button class="lab-tool-button" id="runTranslation" type="button">Translate mRNA</button>
+          <div class="molecular-result"><b>Codon-by-codon decoding</b><div id="translationCodons" class="codon-output">AUG → Met · GCU → Ala · UUU → Phe · GAA → Glu · UAG → STOP</div><b>Polypeptide</b><code id="translationProtein">Met–Ala–Phe–Glu</code><p id="translationDetail" aria-live="polite">The ribosome reads mRNA 5′→3′; tRNAs pair anticodons with codons and deliver amino acids.</p></div>
+          <p class="molecular-note">The model uses the standard genetic code and a simplified single reading frame. It does not simulate real-time ribosome kinetics or every initiation factor.</p>
+        </article>
+        <article class="molecular-card mutation-card">
+          <span class="molecular-kicker">EXPERIMENT 004</span><h4>Mutation consequences</h4><p>Change a coding DNA sequence and compare the resulting translated products.</p>
+          <label for="mutationDNA">CODING DNA (5′→3′)</label><input id="mutationDNA" value="ATGGCTTTTGAATAG" maxlength="300" spellcheck="false" autocapitalize="characters">
+          <div class="mutation-controls"><label for="mutationKind">MUTATION TYPE</label><select id="mutationKind"><option value="substitution">Substitution</option><option value="insertion">Insertion</option><option value="deletion">Deletion</option></select><label for="mutationPosition">POSITION (1-based)</label><input id="mutationPosition" type="number" min="1" value="7"><label for="mutationBase">BASE (A/C/G/T)</label><select id="mutationBase"><option>A</option><option>C</option><option>G</option><option>T</option></select></div>
+          <button class="lab-tool-button" id="runMutation" type="button">Compare mutation</button>
+          <div class="molecular-result"><b>Altered coding DNA</b><code id="mutationOutput">ATGGCTTTTGAATAG</code><b>Protein consequence</b><p id="mutationEffect" aria-live="polite">Select a mutation and compare the translated sequence.</p><div class="mutation-proteins"><span>Original</span><code id="mutationBefore">Met–Ala–Phe–Glu</code><span>Mutated</span><code id="mutationAfter">Met–Ala–Phe–Glu</code></div></div>
+          <p class="molecular-note">A mutation's effect depends on its location, reading frame, codon and biological context. This teaching model focuses on coding-sequence consequences.</p>
+        </article>
+      </div>
+    </section>
     <section class="article-section section-wrap" id="articles">
       <div class="section-heading"><div><div class="eyebrow">SCIENCE, MADE CLEAR</div><h2>Big ideas. <span class="gradient-text">Clear thinking.</span></h2></div><p>Start with the core idea, then follow the evidence.</p></div>
       <div class="article-list">
