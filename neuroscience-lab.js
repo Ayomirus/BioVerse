@@ -113,7 +113,7 @@ import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynap
   const updateConduction=()=>{const r=estimateConduction({diameter:Number($("#neuroAxonDiameter").value),myelinated:$("#neuroMyelinated").checked});$("#neuroAxonDiameterValue").textContent=r.diameter.toFixed(1)+" μm";$("#neuroConductionVelocity").textContent=r.relativeVelocity+" relative units";$("#neuroConductionDetail").textContent="Estimated travel time across 1 m: "+r.travelTimeMs.toFixed(1)+" ms. "+r.note;};
   $("#neuroAxonDiameter")?.addEventListener("input",updateConduction);$("#neuroMyelinated")?.addEventListener("change",updateConduction);updateConduction();
   const updateRefractory=()=>{const r=getRefractoryState(phase);$("#neuroRefractoryState").textContent=r.state;$("#neuroRefractoryDetail").textContent=r.explanation;};
-  const originalRenderPhase=renderPhase;renderPhase=()=>{originalRenderPhase();updateRefractory();};renderPhase();
+  ["#actionPotentialNext","#actionPotentialPrevious","#actionPotentialReset"].forEach(id=>$(id)?.addEventListener("click",updateRefractory));updateRefractory();
 
   $("#synapseStimulus")?.addEventListener("input",event=>{$("#synapseStimulusValue").textContent=event.target.value+"%";});
   $("#runSynapse")?.addEventListener("click",()=>{
