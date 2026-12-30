@@ -514,3 +514,6 @@
 
 /* Evolution 4.7 — coevolution trait trajectories */
 .evolution-coevolution-card{grid-column:1/-1}.evolution-coevolution-card #evoCoChart{width:100%;height:auto;overflow:visible}.evolution-coevolution-card #evoCoChart polyline{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.evolution-coevolution-card .evo-co-defense{stroke:#65d9c0}.evolution-coevolution-card .evo-co-offense{stroke:#d6a1ff}.evo-co-key-defense,.evo-co-key-offense{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.evo-co-key-defense{background:#65d9c0}.evo-co-key-offense{background:#d6a1ff}
+
+/* Ecology 2.2 — competition and mutualism */
+.eco-interactions-card{margin-top:18px}.eco-interactions-card #ecoInteractChart{width:100%;height:auto}.eco-interactions-card #ecoInteractChart polyline{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.eco-interact-a{stroke:#65d9a6}.eco-interact-b{stroke:#d6a1ff}.eco-interact-key-a,.eco-interact-key-b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.eco-interact-key-a{background:#65d9a6}.eco-interact-key-b{background:#d6a1ff}
