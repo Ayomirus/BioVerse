@@ -271,3 +271,10 @@ Both are dimensionless conceptual models, not pharmacology, electrophysiology, m
 The Neuroscience Lab adds an interactive axonal-excitability experiment. Learners can vary stimulus strength and the interval after a previous impulse to distinguish threshold, all-or-none action-potential firing, absolute refractoriness and relative refractoriness. A myelination control compares an illustrative saltatory-conduction estimate with continuous conduction and reports a relative travel-time estimate.
 
 The model explicitly does not claim to implement the Hodgkin–Huxley equations: it does not solve voltage-dependent sodium and potassium gating kinetics or the cable equation. Threshold shifts, refractory windows, conduction speeds and geometry are simplified teaching values, not measured physiology. The experiment is intended to explain qualitative relationships, not predict nerve conduction in a person.
+
+
+## BioVerse 5.8 — Synaptic integration
+
+Experiment 016 combines excitatory postsynaptic potentials (EPSPs) and inhibitory postsynaptic potentials (IPSPs). Learners vary the number of simultaneous inputs to explore spatial summation and input frequency to explore temporal summation, then observe a modelled membrane potential relative to firing threshold.
+
+This is a linear, dimensionless teaching model, not a compartmental neuron simulation. Its EPSP/IPSP increments and temporal gain are illustrative. Real integration depends on synaptic conductances, reversal potentials, dendritic geometry, membrane time constants and nonlinear channel activity. The experiment does not predict a real neuron's firing behaviour.
