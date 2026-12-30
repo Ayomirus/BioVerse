@@ -420,3 +420,16 @@
 .neuro-circuit b.active{color:#77e4ca;border-color:#54c9ad;background:rgba(84,201,173,.12);box-shadow:0 0 14px rgba(84,201,173,.12)}
 .neuro-circuit span{font-size:8px;color:#9eb1c0}.neuro-circuit>i{font-style:normal;color:#62798d;font-size:13px}
 @media(max-width:420px){.neuro-circuit{gap:2px;padding:9px 4px}.neuro-circuit b{font-size:7px}.neuro-circuit span{font-size:7px}}
+
+
+/* BioVerse 5.5 — spinal reflex and motor-unit recruitment */
+.neuro-reflex-path{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:16px 0;padding:12px 7px;border:1px solid var(--line);border-radius:8px;background:#0a1422}
+.neuro-reflex-path b{flex:1;min-width:0;padding:10px 3px;text-align:center;border:1px solid #34475b;border-radius:5px;color:#758ca0;font-size:8px;letter-spacing:.35px}
+.neuro-reflex-path b.active{color:#77e4ca;border-color:#54c9ad;background:rgba(84,201,173,.12);box-shadow:0 0 14px rgba(84,201,173,.12)}
+.neuro-reflex-path i{font-style:normal;color:#62798d;font-size:12px}
+.neuro-motor-units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.neuro-motor-units>div{display:grid;gap:6px;min-width:0;text-align:center;padding:12px 5px;border:1px solid var(--line);border-radius:7px;background:#0a1422}
+.neuro-motor-units b{font:600 10px var(--display);color:#758ca0;padding:9px 2px;border:1px solid #34475b;border-radius:5px}
+.neuro-motor-units b.active{color:#77e4ca;border-color:#54c9ad;background:rgba(84,201,173,.12);box-shadow:0 0 14px rgba(84,201,173,.12)}
+.neuro-motor-units span{font-size:8px;color:#9eb1c0}
+@media(max-width:420px){.neuro-reflex-path{gap:2px;padding:8px 3px}.neuro-reflex-path b{font-size:6px;letter-spacing:0}.neuro-reflex-path i{font-size:9px}.neuro-motor-units{gap:5px}.neuro-motor-units>div{padding:8px 3px}.neuro-motor-units span{font-size:7px}}
