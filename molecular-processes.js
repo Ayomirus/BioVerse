@@ -8,13 +8,13 @@ CUU:"Leu",CUC:"Leu",CUA:"Leu",CUG:"Leu",CCU:"Pro",CCC:"Pro",CCA:"Pro",CCG:"Pro",
 AUU:"Ile",AUC:"Ile",AUA:"Ile",AUG:"Met",ACU:"Thr",ACC:"Thr",ACA:"Thr",ACG:"Thr",AAU:"Asn",AAC:"Asn",AAA:"Lys",AAG:"Lys",AGU:"Ser",AGC:"Ser",AGA:"Arg",AGG:"Arg",
 GUU:"Val",GUC:"Val",GUA:"Val",GUG:"Val",GCU:"Ala",GCC:"Ala",GCA:"Ala",GCG:"Ala",GAU:"Asp",GAC:"Asp",GAA:"Glu",GAG:"Glu",GGU:"Gly",GGC:"Gly",GGA:"Gly",GGG:"Gly"
 };
-const clean=(s,min=3,max=300)=>{const v=String(s||"").toUpperCase().replace(/\\s+/g,"");if(v.length<min||v.length>max||!/^[ACGT]+$/.test(v))throw Error(`Enter ${min}–${max} DNA bases using A, C, G and T only.`);return v;};
+const clean=(s,min=3,max=300)=>{const v=String(s||"").toUpperCase().replace(/\s+/g,"");if(v.length<min||v.length>max||!/^[ACGT]+$/.test(v))throw Error(`Enter ${min}–${max} DNA bases using A, C, G and T only.`);return v;};
 export function transcribeCodingDNA(input){
  const dna=clean(input,3,300),rna=dna.replace(/T/g,"U");
  return {codingDNA:dna,mRNA:rna,templateDNA:[...dna].map(b=>({A:"T",T:"A",C:"G",G:"C"})[b]).join(""),steps:[{name:"Promoter recognition",detail:"RNA polymerase and transcription factors recognise regulatory DNA. This teaching sequence begins at the supplied transcribed region."},{name:"Local DNA unwinding",detail:"A short transcription bubble exposes the template strand; the DNA is not unwound along its entire length."},{name:"RNA chain elongation",detail:"RNA polymerase reads the template 3′→5′ and synthesises RNA 5′→3′ using complementary ribonucleotides."},{name:"Termination",detail:"RNA synthesis ends when the relevant termination pathway is reached. The exact mechanism differs among organisms."},{name:"RNA processing",detail:"For a eukaryotic pre-mRNA, a 5′ cap, intron splicing and a 3′ poly(A) tail are typical. This short model does not infer intron positions."}]};
 }
 export function translateRNA(input){
- const rna=String(input||"").toUpperCase().replace(/\\s+/g,"");
+ const rna=String(input||"").toUpperCase().replace(/\s+/g,"");
  if(rna.length<3||rna.length>300||!RNA.test(rna))throw Error("Enter 3–300 RNA bases using A, C, G and U only.");
  const codons=[];let start=-1;
  for(let i=0;i+2<rna.length;i+=1){if(rna.slice(i,i+3)==="AUG"){start=i;break;}}
