@@ -40,3 +40,13 @@ export function calculatePhysiology(input={}) {
     })
   });
 }
+
+/** Physiology 6.3 — simplified renal filtration and tubular handling calculator. */
+export function calculateRenalHandling({gfr=120,plasmaConcentration=100,soluteReabsorption=99,waterReabsorption=99,adhEffect=70}={}){
+ const clamp=(v,a,b,d)=>Math.max(a,Math.min(b,Number.isFinite(Number(v))?Number(v):d));
+ const filtration=clamp(gfr,10,180,120),concentration=clamp(plasmaConcentration,0,500,100),soluteFraction=clamp(soluteReabsorption,0,100,99)/100,waterFraction=clamp(waterReabsorption,0,100,99)/100,adh=clamp(adhEffect,0,100,70)/100;
+ const filteredLoad=filtration*concentration/100,excretion=filteredLoad*(1-soluteFraction),fractionalExcretion=filteredLoad>0?excretion/filteredLoad*100:0;
+ const baselineWaterFlow=filtration*1440/1000,adjustedWaterFraction=clamp(waterFraction+adh*.009,0,.999,waterFraction),urineFlow=baselineWaterFlow*(1-adjustedWaterFraction);
+ const plasmaWaterVolume=filtration*1440/1000;
+ return {gfr:filtration,plasmaConcentration:concentration,soluteReabsorption:soluteFraction*100,waterReabsorption:adjustedWaterFraction*100,adhEffect:adh*100,filteredLoad:+filteredLoad.toFixed(2),excretion:+excretion.toFixed(2),fractionalExcretion:+fractionalExcretion.toFixed(2),urineFlow:+urineFlow.toFixed(2),filteredWaterVolume:+plasmaWaterVolume.toFixed(1),note:"Simplified renal handling model. Filtered load equals GFR × plasma concentration; excretion is filtered load minus modelled tubular reabsorption. Water handling is an illustrative independent fraction with an ADH-associated adjustment. Real nephron physiology includes segment-specific transport, secretion, countercurrent multiplication, medullary gradients, hormonal interactions and autoregulation. This is not a kidney-function test or clinical estimate."};
+}
