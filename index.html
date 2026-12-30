@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=14.9.0">
+  <link rel="stylesheet" href="styles.css?v=15.0.0">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -676,6 +676,25 @@
         </div>
       </div>
     </section>
+    <div class="physiology-simulation acidbase-simulation" id="acid-base-lab">
+      <div class="physiology-sim-heading"><div><span class="molecular-kicker">INTEGRATED EXPERIMENT / ACID–BASE PHYSIOLOGY 004</span><h3>Balance the blood pH</h3><p>Adjust bicarbonate, carbon dioxide and electrolytes. Explore the Henderson–Hasselbalch relationship, anion gap and expected compensation.</p></div></div>
+      <div class="physiology-controls">
+        <div class="phys-control"><label for="abSodium">Sodium <output id="abSodiumValue">140 mmol/L</output></label><input id="abSodium" type="range" min="120" max="160" value="140"><small>Plasma sodium concentration</small></div>
+        <div class="phys-control"><label for="abChloride">Chloride <output id="abChlorideValue">104 mmol/L</output></label><input id="abChloride" type="range" min="70" max="130" value="104"><small>Plasma chloride concentration</small></div>
+        <div class="phys-control"><label for="abBicarbonate">Bicarbonate <output id="abBicarbonateValue">24 mmol/L</output></label><input id="abBicarbonate" type="range" min="5" max="45" value="24"><small>Main extracellular buffer base</small></div>
+        <div class="phys-control"><label for="abCO2">Arterial CO₂ (PaCO₂) <output id="abCO2Value">40 mmHg</output></label><input id="abCO2" type="range" min="10" max="100" value="40"><small>Respiratory component</small></div>
+        <div class="phys-control"><label for="abCompensation">Respiratory disturbance duration</label><select id="abCompensation"><option value="acute">Acute</option><option value="chronic">Chronic</option></select><small>Changes expected renal compensation in respiratory disorders</small></div>
+      </div>
+      <div class="acidbase-results">
+        <div class="acidbase-ph-card"><span>CALCULATED pH</span><b id="abPH">7.400</b><strong id="abState">near-normal pH</strong><div class="acidbase-ph-track"><i id="abPHTrack"></i></div><small>Teaching reference: 7.35–7.45</small></div>
+        <div class="physiology-output-grid">
+          <div class="phys-output-group"><span>PRIMARY INTERPRETATION</span><div class="phys-output"><small>Pattern</small><b id="abPrimary">—</b></div><div class="phys-output"><small>Anion gap</small><b id="abGap">—</b></div><div class="phys-output"><small>Gap context</small><b id="abGapStatus">—</b></div></div>
+          <div class="phys-output-group"><span>COMPENSATION CHECK</span><div class="phys-output"><small>Expected compensatory value</small><b id="abExpected">—</b></div><div class="phys-output"><small>Measured vs expected</small><b id="abCompStatus">—</b></div></div>
+        </div>
+      </div>
+      <p class="acidbase-insight" id="abInsight" aria-live="polite">Adjust bicarbonate and PaCO₂ to explore the two major components of acid–base balance.</p>
+      <small class="cell-model-note">Educational calculation only. pH uses Henderson–Hasselbalch: 6.1 + log₁₀([HCO₃⁻]/(0.03 × PaCO₂)). Compensation formulas are simplified clinical teaching rules. Anion gap is not albumin-corrected and reference intervals vary by laboratory. This is not a diagnostic or treatment tool.</small>
+    </div>
     <section class="cosmos-section" id="cosmos-explorer">
       <div class="section-wrap">
         <div class="cosmos-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / COSMOS 007</div><h2>Explore our <span class="gradient-text">solar system.</span></h2><p>Travel through the planetary neighbourhood, compare worlds and advance model time to see how orbital periods differ.</p></div><div class="cosmos-principle"><b>Gravity shapes planetary motion.</b><span>Planets orbit the Sun because its gravity and their forward motion combine to produce curved trajectories.</span></div></div>
@@ -910,5 +929,6 @@
   <script type="module" src="ecology-interactions-lab.js?v=2.2.0"></script>
   <script type="module" src="microbiology-biofilm-lab.js?v=4.0.0"></script>
   <script type="module" src="physiology-renal-lab.js?v=6.4.0"></script>
+  <script type="module" src="physiology-acidbase-lab.js?v=6.5.0"></script>
 </body>
 </html>
