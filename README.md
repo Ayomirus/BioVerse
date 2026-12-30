@@ -237,3 +237,7 @@ The Cell Lab includes guided teaching experiments for mitosis and meiosis, prote
 ## Cell-cycle checkpoints
 
 A fifth advanced Cell Lab investigation models the G1/S, G2/M and spindle-assembly checkpoints. Users can vary nutrient and growth-factor conditions, DNA damage, replication completion and chromosome attachment to explore why progression may pause. This is a qualitative teaching model, not a quantitative cell-fate predictor.
+
+## BioVerse 5.3 — Advanced neuroscience experiments
+
+The Neuroscience Lab now adds interactive neurotransmitter/receptor comparisons (glutamate, GABA, acetylcholine, dopamine and serotonin), a qualitative LTP/LTD-style plasticity experiment, excitatory/inhibitory temporal and spatial summation, an illustrative myelination/conduction comparison, and refractory-period explanations linked to the action-potential walkthrough. These are teaching models with explicit simplifications, not quantitative electrophysiology or clinical predictions.
