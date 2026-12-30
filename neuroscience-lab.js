@@ -1,5 +1,5 @@
 /* BioVerse 5.3 — interactive neuron, action potential and synapse models */
-import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynapse, describeTransmitter, calculateSummation, simulatePlasticity, estimateConduction, getRefractoryState, modelTransmitterClearance, simulateReceptorActivation, simulateNeuralCircuit, simulateSensoryAdaptation, simulateStretchReflex, simulateMotorRecruitment, simulateNeuromuscularJunction, simulateExcitationContraction } from "./neuroscience-engine.js";
+import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynapse, describeTransmitter, calculateSummation, simulatePlasticity, estimateConduction, getRefractoryState, modelTransmitterClearance, simulateReceptorActivation, simulateNeuralCircuit, simulateSensoryAdaptation, simulateStretchReflex, simulateMotorRecruitment, simulateNeuromuscularJunction, simulateExcitationContraction, simulateAxonExcitability } from "./neuroscience-engine.js";
 (async () => {
   "use strict";
   const $=selector=>document.querySelector(selector);
@@ -138,6 +138,10 @@ import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynap
   ["#nmjNerve","#nmjCalcium","#nmjBlock","#nmjAche"].forEach(id=>$(id)?.addEventListener("input",updateNMJ));updateNMJ();
   const updateEC=()=>{const r=simulateExcitationContraction({muscleImpulse:$("#ecMuscleImpulse").checked,calciumRelease:Number($("#ecCalcium").value),atpAvailability:Number($("#ecATP").value),blocker:Number($("#ecBlock").value)});$("#ecCalciumValue").textContent=r.calciumRelease+"%";$("#ecATPValue").textContent=r.atpAvailability+"%";$("#ecBlockValue").textContent=r.blocker+"%";[["#ecCalmodulin",r.cytosolicCalciumIndex>0],["#ecTroponin",r.troponinActivationPercent>=10],["#ecCrossbridge",r.contraction]].forEach(([id,on])=>$(id).classList.toggle("active",on));$("#ecForce").textContent=r.forcePercent+"%";$("#ecForceBar").style.width=r.forcePercent+"%";$("#ecResult").textContent=r.contraction?"Cross-bridge cycling supports contraction":"Little or no modelled contraction";$("#ecDetail").textContent=r.interpretation+" Troponin activation: "+r.troponinActivationPercent+"%; cross-bridge capacity: "+r.crossBridgeCapacityPercent+"%. "+r.note;};
   ["#ecMuscleImpulse","#ecCalcium","#ecATP","#ecBlock"].forEach(id=>$(id)?.addEventListener("input",updateEC));updateEC();
+
+
+  const updateAxon=()=>{const r=simulateAxonExcitability({stimulus:Number($("#axonStimulus").value),intervalMs:Number($("#axonInterval").value),myelinated:$("#axonMyelinated").checked});$("#axonStimulusValue").textContent=r.stimulus+"%";$("#axonIntervalValue").textContent=r.intervalMs.toFixed(1)+" ms";$("#axonThreshold").textContent=r.threshold.toFixed(0)+"%";$("#axonThresholdBar").style.width=r.threshold+"%";$("#axonSignal").textContent=r.actionPotential?"ACTION POTENTIAL":"NO ACTION POTENTIAL";$("#axonSignal").classList.toggle("active",r.actionPotential);$("#axonTravel").textContent=r.conductionVelocityMs+" m/s · "+r.travelTimeMs+" ms";$("#axonMode").textContent=r.conductionMode;$("#axonDetail").textContent=r.interpretation+" "+r.note;};
+  ["#axonStimulus","#axonInterval","#axonMyelinated"].forEach(id=>$(id)?.addEventListener("input",updateAxon));updateAxon();
 
   $("#synapseStimulus")?.addEventListener("input",event=>{$("#synapseStimulusValue").textContent=event.target.value+"%";});
   $("#runSynapse")?.addEventListener("click",()=>{
