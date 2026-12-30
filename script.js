@@ -8,6 +8,12 @@ const search=$("#topicSearch"),cards=$$(".topic-card"),tabs=$$(".filter-tab");le
 function filterTopics(){const term=(search?.value||"").trim().toLowerCase();let visible=0;cards.forEach(card=>{const show=(activeFilter==="All"||card.dataset.category===activeFilter)&&(!term||(card.dataset.search+" "+card.textContent).toLowerCase().includes(term));card.hidden=!show;if(show)visible++;});const empty=$("#emptyState");if(empty)empty.hidden=visible!==0;}
 search?.addEventListener("input",filterTopics);tabs.forEach(tab=>tab.addEventListener("click",()=>{activeFilter=tab.dataset.filter||"All";tabs.forEach(t=>t.classList.toggle("selected",t===tab));filterTopics();}));
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();search?.focus();}if(e.key==="Escape"){search?.blur();nav?.classList.remove("open");}});
+const baseChoices=$(".base-choice"),baseFeedback=$("#basePairFeedback");
+baseChoices.forEach(button=>button.addEventListener("click",()=>{
+  const correct=button.dataset.base==="T";
+  baseChoices.forEach(choice=>{choice.classList.toggle("correct",choice===button&&correct);choice.classList.toggle("incorrect",choice===button&&!correct);});
+  if(baseFeedback)baseFeedback.textContent=correct?"Correct. Adenine pairs with thymine in DNA through two hydrogen bonds. In RNA, adenine pairs with uracil.":"Not quite. In DNA, adenine pairs with thymine (T). Guanine pairs with cytosine.";
+}));
 const questions=[
 {q:"Which organelle contains most of a eukaryotic cell's DNA?",a:["Ribosome","Nucleus","Golgi apparatus","Lysosome"],correct:1,why:"The nucleus houses most of a eukaryotic cell's genome. A small amount of DNA is also found in mitochondria (and in chloroplasts in plants)."},
 {q:"Which process allows plants to convert light energy into chemical energy?",a:["Cellular respiration","Fermentation","Photosynthesis","Diffusion"],correct:2,why:"Photosynthesis uses light energy to build energy-rich organic molecules from carbon dioxide and water."},
@@ -42,6 +48,10 @@ if(!stage)return;
 import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").then(async THREE=>{
 const {createDetailedMitochondrion}=await import("./mitochondrion.js");
 const {createDetailedOrganelleModels}=await import("./organelle-models.js");
+const {createGeneticsLab}=await import("./genetics-lab.js");
+const geneticsLab=createGeneticsLab(THREE,document.querySelector("#geneticsStage"));
+const geneticsStatus=document.querySelector("#geneticsStatus");
+if(geneticsStatus)geneticsStatus.textContent=geneticsLab?"● INTERACTIVE 3D":"● 2D FALLBACK";
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"default"});}catch(e){fallback();return;}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;renderer.domElement.className="cell-3d-canvas";renderer.domElement.setAttribute("role","img");renderer.domElement.setAttribute("aria-label","Rotatable three-dimensional animal cell. Drag to rotate, scroll to zoom and select organelles.");stage.append(renderer.domElement);stage.classList.add("webgl-ready");
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,0,8.3);const root=new THREE.Group();scene.add(root);
