@@ -192,3 +192,6 @@
 .translation-step-controls .lab-tool-button{flex:1 1 auto;padding:8px 9px;font-size:8px}
 .translation-step-controls .lab-tool-button:disabled{opacity:.35;cursor:not-allowed}
 .translation-stage{padding:9px;border-left:2px solid var(--cyan);background:rgba(84,230,237,.06);color:#a8c6d8!important}
+
+.molecular-steps li.current{color:var(--cyan);font-weight:700}
+.molecular-steps li.completed{color:#8edfcf}
