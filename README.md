@@ -299,3 +299,10 @@ The experiment reinforces that horizontal gene transfer is distinct from vertica
 The platform now includes an Ecology Lab with a parameter-driven predator–prey teaching experiment. Learners can vary initial prey and predator populations, the prey resource-capacity limit and predation pressure, then inspect a sampled population trajectory and final population ranges.
 
 The deterministic model combines logistic prey growth with predator-dependent consumption and a simple predator conversion/death relationship. Both populations share the same chart scale. It is not calibrated to any real species or ecosystem and omits age structure, seasonality, spatial refuges, disease, alternative prey, stochasticity and species-specific parameters. Values are model units, not field measurements or ecological forecasts.
+
+
+## BioVerse Ecology 2.0 — Food webs and nutrient recycling
+
+The Ecology Lab now includes a trophic-energy budget experiment. Learners can vary producer energy input and illustrative transfer efficiencies from producers to herbivores and from herbivores to carnivores. A separate decomposition control explores how much organic matter is returned to an available nutrient pool. The display compares energy available at three trophic levels and diagrams the decomposer-mediated return of mineral nutrients to producers.
+
+The model reinforces two distinct ecological principles: energy flows through trophic levels and is ultimately dissipated as heat, while matter and nutrients can be recycled. The frequently taught ~10% trophic transfer is a rough generalisation, not a universal constant. All numerical coefficients are teaching assumptions, not field measurements or species-specific estimates. The experiment is not a complete food-web or biogeochemical-cycle model.
