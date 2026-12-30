@@ -1,11 +1,13 @@
 /* BioVerse 5.0 — interactive neuron, action potential and synapse models */
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
-
-(() => {
+(async () => {
   "use strict";
   const $=selector=>document.querySelector(selector);
   const mount=$("#neuronStage");
   if(mount){
+    let THREE;
+    try { THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"); }
+    catch(error) { $("#neuronStatus").textContent="● 3D LIBRARY UNAVAILABLE — INTERACTIVE EXPERIMENTS REMAIN"; $("#neuronStatus").classList.add("fallback"); mount.innerHTML="<div class='neuron-fallback' role='img' aria-label='Neuron diagram fallback'><b>Neuron structure</b><span>Dendrites → Cell body → Myelinated axon → Axon terminals</span><small>3D rendering requires WebGL and the Three.js library.</small></div>"; }
+    if(THREE){
     let renderer,frame=0,signalActive=false,signalProgress=0,dragging=false,lastX=0,lastY=0;
     const scene=new THREE.Scene();
     const camera=new THREE.PerspectiveCamera(38,1,.1,100);
@@ -72,7 +74,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       $("#neuronSignal")?.addEventListener("click",()=>{signalProgress=0;signalActive=!signalActive;$("#neuronSignal").setAttribute("aria-pressed",String(signalActive));$("#neuronSignal").textContent=signalActive?"■ Stop impulse":"▶ Send impulse";});
       $("#neuronResetView")?.addEventListener("click",()=>{root.rotation.set(0,0,0);camera.position.set(0,0,8.4);camera.lookAt(0,0,0);});
       window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);observer.disconnect();renderer.dispose();},{once:true});
-    }catch(error){$("#neuronStatus").textContent="● 3D UNAVAILABLE — INTERACTIVE DIAGRAMS REMAIN";$("#neuronStatus").classList.add("fallback");}
+    }catch(error){$("#neuronStatus").textContent="● 3D UNAVAILABLE — INTERACTIVE DIAGRAMS REMAIN";$("#neuronStatus").classList.add("fallback");mount.innerHTML="<div class='neuron-fallback' role='img' aria-label='Neuron diagram fallback'><b>Neuron structure</b><span>Dendrites → Cell body → Myelinated axon → Axon terminals</span><small>Try a browser with WebGL enabled for the interactive 3D model.</small></div>";}
+    }
   }
 
   const phases=[
