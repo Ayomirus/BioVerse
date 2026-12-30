@@ -143,8 +143,56 @@ window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);resize.disco
   const report=(message,failed=false)=>{if(status){status.textContent=message;status.classList.toggle("fallback",failed);}};
   report("● STARTING GENETICS ENGINE");
   try{
+    const {createReplicationSimulation}=await import("./replication-engine.js?v=3.1.5");
+function bindReplicationSimulator(){
+    const input=document.querySelector("#replicationSequence");
+    const start=document.querySelector("#replicationStart");
+    const previous=document.querySelector("#replicationPrevious");
+    const next=document.querySelector("#replicationNext");
+    const runAll=document.querySelector("#replicationRunAll");
+    const reset=document.querySelector("#replicationReset");
+    const stage=document.querySelector("#replicationStage");
+    const description=document.querySelector("#replicationDescription");
+    const counter=document.querySelector("#replicationCounter");
+    const progress=document.querySelector("#replicationProgress");
+    const parental=document.querySelector("#replicationParental");
+    const leading=document.querySelector("#replicationLeading");
+    const lagging=document.querySelector("#replicationLagging");
+    const machinery=document.querySelector("#replicationMachinery");
+    const products=document.querySelector("#replicationProducts");
+    if(!input||!start||!next||!stage)return;
+    let simulation;
+    const render=(state)=>{
+      const step=simulation.getStep()+1,total=simulation.totalSteps;
+      stage.textContent=state.stage;
+      description.textContent=state.detail;
+      counter.textContent="STEP "+step+" / "+total;
+      progress.style.width=(step/total*100)+"%";
+      parental.textContent="3′ "+state.templateTop+" 5′\n5′ "+state.templateBottom+" 3′";
+      const leadingSequence=state.leadingPrimer+state.leadingNew;
+      leading.textContent=leadingSequence?"5′ "+leadingSequence+" 3′":"5′ — 3′";
+      lagging.textContent=state.laggingFragments.length?state.laggingFragments.map((fragment,i)=>(i+1)+". "+(fragment.primer+fragment.dna)+(fragment.joined?"  ✓ sealed":"")).join("\n"):"No fragments synthesised yet.";
+      machinery.textContent="Topoisomerase: "+(state.topoisomeraseRelaxed?"relaxed":"waiting")+" · Helicase: "+(state.opened===state.templateTop.length?"fork opened":"unwinding "+state.opened+"/"+state.templateTop.length)+" · SSB proteins: "+(state.ssbBound?"bound":"waiting")+" · Primase: "+(state.leadingPrimer?"active":"waiting")+" · DNA polymerase: "+(leadingSequence.length>state.leadingPrimer.length?"extending":"waiting")+" · Primer replacement: "+(state.primersReplaced?"complete":"pending")+" · Ligase: "+(state.ligated?"sealed":"pending");
+      products.textContent=state.ligated?"Daughter A:\n3′ "+state.templateTop+" 5′\n5′ "+leadingSequence+" 3′\n\nDaughter B:\n5′ "+state.templateBottom+" 3′\n3′ "+state.templateTop+" 5′":"Products appear when replication is complete.";
+      previous.disabled=step===1;
+      next.disabled=step===total;
+      runAll.disabled=step===total;
+    };
+    const load=()=>{
+      try{simulation=createReplicationSimulation(input.value);input.setAttribute("aria-invalid","false");render(simulation.getState());}
+      catch(error){simulation=null;input.setAttribute("aria-invalid","true");stage.textContent="Sequence not accepted";description.textContent=error.message;counter.textContent="CHECK INPUT";progress.style.width="0%";leading.textContent="5′ — 3′";lagging.textContent="No fragments synthesised yet.";products.textContent="Products appear when replication is complete.";previous.disabled=true;next.disabled=true;runAll.disabled=true;}
+    };
+    start.addEventListener("click",()=>{load();if(simulation)document.querySelector(".genetics-mode[data-genetics-mode=\"replication\"]")?.click();});
+    next.addEventListener("click",()=>{if(simulation)render(simulation.next());});
+    previous?.addEventListener("click",()=>{if(simulation)render(simulation.previous());});
+    runAll?.addEventListener("click",()=>{if(simulation)render(simulation.runAll());});
+    reset?.addEventListener("click",()=>{if(simulation){input.value=simulation.template;render(simulation.reset());}});
+    input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();load();document.querySelector(".genetics-mode[data-genetics-mode=\"replication\"]")?.click();}});
+    load();
+  }
+    bindReplicationSimulator();
     const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-    const {createGeneticsLab}=await import("./genetics-lab.js?v=3.1.4");
+    const {createGeneticsLab}=await import("./genetics-lab.js?v=3.1.5");
     let attempts=0;
     const start=()=>{
       if(!mount.isConnected)return;
