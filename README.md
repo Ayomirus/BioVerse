@@ -372,3 +372,10 @@ The model is a simplified Lotka–Volterra-style interaction system with logisti
 The Ecology Lab adds a two-species interaction experiment based on a symmetric Lotka–Volterra-style model. Learners can vary initial population sizes, intrinsic growth scale and the interaction coefficient. Positive coefficients model competition; negative coefficients model reciprocal facilitation. The display plots both population trajectories.
 
 This is a teaching abstraction, not a field forecast. It omits asymmetric effects, explicit resource identities, spatial structure, environmental variation and species-specific parameterisation. Facilitation is not assumed to be universally beneficial in nature, and competition does not always exclude one species.
+
+
+## Microbiology 4.0 — Biofilm physiology
+
+The Microbiology Lab adds a conceptual biofilm experiment. Learners vary founder-cell abundance, EPS matrix production, external antimicrobial exposure, penetration potential and development time. The model illustrates how matrix properties can alter local exposure and compares simplified survival indices for planktonic and biofilm-associated cells.
+
+This is not a pharmacokinetic simulation, clinical predictor or treatment recommendation. Biofilm tolerance also involves slow growth, stress responses, persister cells, chemical gradients and compound-specific interactions. Resistance and tolerance are distinct biological concepts.
