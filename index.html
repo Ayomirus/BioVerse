@@ -427,6 +427,16 @@
             <div class="neuro-refractory" aria-live="polite"><b id="neuroRefractoryState">Outside the main refractory interval</b><p id="neuroRefractoryDetail">The membrane is at rest or returning to rest; excitability depends on channel state and inputs.</p></div>
           </article>
         </div>
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 007 · SYNAPTIC CLEARANCE</span><h3>How does the signal end?</h3>
+            <p>After release, neurotransmitters are cleared from the synaptic space through transporter uptake, enzymatic breakdown or diffusion.</p>
+            <div class="cell-range-row"><label for="neuroReuptake">Transporter reuptake <output id="neuroReuptakeValue">50%</output></label><input id="neuroReuptake" type="range" min="0" max="100" value="50"></div>
+            <div class="cell-range-row"><label for="neuroBreakdown">Enzymatic breakdown <output id="neuroBreakdownValue">20%</output></label><input id="neuroBreakdown" type="range" min="0" max="100" value="20"></div>
+            <div class="cell-range-row"><label for="neuroDiffusion">Diffusion away <output id="neuroDiffusionValue">10%</output></label><input id="neuroDiffusion" type="range" min="0" max="100" value="10"></div>
+            <div class="neuro-plasticity-meter"><span>MODELLED TRANSMITTER REMAINING</span><b id="neuroRemaining">2.0 / 10 units</b><i><em id="neuroRemainingBar" style="width:20%"></em></i></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="neuroClearanceSummary">80% cleared</b><p id="neuroClearanceDetail">Clearance routes shape how long transmitter remains available to bind receptors.</p></div>
+            <small class="cell-model-note">Different transmitters use different clearance routes. Acetylcholine is rapidly hydrolysed in the cleft; many others are cleared substantially by transporter uptake.</small>
+          </article>
         </div>
       </div>
     </section>
