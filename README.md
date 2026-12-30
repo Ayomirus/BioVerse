@@ -330,3 +330,10 @@ The model is an abstract demonstration of how selection can shift or reshape a t
 The Evolution Lab now includes a small character matrix for five vertebrate taxa and three candidate rooted trees. It scores each candidate using Fitch parsimony: for each binary character, the algorithm calculates the minimum number of state changes required by that tree. Learners can inspect the character-by-character score and compare the total number of inferred changes.
 
 The lowest score is only the most parsimonious candidate among the three supplied trees under this simplified matrix. This is not a sequence-based phylogenetic inference, does not establish the true tree of life, and has no statistical branch support. The character matrix is an illustrative teaching dataset, not a curated empirical dataset.
+
+
+### Evolution 4.5 — Reproductive isolation
+
+A new experiment separates prezygotic barriers (temporal, habitat, behavioural, mechanical and gametic compatibility) from postzygotic barriers (hybrid survival and fertility). Learners can vary each conditional pass-through value and see how the product of successive gates changes an illustrative gene-flow index.
+
+The model is intentionally transparent: its values are user-controlled teaching assumptions, not measured biological rates. Real reproductive isolation can be partial, asymmetric, environment-dependent and genetically complex. Reduced modelled gene flow is not proof that two populations are separate species, and this calculator does not infer speciation.
