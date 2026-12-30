@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7.0.0">
+  <link rel="stylesheet" href="styles.css?v=8.0.0">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -27,6 +27,7 @@
       <a class="nav-link" href="#neuroscience-lab">Neuroscience</a>
       <a class="nav-link" href="#physiology-lab">Physiology</a>
       <a class="nav-link" href="#cosmos-explorer">Cosmos</a>
+      <a class="nav-link" href="#learning-pathways">Pathways</a>
       <a class="nav-link" href="#quiz">Knowledge check</a>
     </nav>
     <a class="github-link" href="https://github.com/Ayomirus/BioVerse" target="_blank" rel="noreferrer"><span class="github-dot">↗</span> GitHub</a>
@@ -352,6 +353,19 @@
         </div>
       </div>
     </section>
+    <section class="pathways-section" id="learning-pathways">
+      <div class="section-wrap">
+        <div class="pathways-heading"><div><div class="eyebrow"><span class="pulse"></span> CONNECTED LEARNING / PLATFORM 008</div><h2>Follow the <span class="gradient-text">connections.</span></h2><p>Science becomes more powerful when ideas connect. Follow guided routes between the laboratories, then look up concepts across biology and astronomy.</p></div><div class="pathways-principle"><b>One scientific world.</b><span>Genetic information shapes cells. Cells form tissues. Tissues build organs. Organisms interact, populations evolve and planets orbit stars.</span></div></div>
+        <div class="pathway-selector" aria-label="Choose a learning pathway">
+          <button type="button" data-pathway="0" class="active" aria-pressed="true"><span>01</span>DNA to cells</button>
+          <button type="button" data-pathway="1" aria-pressed="false"><span>02</span>Neural signals</button>
+          <button type="button" data-pathway="2" aria-pressed="false"><span>03</span>Planet to cosmos</button>
+          <button type="button" data-pathway="3" aria-pressed="false"><span>04</span>Evolution</button>
+        </div>
+        <div class="pathway-panel"><div class="pathway-panel-copy"><span id="pathwayLevel">MOLECULES → CELLS</span><h3 id="pathwayTitle">From DNA to living cells</h3><p id="pathwayDescription"></p></div><div class="pathway-step"><div class="pathway-step-top"><span id="pathwayStepNumber">STEP 1 / 5</span><div class="pathway-progress"><i id="pathwayProgress"></i></div></div><h4 id="pathwayStepTitle">DNA stores information</h4><p id="pathwayStepBody"></p><div class="pathway-actions"><button class="lab-tool-button" id="pathwayPrevious" type="button" disabled>← Previous</button><button class="lab-tool-button" id="pathwayNext" type="button">Next step →</button><a class="lab-tool-button pathway-open" id="pathwayOpen" href="#genetics-lab">Open Genetics Lab</a></div></div></div>
+        <div class="concept-library"><div class="concept-library-heading"><div><span class="molecular-kicker">SEARCHABLE SCIENCE LIBRARY</span><h3>Find a concept.</h3><p>Search concise definitions and jump directly to the laboratory where each idea is explored.</p></div><span id="conceptCount">20 concepts</span></div><label class="concept-search-label" for="conceptSearch">Search biology, physiology and astronomy</label><input id="conceptSearch" type="search" placeholder="Try “osmosis”, “synapse” or “orbital period”" autocomplete="off"><div id="conceptResults" class="concept-results" aria-live="polite"></div></div>
+      </div>
+    </section>
     <section class="article-section section-wrap" id="articles">
       <div class="section-heading"><div><div class="eyebrow">SCIENCE, MADE CLEAR</div><h2>Big ideas. <span class="gradient-text">Clear thinking.</span></h2></div><p>Start with the core idea, then follow the evidence.</p></div>
       <div class="article-list">
@@ -388,5 +402,6 @@
   <script type="module" src="neuroscience-lab.js?v=5.0.0"></script>
   <script type="module" src="physiology-lab.js?v=6.0.0"></script>
   <script type="module" src="cosmos-explorer.js?v=7.0.0"></script>
+  <script type="module" src="learning-pathways.js?v=8.0.0"></script>
 </body>
 </html>
