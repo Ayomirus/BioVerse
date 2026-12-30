@@ -337,3 +337,10 @@ The lowest score is only the most parsimonious candidate among the three supplie
 A new experiment separates prezygotic barriers (temporal, habitat, behavioural, mechanical and gametic compatibility) from postzygotic barriers (hybrid survival and fertility). Learners can vary each conditional pass-through value and see how the product of successive gates changes an illustrative gene-flow index.
 
 The model is intentionally transparent: its values are user-controlled teaching assumptions, not measured biological rates. Real reproductive isolation can be partial, asymmetric, environment-dependent and genetically complex. Reduced modelled gene flow is not proof that two populations are separate species, and this calculator does not infer speciation.
+
+
+### Evolution 4.6 — Molecular sequence divergence
+
+A molecular-evolution experiment generates two descendant nucleotide sequences from a shared ancestor under the Jukes–Cantor 1969 (JC69) substitution model. Learners can vary sequence length, substitution rate, elapsed time and random seed, then compare observed pairwise differences with the JC69 corrected distance. The display also separates transitions from transversions and shows a short sample of each sequence.
+
+JC69 assumes equal nucleotide frequencies, equal substitution rates among all nucleotide pairs, independent sites and a constant rate. The simulation is reproducible for a fixed seed, but it is not based on empirical sequences and cannot estimate a real species' divergence time. At or beyond the 75% mismatch saturation boundary, the corrected distance is reported as not estimable rather than returning an invalid logarithm. The model omits selection, codon structure, rate variation among sites, insertions/deletions and recombination.
