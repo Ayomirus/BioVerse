@@ -71,3 +71,8 @@ A milestone is not fully accepted until automated checks pass, manual desktop an
 ## Neuroscience engine coverage
 
 The test suite covers the six-stage action-potential walkthrough, safe phase lookup, synaptic threshold behaviour, calcium-dependent vesicle release, postsynaptic receptor blockade and input clamping. The synapse engine is a conceptual teaching model, not a quantitative electrophysiology simulator.
+
+
+## Advanced neuroscience coverage
+
+Automated tests cover neurotransmitter/receptor descriptions, excitatory and inhibitory summation, qualitative synaptic plasticity, myelination/conduction comparisons, refractory-state classification and bounded transmitter clearance. These checks validate deterministic teaching-model behaviour, not biological parameter accuracy or browser rendering.
