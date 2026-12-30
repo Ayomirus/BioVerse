@@ -37,7 +37,7 @@ if (!html.includes("ecology-lab.js?v=1.0.0")) errors.push("Ecology Lab renderer 
 if (!html.includes("ecology-interactions-lab.js?v=2.2.0")) errors.push("Species interactions renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "ecology-interactions-lab.js"))) errors.push("Missing species interactions renderer.");
 if (!fs.existsSync(path.join(root, "tests/ecology-interactions.test.mjs"))) errors.push("Missing species interaction tests.");
-if ((html.match(/ecology-interactions-lab\\.js\\?v=2\\.2\\.0/g) || []).length !== 1) errors.push("Ecology interactions renderer must be loaded exactly once.");
+if ((html.split("ecology-interactions-lab.js?v=2.2.0").length - 1) !== 1) errors.push("Ecology interactions renderer must be loaded exactly once.");
 if (!fs.existsSync(path.join(root, "ecology-interactions-lab.js"))) errors.push("Missing Ecology interactions renderer.");
 if (!fs.existsSync(path.join(root, "tests/ecology-interactions.test.mjs"))) errors.push("Missing Ecology interactions tests.");
 if (!html.includes("ecology-cascade-lab.js?v=2.1.0")) errors.push("Trophic cascade renderer is not loaded.");
