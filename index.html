@@ -185,6 +185,52 @@
         <div class="plant-cell-heading"><div><span class="molecular-kicker">CELL LAB EXPANSION / PLANT CELL</span><h3>Explore a <span class="gradient-text">plant cell.</span></h3><p>Compare plant and animal cell organisation. Inspect the cell wall, plasma membrane, central vacuole, chloroplasts, nucleus and mitochondria in a separate interactive 3D model.</p></div><div class="plant-cell-note"><b>Plant cells are not just animal cells with chloroplasts.</b><span>Cell walls, large central vacuoles and specialised plastids change their structure, mechanics and metabolism.</span></div></div>
         <div class="plant-cell-card"><div class="plant-cell-card-top"><span>SPECIMEN / PLANT CELL</span><span class="live-indicator" id="plantCellStatus">● 3D MODEL LOADING</span></div><div class="plant-cell-stage" id="plantCellStage"></div><div class="plant-cell-toolbar"><button class="lab-tool-button" id="plantCellReset" type="button">Reset view</button><span>DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM</span></div><div class="plant-cell-details"><div class="plant-cell-buttons"><button data-plant-part="wall">Cell wall</button><button data-plant-part="membrane">Membrane</button><button data-plant-part="vacuole">Central vacuole</button><button data-plant-part="chloroplast" class="active">Chloroplast</button><button data-plant-part="nucleus">Nucleus</button><button data-plant-part="mitochondrion">Mitochondrion</button></div><div class="plant-cell-description"><span>SELECTED STRUCTURE</span><h4 id="plantPartTitle">Chloroplast</h4><p id="plantPartDescription"></p></div></div><small class="cell-model-note">Schematic 3D plant cell. Organelles are simplified and enlarged for visibility; their proportions and positions are not to scale.</small></div>
         <article class="cell-experiment-card plant-photosynthesis" id="photosynthesisExperiment"><span class="molecular-kicker">EXPERIMENT 003 · PHOTOSYNTHESIS</span><h4>Investigate photosynthesis</h4><p>Change light, carbon dioxide and water availability to identify the limiting input in a simplified photosynthesis model.</p><div class="plant-photosynthesis-controls"><div class="cell-range-row"><label for="light">Light availability <output id="plant-light-value">75%</output></label><input id="light" type="range" min="0" max="100" value="75"></div><div class="cell-range-row"><label for="co2">Carbon dioxide availability <output id="plant-co2-value">65%</output></label><input id="co2" type="range" min="0" max="100" value="65"></div><div class="cell-range-row"><label for="water">Water availability <output id="plant-water-value">80%</output></label><input id="water" type="range" min="0" max="100" value="80"></div></div><div class="photosynthesis-result"><div><span>RELATIVE PHOTOSYNTHETIC RATE</span><b id="photosynthesisRate">65 / 100</b></div><div class="photosynthesis-track"><i id="photosynthesisBar"></i></div><p>Current limiting input: <b id="photosynthesisLimiter">CO₂ availability</b></p><p id="photosynthesisFeedback" aria-live="polite"></p></div><button class="lab-tool-button" id="photosynthesisReset" type="button">Reset experiment</button><small class="cell-model-note">This is a limiting-factor teaching model, not a measured photosynthesis rate. It omits light saturation, temperature, stomatal regulation, photorespiration and species-specific physiology.</small></article>
+
+      <div class="section-wrap cell-deep-dive" id="cell-processes">
+        <div class="cell-experiments-heading"><div class="eyebrow">CELL BIOLOGY / ADVANCED LAB 004–007</div><h3>Inside the cell: <span class="gradient-text">four essential processes.</span></h3><p>Step through the events, inspect the molecular machinery and compare how cells divide, route proteins, transmit signals and execute programmed cell death.</p></div>
+        <div class="deep-dive-grid">
+          <article class="cell-experiment-card deep-dive-card" id="divisionExperiment">
+            <span class="molecular-kicker">EXPERIMENT 004 · CELL DIVISION</span><h4>Follow mitosis and meiosis</h4><p>Compare chromosome behaviour across one mitotic division and the two successive meiotic divisions.</p>
+            <label for="divisionMode">DIVISION TYPE</label><select id="divisionMode"><option value="mitosis">Mitosis</option><option value="meiosis">Meiosis</option></select>
+            <div class="division-visual interphase" id="divisionVisual" aria-label="Schematic chromosome and cell division visual"></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="divisionTitle">Interphase · preparation</b><p id="divisionDescription"></p><p class="deep-dive-fact" id="divisionFact"></p></div>
+            <div class="deep-dive-progress"><span id="divisionProgress">STEP 1</span><i><b id="divisionBar"></b></i></div>
+            <div class="cell-experiment-actions"><button class="lab-tool-button" id="divisionPrevious" type="button">← Previous</button><button class="lab-tool-button" id="divisionNext" type="button">Next stage →</button><button class="lab-tool-button" id="divisionReset" type="button">Reset</button></div>
+            <small class="cell-model-note">Schematic sequence, not a live chromosome-counting model. Human somatic cells are typically diploid (2n=46); meiosis produces haploid products (n=23). Actual outcomes and cytokinesis differ among organisms and sexes.</small>
+          </article>
+          <article class="cell-experiment-card deep-dive-card" id="proteinTrafficExperiment">
+            <span class="molecular-kicker">EXPERIMENT 005 · PROTEIN TRAFFICKING</span><h4>Track a newly made protein</h4><p>Follow cargo through the endomembrane system and compare secreted, lysosomal and membrane-protein destinations.</p>
+            <label for="trafficDestination">PROTEIN DESTINATION</label><select id="trafficDestination"><option value="secreted">Secreted protein</option><option value="lysosome">Lysosomal enzyme</option><option value="membrane">Plasma-membrane protein</option></select>
+            <div class="traffic-visual traffic-ribosome" id="trafficVisual"><span class="traffic-organelle">RIBOSOME</span><span class="traffic-cargo">●</span><small>Follow the cargo through the endomembrane system</small></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="trafficTitle">Translation begins on a free ribosome</b><p id="trafficDescription"></p></div>
+            <div class="deep-dive-progress"><span id="trafficProgress">STEP 1</span><i><b id="trafficBar"></b></i></div>
+            <div class="cell-experiment-actions"><button class="lab-tool-button" id="trafficPrevious" type="button">← Previous</button><button class="lab-tool-button" id="trafficNext" type="button">Next stage →</button><button class="lab-tool-button" id="trafficReset" type="button">Reset</button></div>
+            <small class="cell-model-note">The route is a simplified eukaryotic secretory pathway. Not every protein enters the ER: many proteins remain cytosolic or are targeted to other organelles by different signals.</small>
+          </article>
+          <article class="cell-experiment-card deep-dive-card" id="signallingExperiment">
+            <span class="molecular-kicker">EXPERIMENT 006 · CELL SIGNALLING</span><h4>Switch on a signalling pathway</h4><p>Compare a GPCR–cAMP example with an RTK–Ras–MAPK pathway and see how signals are amplified and terminated.</p>
+            <label for="signalPathway">RECEPTOR PATHWAY</label><select id="signalPathway"><option value="gpcr">GPCR → cAMP → PKA</option><option value="rtk">RTK → Ras → MAP kinase</option></select>
+            <label class="cell-check"><input type="checkbox" id="signalLigand" checked> Ligand is bound to the receptor</label>
+            <div class="signal-visual gpcr signal-on" id="signalVisual"><span class="signal-ligand">● LIGAND</span><span class="signal-receptor">GPCR</span><span class="signal-node"></span><span class="signal-node"></span><span class="signal-node"></span><small>Signal relay</small></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="signalTitle">Ligand binds the GPCR</b><p id="signalDescription"></p><p class="deep-dive-fact" id="signalFact"></p></div>
+            <div class="deep-dive-progress"><span id="signalProgress">STEP 1</span><i><b id="signalBar"></b></i></div>
+            <div class="cell-experiment-actions"><button class="lab-tool-button" id="signalPrevious" type="button">← Previous</button><button class="lab-tool-button" id="signalNext" type="button">Next stage →</button><button class="lab-tool-button" id="signalReset" type="button">Reset</button></div>
+            <small class="cell-model-note">These are two distinct example pathways, not a single universal signalling chain. Real signalling networks contain feedback, cross-talk, scaffolds and cell-type-specific responses.</small>
+          </article>
+          <article class="cell-experiment-card deep-dive-card" id="apoptosisExperiment">
+            <span class="molecular-kicker">EXPERIMENT 007 · PROGRAMMED CELL DEATH</span><h4>Investigate apoptosis</h4><p>Step through the intrinsic mitochondrial and extrinsic death-receptor pathways. Change stress and survival signalling to discuss the decision context.</p>
+            <label for="deathPathway">APOPTOSIS ROUTE</label><select id="deathPathway"><option value="intrinsic">Intrinsic · mitochondrial</option><option value="extrinsic">Extrinsic · death receptor</option></select>
+            <div class="cell-range-row"><label for="cellStress">Illustrative cellular stress <output id="stressValue">55%</output></label><input id="cellStress" type="range" min="0" max="100" value="55"></div>
+            <label class="cell-check"><input type="checkbox" id="survivalSignal" checked> Pro-survival signalling is present</label>
+            <div class="death-visual stress-low" id="deathVisual"><span class="death-cell"><i></i></span><span class="death-label">CELL RESPONSE</span><small>SURVIVAL SIGNAL PRESENT</small></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="deathTitle">Cell stress is sensed</b><p id="deathDescription"></p><p class="deep-dive-fact" id="deathFact"></p></div>
+            <div class="deep-dive-progress"><span id="deathProgress">STEP 1</span><i><b id="deathBar"></b></i></div>
+            <p class="death-status" id="deathStatus" aria-live="polite">Survival signalling present · threshold modified</p>
+            <div class="cell-experiment-actions"><button class="lab-tool-button" id="deathPrevious" type="button">← Previous</button><button class="lab-tool-button" id="deathNext" type="button">Next stage →</button><button class="lab-tool-button" id="deathReset" type="button">Reset</button></div>
+            <small class="cell-model-note">The stress slider is qualitative and does not calculate a real probability or predict a cell's fate. Apoptosis depends on integrated signals, cell type and molecular context.</small>
+          </article>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -410,5 +456,6 @@
   <script type="module" src="cosmos-explorer.js?v=7.0.0"></script>
   <script type="module" src="learning-pathways.js?v=8.0.0"></script>
   <script type="module" src="plant-cell.js?v=9.0.0"></script>
+  <script type="module" src="cell-deep-dive.js?v=11.0.0"></script>
 </body>
 </html>

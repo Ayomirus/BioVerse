@@ -215,3 +215,8 @@ The original animal-cell explorer, organelle models, membrane transport and cell
 ## BioVerse quality assurance
 
 See [QUALITY_ASSURANCE.md](QUALITY_ASSURANCE.md) for the distinction between automated checks and manual browser/device acceptance. Passing the GitHub Actions workflow confirms static syntax and structure checks only; it does not certify live WebGL rendering, mobile usability or scientific completeness.
+
+
+## Cell Lab: advanced processes
+
+The Cell Lab includes guided teaching experiments for mitosis and meiosis, protein trafficking through the endomembrane system, GPCR and receptor-tyrosine-kinase signalling examples, and intrinsic/extrinsic apoptosis. These are stepwise conceptual models with explicit simplifications, not molecularly exact simulations or quantitative predictors.
