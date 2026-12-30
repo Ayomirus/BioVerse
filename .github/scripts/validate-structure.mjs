@@ -37,7 +37,7 @@ if (!html.includes("ecology-lab.js?v=1.0.0")) errors.push("Ecology Lab renderer 
 if (!html.includes("ecology-interactions-lab.js?v=2.2.0")) errors.push("Species interactions renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "ecology-interactions-lab.js"))) errors.push("Missing species interactions renderer.");
 if (!fs.existsSync(path.join(root, "tests/ecology-interactions.test.mjs"))) errors.push("Missing species interaction tests.");
-if (!html.includes("ecology-interactions-lab.js?v=2.2.0")) errors.push("Ecology interactions renderer is not loaded.");
+if ((html.match(/ecology-interactions-lab\\.js\\?v=2\\.2\\.0/g) || []).length !== 1) errors.push("Ecology interactions renderer must be loaded exactly once.");
 if (!fs.existsSync(path.join(root, "ecology-interactions-lab.js"))) errors.push("Missing Ecology interactions renderer.");
 if (!fs.existsSync(path.join(root, "tests/ecology-interactions.test.mjs"))) errors.push("Missing Ecology interactions tests.");
 if (!html.includes("ecology-cascade-lab.js?v=2.1.0")) errors.push("Trophic cascade renderer is not loaded.");
@@ -85,9 +85,10 @@ if (!fs.existsSync(path.join(root, "evolution-advanced-lab.js"))) errors.push("M
 if (!fs.existsSync(path.join(root, "evolution-advanced-engine.js"))) errors.push("Missing advanced population genetics engine.");
 if (!fs.existsSync(path.join(root, "tests/evolution-advanced.test.mjs"))) errors.push("Missing advanced Evolution tests.");
 if (!html.includes("neuroscience-lab.js?v=5.8.0")) errors.push("Neuroscience renderer cache version is stale.");
+if (!idSet.has("renalSecretion") || !idSet.has("renalReabsorbed") || !idSet.has("renalSecreted")) errors.push("Missing renal tubular secretion and reabsorption outputs.");
 if (!idSet.has("neuroTransmitter") || !idSet.has("plasticityCalcium") || !idSet.has("neuroExcitatory") || !idSet.has("neuroMyelinated") || !idSet.has("neuroReuptake") || !idSet.has("neuroLigand") || !idSet.has("circuitInput") || !idSet.has("sensoryStimulus") || !idSet.has("reflexStretch") || !idSet.has("reflexDrive") || !idSet.has("reflexInhibition") || !idSet.has("motorCommand") || !idSet.has("motorFatigue") || !idSet.has("nmjNerve") || !idSet.has("nmjCalcium") || !idSet.has("nmjBlock") || !idSet.has("nmjAche") || !idSet.has("ecMuscleImpulse") || !idSet.has("ecCalcium") || !idSet.has("ecATP") || !idSet.has("ecBlock") || !idSet.has("axonStimulus") || !idSet.has("axonInterval") || !idSet.has("axonMyelinated") || !idSet.has("integrationExc") || !idSet.has("integrationInh") || !idSet.has("integrationFrequency") || !idSet.has("renalGFR") || !idSet.has("renalPlasma") || !idSet.has("renalSolute") || !idSet.has("renalWater") || !idSet.has("renalADH")) errors.push("Missing advanced neuroscience experiment controls.");
 if (!html.includes("physiology-lab.js?v=6.2.0")) errors.push("Physiology renderer cache version is stale.");
-if (!html.includes("physiology-renal-lab.js?v=6.3.0")) errors.push("Renal physiology renderer is not loaded.");
+if (!html.includes("physiology-renal-lab.js?v=6.4.0")) errors.push("Renal physiology renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "physiology-renal-lab.js"))) errors.push("Missing renal physiology renderer.");
 if (!fs.existsSync(path.join(root, "tests/physiology-renal.test.mjs"))) errors.push("Missing renal physiology tests.");
 if (!html.includes("cosmos-explorer.js?v=7.1.0")) errors.push("Cosmos renderer cache version is stale.");
