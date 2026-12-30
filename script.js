@@ -144,7 +144,7 @@ window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);resize.disco
   report("● STARTING GENETICS ENGINE");
   try{
     const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-    const {createGeneticsLab}=await import("./genetics-lab.js?v=3.1.3");
+    const {createGeneticsLab}=await import("./genetics-lab.js?v=3.1.4");
     let attempts=0;
     const start=()=>{
       if(!mount.isConnected)return;
