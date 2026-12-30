@@ -153,7 +153,7 @@ export function createGeneticsLab(THREE, mount) {
       leading.textContent=leadingSequence?"5′ "+leadingSequence+" 3′":"5′ — 3′";
       lagging.textContent=state.laggingFragments.length?state.laggingFragments.map((fragment,i)=>(i+1)+". "+(fragment.primer+fragment.dna)+(fragment.joined?"  ✓ sealed":"")).join("\n"):"No fragments synthesised yet.";
       machinery.textContent="Topoisomerase: "+(state.topoisomeraseRelaxed?"relaxed":"waiting")+" · Helicase: "+(state.opened===state.templateTop.length?"fork opened":"unwinding "+state.opened+"/"+state.templateTop.length)+" · SSB proteins: "+(state.ssbBound?"bound":"waiting")+" · Primase: "+(state.leadingPrimer?"active":"waiting")+" · DNA polymerase: "+(leadingSequence.length>state.leadingPrimer.length?"extending":"waiting")+" · Primer replacement: "+(state.primersReplaced?"complete":"pending")+" · Ligase: "+(state.ligated?"sealed":"pending");
-      products.textContent=state.ligated?"Daughter A:\\n3′ "+state.templateTop+" 5′\\n5′ "+leadingSequence+" 3′\\n\\nDaughter B:\\n5′ "+state.templateBottom+" 3′\\n3′ "+state.templateTop+" 5′":"Products appear when replication is complete.";
+      products.textContent=state.ligated?"Daughter A:\n3′ "+state.templateTop+" 5′\n5′ "+leadingSequence+" 3′\n\nDaughter B:\n5′ "+state.templateBottom+" 3′\n3′ "+state.templateTop+" 5′":"Products appear when replication is complete.";
       previous.disabled=step===1;
       next.disabled=step===total;
       runAll.disabled=step===total;
