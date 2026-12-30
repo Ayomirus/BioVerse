@@ -91,3 +91,10 @@ Automated tests cover stretch-reflex afferent thresholding, spinal inhibitory ga
 ## Neuroscience 5.6 coverage
 
 Automated tests cover motor-nerve thresholding, calcium-dependent ACh release, receptor blockade, transmitter availability, muscle-impulse dependence, calcium-linked troponin activation and ATP-dependent force capacity. These checks validate bounded teaching-model logic, not measured neuromuscular physiology or clinical predictions.
+
+
+## Neuroscience 5.7 coverage
+
+Automated tests cover all-or-none threshold behaviour, absolute and relative refractory states, myelinated versus unmyelinated conduction estimates, and input/output bounds. The model is a qualitative teaching abstraction, not a Hodgkin–Huxley or cable-equation simulation.
+
+Manual acceptance: vary stimulus below and above threshold; set the interval below 1 ms, between 1 and 4 ms, and above 4 ms; compare myelinated and unmyelinated modes; verify the threshold, firing state and conduction estimate update without horizontal overflow on Android.
