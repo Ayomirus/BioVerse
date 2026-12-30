@@ -22,7 +22,7 @@ for (const src of localScripts) {
   if (!fs.existsSync(file)) errors.push("Missing local script: " + src);
 }
 
-for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "evolutionHistoryTrace", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways", "plantCellStage", "photosynthesisExperiment", "cell-processes", "divisionExperiment", "proteinTrafficExperiment", "signallingExperiment", "apoptosisExperiment", "cell-cycle-checkpoints", "ecology-lab", "ecoPrey", "ecoPredators", "ecoCapacity", "ecoPredation", "ecoChart", "ecoEnergy", "ecoHerbivore", "ecoCarnivore", "ecoDecompose", "ecoTrophicBar0", "ecoTrophicBar1", "ecoTrophicBar2", "ecoNutrientsReturned", "microbiology-lab", "microbeStart", "microbeDrug", "virusCellScene", "immuneLoad", "immuneBarrier", "immuneMemory", "immuneStageScene", "immuneStageDetail", "hgtDonors", "hgtDNA", "hgtPhage", "hgtRecipients", "hgtRouteScene", "hgtRouteDetail", "geneticsStage", "geneticsStatus", "geneticsProgress", "replicationSequence", "transcriptionDNA", "translationRNA"]) {
+for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "evolutionHistoryTrace", "evoPopSize", "evoInitialA", "evoSelection", "evoDominance", "evoMutation", "evoReverseMutation", "evoMigration", "evoSource", "evoAlleleTrace", "evoDivSize", "evoDivStart", "evoDivSelection", "evoDivergenceOne", "evoDivergenceTwo", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways", "plantCellStage", "photosynthesisExperiment", "cell-processes", "divisionExperiment", "proteinTrafficExperiment", "signallingExperiment", "apoptosisExperiment", "cell-cycle-checkpoints", "ecology-lab", "ecoPrey", "ecoPredators", "ecoCapacity", "ecoPredation", "ecoChart", "ecoEnergy", "ecoHerbivore", "ecoCarnivore", "ecoDecompose", "ecoTrophicBar0", "ecoTrophicBar1", "ecoTrophicBar2", "ecoNutrientsReturned", "microbiology-lab", "microbeStart", "microbeDrug", "virusCellScene", "immuneLoad", "immuneBarrier", "immuneMemory", "immuneStageScene", "immuneStageDetail", "hgtDonors", "hgtDNA", "hgtPhage", "hgtRecipients", "hgtRouteScene", "hgtRouteDetail", "geneticsStage", "geneticsStatus", "geneticsProgress", "replicationSequence", "transcriptionDNA", "translationRNA"]) {
   if (!idSet.has(required)) errors.push("Missing core learning section: " + required);
 }
 if (!css.includes("@media(max-width:600px)") && !css.includes("@media (max-width: 600px)")) errors.push("Missing mobile CSS breakpoint at 600px.");
@@ -41,7 +41,7 @@ if (!fs.existsSync(path.join(root, "microbiology-hgt-lab.js"))) errors.push("Mis
 if (!fs.existsSync(path.join(root, "tests/microbiology-hgt.test.mjs"))) errors.push("Missing horizontal gene transfer tests.");
 if (!fs.existsSync(path.join(root, "microbiology-immune-lab.js"))) errors.push("Missing immune response renderer.");
 if (!html.includes("script.js?v=12.2.0")) errors.push("Main JavaScript asset cache version is stale.");
-if (!html.includes("styles.css?v=13.0.0")) errors.push("Main stylesheet cache version is stale.");
+if (!html.includes("styles.css?v=14.0.0")) errors.push("Main stylesheet cache version is stale.");
 const evolutionModule = fs.readFileSync(path.join(root, "evolution-lab.js"), "utf8");
 const physiologyModule = fs.readFileSync(path.join(root, "physiology-lab.js"), "utf8");
 const neuroscienceModule = fs.readFileSync(path.join(root, "neuroscience-lab.js"), "utf8");
@@ -52,6 +52,10 @@ if (!fs.existsSync(path.join(root, "physiology-engine.js"))) errors.push("Missin
 if (!evolutionModule.includes('from "./evolution-engine.js"')) errors.push("Evolution Lab is not connected to its simulation engine.");
 if (!fs.existsSync(path.join(root, "evolution-engine.js"))) errors.push("Missing Evolution simulation engine.");
 if (!html.includes("evolution-lab.js?v=4.1.0")) errors.push("Evolution lab cache version is stale.");
+if (!html.includes("evolution-advanced-lab.js?v=4.2.0")) errors.push("Advanced Evolution renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "evolution-advanced-lab.js"))) errors.push("Missing advanced Evolution renderer.");
+if (!fs.existsSync(path.join(root, "evolution-advanced-engine.js"))) errors.push("Missing advanced population genetics engine.");
+if (!fs.existsSync(path.join(root, "tests/evolution-advanced.test.mjs"))) errors.push("Missing advanced Evolution tests.");
 if (!html.includes("neuroscience-lab.js?v=5.8.0")) errors.push("Neuroscience renderer cache version is stale.");
 if (!idSet.has("neuroTransmitter") || !idSet.has("plasticityCalcium") || !idSet.has("neuroExcitatory") || !idSet.has("neuroMyelinated") || !idSet.has("neuroReuptake") || !idSet.has("neuroLigand") || !idSet.has("circuitInput") || !idSet.has("sensoryStimulus") || !idSet.has("reflexStretch") || !idSet.has("reflexDrive") || !idSet.has("reflexInhibition") || !idSet.has("motorCommand") || !idSet.has("motorFatigue") || !idSet.has("nmjNerve") || !idSet.has("nmjCalcium") || !idSet.has("nmjBlock") || !idSet.has("nmjAche") || !idSet.has("ecMuscleImpulse") || !idSet.has("ecCalcium") || !idSet.has("ecATP") || !idSet.has("ecBlock") || !idSet.has("axonStimulus") || !idSet.has("axonInterval") || !idSet.has("axonMyelinated") || !idSet.has("integrationExc") || !idSet.has("integrationInh") || !idSet.has("integrationFrequency")) errors.push("Missing advanced neuroscience experiment controls.");
 if (!html.includes("physiology-lab.js?v=6.2.0")) errors.push("Physiology renderer cache version is stale.");
