@@ -28,3 +28,13 @@
 .organelle-button .control-icon{flex:0 0 24px}
 .organelle-button small{display:block}
 @media(max-width:800px){.lab-controls{max-height:none;overflow:visible}.lab-note{margin-bottom:12px}}
+
+/* BioVerse 2.2 — advanced cell laboratory */
+.cell-lab-toolbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 9px}
+.lab-tool-button,.process-tab{font:600 9px var(--display);letter-spacing:.35px;color:#a9bfd2;background:rgba(8,18,31,.82);border:1px solid rgba(100,176,215,.24);border-radius:5px;padding:9px 12px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.lab-tool-button:hover,.process-tab:hover,.process-tab.active{color:var(--cyan);border-color:rgba(84,230,237,.55);background:rgba(42,111,139,.16)}
+.cell-process-tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 7px}
+.process-caption{min-height:34px;margin:0 auto 7px;max-width:560px;text-align:center;color:#8299ae;font-size:9px;line-height:1.55}
+.lab-tool-button:focus-visible,.process-tab:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:600px){.cell-lab-toolbar{gap:6px}.lab-tool-button,.process-tab{font-size:8px;padding:9px 10px}.cell-process-tabs{gap:5px}.process-caption{font-size:8px;min-height:42px;padding:0 5px}.cell-stage{min-height:470px}}
+@media(prefers-reduced-motion:reduce){.lab-tool-button,.process-tab{transition:none}}
