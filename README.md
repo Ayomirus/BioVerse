@@ -255,3 +255,12 @@ The Neuroscience Lab adds a stretch-reflex teaching experiment linking muscle-sp
 A second experiment demonstrates orderly motor-unit recruitment using three illustrative threshold groups (small/slow, medium fast fatigue-resistant, and large fast fatigable) and a bounded fatigue factor. It distinguishes recruitment from the additional role of motor-neuron firing rate in grading muscle force.
 
 These are qualitative teaching models, not diagnostic reflex tests, electromyography, calibrated muscle mechanics or quantitative neuromuscular predictions. Their thresholds and force capacities are illustrative; real reflexes and muscle force depend on spindle dynamics, synaptic circuitry, motoneuron excitability, muscle mechanics, contraction history and descending control.
+
+
+## BioVerse 5.6 — Neuromuscular transmission and muscle activation
+
+Two further Neuroscience experiments connect motor-neuron output to skeletal-muscle contraction. The neuromuscular-junction model exposes motor-nerve input, presynaptic calcium entry, nicotinic-receptor blockade and acetylcholine breakdown influence, then reports whether the modelled end plate reaches a muscle-action-potential threshold.
+
+The excitation–contraction model follows a muscle impulse to sarcoplasmic-reticulum calcium release, troponin activation and actin–myosin cross-bridge capacity. It includes an ATP availability control to teach ATP's roles in cross-bridge cycling and calcium reuptake.
+
+Both are dimensionless conceptual models, not pharmacology, electrophysiology, measured muscle-force predictions or clinical tools. They omit detailed channel kinetics, end-plate currents, calcium transients, sarcomere mechanics and fibre-specific physiology.
