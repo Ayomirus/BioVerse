@@ -142,6 +142,7 @@ window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);resize.disco
   if(!mount)return;
   const report=(message,failed=false)=>{if(status){status.textContent=message;status.classList.toggle("fallback",failed);}};
   report("● STARTING GENETICS ENGINE");
+  let geneticsLabInstance=null;
   try{
     const {createReplicationSimulation}=await import("./replication-engine.js?v=3.1.5");
 function bindReplicationSimulator(){
@@ -166,6 +167,7 @@ function bindReplicationSimulator(){
       const step=simulation.getStep()+1,total=simulation.totalSteps;
       stage.textContent=state.stage;
       description.textContent=state.detail;
+      if(geneticsLabInstance){const ratio=simulation.totalSteps>1?simulation.getStep()/(simulation.totalSteps-1):0;geneticsLabInstance.setProgress(ratio);}
       counter.textContent="STEP "+step+" / "+total;
       progress.style.width=(step/total*100)+"%";
       parental.textContent="3′ "+state.templateTop+" 5′\n5′ "+state.templateBottom+" 3′";
@@ -201,7 +203,7 @@ function bindReplicationSimulator(){
       if(width<10||height<10){report("● 3D STAGE HAS NO SIZE — refresh the page",true);return;}
       try{
         const lab=createGeneticsLab(THREE,mount);
-        if(lab){report("● INTERACTIVE 3D READY");window.addEventListener("pagehide",()=>lab.dispose(),{once:true});}
+        if(lab){geneticsLabInstance=lab;report("● INTERACTIVE 3D READY");window.addEventListener("pagehide",()=>lab.dispose(),{once:true});}
         else report("● WEBGL UNAVAILABLE ON THIS DEVICE",true);
       }catch(error){console.error("Genetics model initialization failed:",error);report("● GENETICS MODEL ERROR — "+(error?.message||"initialization failed"),true);}
     };
@@ -217,12 +219,12 @@ function bindReplicationSimulator(){
   const translationInput=$("#translationRNA"),translate=$("#runTranslation"),codonOut=$("#translationCodons"),proteinOut=$("#translationProtein"),translationDetail=$("#translationDetail");
   const mutationInput=$("#mutationDNA"),mutationRun=$("#runMutation");
   const formatProtein=p=>p.length?p.join("–"):"No peptide produced";
-  const transcribeNow=()=>{try{const result=transcribeCodingDNA(transcriptionInput.value);transcriptionInput.setAttribute("aria-invalid","false");rnaOut.textContent=result.mRNA;transDetail.textContent="Template strand (3′→5′): "+result.templateDNA+". "+result.steps[2].detail;$("#transcriptionSteps").innerHTML=result.steps.map(s=>"<li>"+s.name+": "+s.detail+"</li>").join("");translationInput.value=result.mRNA;}catch(e){transcriptionInput.setAttribute("aria-invalid","true");transDetail.textContent=e.message;}};
-  const translateNow=()=>{try{const result=translateRNA(translationInput.value);translationInput.setAttribute("aria-invalid","false");codonOut.textContent=result.codons.length?result.codons.map(c=>c.triplet+" → "+c.amino).join(" · "):result.message;proteinOut.textContent=formatProtein(result.protein);translationDetail.textContent=result.message+" Ribosomal A, P and E sites and tRNA movement are represented conceptually in the 3D teaching model.";}catch(e){translationInput.setAttribute("aria-invalid","true");translationDetail.textContent=e.message;}};
+  const transcribeNow=()=>{try{const result=transcribeCodingDNA(transcriptionInput.value);geneticsLabInstance?.setMode("transcription");geneticsLabInstance?.setProgress(1);transcriptionInput.setAttribute("aria-invalid","false");rnaOut.textContent=result.mRNA;transDetail.textContent="Template strand (3′→5′): "+result.templateDNA+". "+result.steps[2].detail;$("#transcriptionSteps").innerHTML=result.steps.map(s=>"<li>"+s.name+": "+s.detail+"</li>").join("");translationInput.value=result.mRNA;}catch(e){transcriptionInput.setAttribute("aria-invalid","true");transDetail.textContent=e.message;}};
+  const translateNow=()=>{try{const result=translateRNA(translationInput.value);geneticsLabInstance?.setMode("translation");geneticsLabInstance?.setProgress(1);translationInput.setAttribute("aria-invalid","false");codonOut.textContent=result.codons.length?result.codons.map(c=>c.triplet+" → "+c.amino).join(" · "):result.message;proteinOut.textContent=formatProtein(result.protein);translationDetail.textContent=result.message+" Ribosomal A, P and E sites and tRNA movement are represented conceptually in the 3D teaching model.";}catch(e){translationInput.setAttribute("aria-invalid","true");translationDetail.textContent=e.message;}};
   const mutateNow=()=>{try{const result=compareMutation(mutationInput.value,{kind:$("#mutationKind").value,position:Number($("#mutationPosition").value),base:$("#mutationBase").value});mutationInput.setAttribute("aria-invalid","false");$("#mutationOutput").textContent=result.mutated;$("#mutationBefore").textContent=formatProtein(result.before.protein);$("#mutationAfter").textContent=formatProtein(result.after.protein);$("#mutationEffect").textContent=result.effect;}catch(e){mutationInput.setAttribute("aria-invalid","true");$("#mutationEffect").textContent=e.message;}};
   transcribe?.addEventListener("click",()=>{transcribeNow();translateNow();});
   translate?.addEventListener("click",translateNow);
-  mutationRun?.addEventListener("click",mutateNow);
+  mutationRun?.addEventListener("click",()=>{geneticsLabInstance?.setMode("translation");geneticsLabInstance?.setProgress(1);mutateNow();});
   transcriptionInput?.addEventListener("keydown",e=>{if(e.key==="Enter")transcribeNow();});
   translationInput?.addEventListener("keydown",e=>{if(e.key==="Enter")translateNow();});
   transcribeNow();translateNow();mutateNow();
