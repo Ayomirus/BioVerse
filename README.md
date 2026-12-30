@@ -91,3 +91,11 @@ The Cell Lab now adds individual organelle focus, a one-tap return to the comple
 On touch devices, use one finger to rotate and pinch to zoom. Select an organelle from the list to bring it into focus. Use **Whole cell** to reset the camera and return to the overview. The process controls start or pause the selected guided animation.
 
 The 3D geometry remains procedural Three.js geometry, with internal features such as mitochondrial cristae and nuclear chromatin represented as simplified teaching models. It is not a molecularly exact reconstruction. Rendering is capped to reduce GPU load on mobile devices, and the existing non-WebGL fallback is retained.
+
+## BioVerse 2.3 — Detailed Mitochondrion Prototype
+
+The 2.3 prototype adds a separate, procedural Three.js mitochondrion model in `mitochondrion.js`. Selecting the mitochondrion in the Cell Lab temporarily hides the overview-scale mitochondria and focuses the detailed model; selecting another organelle or using **Whole cell** restores the overview representation.
+
+The prototype includes layered outer and inner membrane representations, an intermembrane-space layer, matrix volume, folded cristae, illustrative ATP-synthase complexes, sparse outer-membrane channel markers and a mitochondrial-DNA nucleoid feature. The ATP-process animation pulses cristae activity and rotates the ATP-synthase teaching models instead of sending decorative particles around the cell.
+
+These structures are educational, procedural representations and are not atomic-resolution molecular models. The model is isolated in its own module so later GLB assets or improved geometry can replace it without rewriting the existing Cell Lab.
