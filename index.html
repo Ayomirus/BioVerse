@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.2.0">
+  <link rel="stylesheet" href="styles.css?v=3.3.0">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -150,6 +150,31 @@
           <div class="stage-caption"><span class="caption-number">01 / 03</span><div><b id="organelleTitle">Nucleus</b><p id="organelleDescription">The cell's information centre, containing most of its DNA.</p></div><span class="caption-hint">SELECT A STRUCTURE ↗</span></div>
         </div>
       </div>
+      <div class="section-wrap cell-experiments" aria-label="Interactive cell biology experiments">
+        <div class="cell-experiments-heading"><div class="eyebrow">CELL PROCESS LAB / 001–002</div><h3>Investigate how a cell <span class="gradient-text">works.</span></h3><p>Change conditions, run a model and connect the result to the biology behind it.</p></div>
+        <div class="cell-experiment-grid">
+          <article class="cell-experiment-card" id="transportExperiment">
+            <span class="molecular-kicker">EXPERIMENT 001 · MEMBRANE BIOLOGY</span><h4>Explore membrane transport</h4><p>Compare passive transport, facilitated diffusion, osmosis and ATP-powered transport across a selectively permeable membrane.</p>
+            <label for="transportMode">TRANSPORT MECHANISM</label><select id="transportMode"><option value="simple">Simple diffusion</option><option value="facilitated">Facilitated diffusion</option><option value="osmosis">Osmosis (water)</option><option value="active">Active transport (ATP pump)</option></select>
+            <div class="cell-range-row"><label for="outsideConcentration">Outside solute concentration <output id="outsideValue">80%</output></label><input id="outsideConcentration" type="range" min="0" max="100" value="80"></div>
+            <div class="cell-range-row"><label for="insideConcentration">Inside solute concentration <output id="insideValue">20%</output></label><input id="insideConcentration" type="range" min="0" max="100" value="20"></div>
+            <label class="cell-check"><input id="transportATP" type="checkbox" checked> ATP is available for active transport</label>
+            <div class="concentration-visual" aria-label="Relative solute concentrations"><div><span>OUTSIDE</span><div class="concentration-track"><i id="outsideFill" style="width:80%"></i></div></div><div><span>INSIDE</span><div class="concentration-track"><i id="insideFill" style="width:20%"></i></div></div></div>
+            <div class="cell-experiment-actions"><button type="button" class="lab-tool-button" id="runTransport">Run transport</button><button type="button" class="lab-tool-button" id="resetTransport">Reset</button></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="transportResult">Ready to investigate</b><p id="transportDetail">Choose a transport mechanism, adjust the concentrations and run the experiment.</p></div>
+            <small class="cell-model-note">Conceptual model: relative concentrations and flux are illustrative, not measured rates. Real transport depends on membrane composition, membrane voltage, electrochemical gradients and transporter kinetics.</small>
+          </article>
+          <article class="cell-experiment-card" id="respirationExperiment">
+            <span class="molecular-kicker">EXPERIMENT 002 · CELLULAR ENERGY</span><h4>Follow cellular respiration</h4><p>Investigate how oxygen availability changes the route cells use to transfer energy from glucose into ATP.</p>
+            <div class="cell-range-row"><label for="glucoseCount">Glucose molecules <output id="glucoseValue">1 glucose</output></label><input id="glucoseCount" type="range" min="1" max="5" value="1"></div>
+            <label for="oxygenAvailability">OXYGEN CONDITION</label><select id="oxygenAvailability"><option value="available">Oxygen available</option><option value="absent">No oxygen available</option></select>
+            <div class="cell-experiment-actions"><button type="button" class="lab-tool-button" id="runRespiration">Run metabolism</button><button type="button" class="lab-tool-button" id="resetRespiration">Reset</button></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="respirationResult">Ready to investigate</b><p id="respirationDetail">Set glucose availability and oxygen conditions, then run cellular respiration.</p></div>
+            <ol class="respiration-stages" id="respirationStages"><li><b>Glycolysis</b><span>Occurs in the cytosol.</span></li><li><b>Pyruvate oxidation</b><span>Links glycolysis to the citric acid cycle when aerobic metabolism proceeds.</span></li><li><b>Citric acid cycle</b><span>Occurs in the mitochondrial matrix in eukaryotic cells.</span></li><li><b>Oxidative phosphorylation</b><span>Uses the inner mitochondrial membrane and ATP synthase.</span></li></ol>
+            <small class="cell-model-note">ATP yield is an estimate for typical eukaryotic aerobic respiration (about 30–32 ATP per glucose); actual yields vary. The no-oxygen branch illustrates lactate fermentation in human cells.</small>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="genetics-section" id="genetics-lab">
@@ -271,5 +296,6 @@
 
   <footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span>BIO<span class="brand-accent">VERSE</span></span></a><span>Explore life. Understand science.</span><span>BUILT WITH CURIOSITY · <span id="year"></span></span></footer>
   <script src="script.js?v=3.2.0"></script>
+  <script src="cell-processes.js?v=3.3.0"></script>
 </body>
 </html>
