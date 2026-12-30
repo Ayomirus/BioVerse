@@ -22,11 +22,13 @@ for (const src of localScripts) {
   if (!fs.existsSync(file)) errors.push("Missing local script: " + src);
 }
 
-for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways", "plantCellStage", "photosynthesisExperiment", "cell-processes", "divisionExperiment", "proteinTrafficExperiment", "signallingExperiment", "apoptosisExperiment", "cell-cycle-checkpoints"]) {
+for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways", "plantCellStage", "photosynthesisExperiment", "cell-processes", "divisionExperiment", "proteinTrafficExperiment", "signallingExperiment", "apoptosisExperiment", "cell-cycle-checkpoints", "geneticsStage", "geneticsStatus", "geneticsProgress", "replicationSequence", "transcriptionDNA", "translationRNA"]) {
   if (!idSet.has(required)) errors.push("Missing core learning section: " + required);
 }
 if (!css.includes("@media(max-width:600px)") && !css.includes("@media (max-width: 600px)")) errors.push("Missing mobile CSS breakpoint at 600px.");
 if (!css.includes("touch-action")) errors.push("Missing touch interaction styling.");
+if (!html.includes("script.js?v=12.1.0")) errors.push("Main JavaScript asset cache version is stale.");
+if (!html.includes("styles.css?v=12.1.0")) errors.push("Main stylesheet cache version is stale.");
 
 if (errors.length) {
   console.error(errors.join("\n"));
