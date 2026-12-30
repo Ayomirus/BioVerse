@@ -1,0 +1,91 @@
+// BioVerse 3.0 — interactive Genetics Laboratory
+// Educational 3D models are schematic, not atomic-resolution molecular structures.
+export function createGeneticsLab(THREE, mount) {
+  if (!mount) return null;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"default"}); }
+  catch (error) { mount.dataset.state="fallback"; return null; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  renderer.setSize(mount.clientWidth,mount.clientHeight);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.18;
+  renderer.domElement.className="genetics-canvas";
+  renderer.domElement.setAttribute("role","img");
+  renderer.domElement.setAttribute("aria-label","Interactive 3D DNA and genetics model. Drag to rotate and pinch to zoom.");
+  mount.append(renderer.domElement);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(36,mount.clientWidth/mount.clientHeight,.1,100);
+  camera.position.set(0,0,7.2);
+  scene.add(new THREE.HemisphereLight(0xb8e8ff,0x15152d,2));
+  const key=new THREE.PointLight(0x55e8ed,70,16);key.position.set(3,4,5);scene.add(key);
+  const fill=new THREE.PointLight(0xa67bff,55,14);fill.position.set(-4,-2,3);scene.add(fill);
+  const root=new THREE.Group();scene.add(root);
+  const mat=(color,emissive=0)=>new THREE.MeshStandardMaterial({color,roughness:.34,metalness:.05,emissive,emissiveIntensity:emissive?0.35:0});
+  const blue=mat(0x55c9ed,0x0b4259),violet=mat(0xb28aff,0x3c1d6c),aMat=mat(0x5ee4c1,0x124d3e),tMat=mat(0xf3c36d,0x69451a),gMat=mat(0x78a8ff,0x203e79),cMat=mat(0xf18cbd,0x642344),rnaMat=mat(0xffc36f,0x75420e);
+  const spheres=[];
+  function strand(points,material,r=.035){const curve=new THREE.CatmullRomCurve3(points);const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(40,points.length*3),r,8,false),material);root.add(mesh);return mesh;}
+  function bead(pos,material,r=.055){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);m.position.copy(pos);root.add(m);spheres.push(m);return m;}
+  const basePairs=[];
+  for(let i=0;i<=64;i++){
+    const y=(i/64-.5)*4.8,theta=i/64*Math.PI*5.5;
+    const p1=new THREE.Vector3(Math.cos(theta)*.72,y,Math.sin(theta)*.72);
+    const p2=new THREE.Vector3(-Math.cos(theta)*.72,y,-Math.sin(theta)*.72);
+    if(i%2===0){basePairs.push([p1,p2]);}
+  }
+  strand(basePairs.map(p=>p[0]),blue,.045);
+  strand(basePairs.map(p=>p[1]),violet,.045);
+  basePairs.forEach(([p1,p2],i)=>{
+    const pair=i%4===0?[[aMat,tMat],[gMat,cMat]][Math.floor(i/4)%2]:[[gMat,cMat],[aMat,tMat]][Math.floor(i/4)%2];
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,p1.distanceTo(p2),8),pair[0]);
+    m.position.copy(p1).add(p2).multiplyScalar(.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),p2.clone().sub(p1).normalize());
+    root.add(m);
+    bead(p1,pair[0],.055);bead(p2,pair[1],.055);
+  });
+  const haloMat=new THREE.MeshBasicMaterial({color:0x5bdce9,transparent:true,opacity:.12});
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(1.25,.012,6,100),haloMat);halo.rotation.x=Math.PI/2;root.add(halo);
+  const replication=new THREE.Group();root.add(replication);
+  const forkMat=mat(0xffd47a,0x704515);
+  for(let i=0;i<9;i++){
+    const y=-1.65+i*.19;
+    const left=new THREE.Mesh(new THREE.SphereGeometry(.045,12,8),forkMat);left.position.set(-.85-i*.035,y,.1);replication.add(left);
+    const right=left.clone();right.position.x=-left.position.x;replication.add(right);
+  }
+  const rna=new THREE.Group();root.add(rna);
+  const rnaPoints=[];for(let i=0;i<28;i++){const t=i/27*Math.PI*2.5;rnaPoints.push(new THREE.Vector3(.9+Math.cos(t)*.22,-1.7+i*.12,.2+Math.sin(t)*.22));}
+  const rnaStrand=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rnaPoints),70,.04,8,false),rnaMat);rna.add(rnaStrand);
+  for(let i=0;i<12;i++)bead(new THREE.Vector3(.9+Math.cos(i*.58)*.22,-1.7+i*.19,.2+Math.sin(i*.58)*.22),[aMat,tMat,gMat,cMat][i%4],.05).parent.remove(spheres[spheres.length-1]);
+  const ribosome=new THREE.Group();root.add(ribosome);
+  const upper=new THREE.Mesh(new THREE.SphereGeometry(.52,28,20),mat(0x55c9d0,0x174e5c));upper.scale.set(1.2,.55,.8);upper.position.set(.15,-.5,.35);ribosome.add(upper);
+  const lower=new THREE.Mesh(new THREE.SphereGeometry(.38,24,18),mat(0x9a83ef,0x39296c));lower.scale.set(1.15,.55,.8);lower.position.set(.12,-.95,.35);ribosome.add(lower);
+  const peptide= new THREE.Group();root.add(peptide);
+  for(let i=0;i<8;i++){const aa=bead(new THREE.Vector3(.35+i*.12,.1+i*.15,.45+Math.sin(i)*.08),[aMat,tMat,gMat,cMat][i%4],.075);aa.parent.remove(aa);peptide.add(aa);}
+  const modes={
+    dna:{title:"DNA structure",caption:"DNA is a double helix made from two antiparallel nucleotide strands. A pairs with T; G pairs with C.",show:"The paired strands store genetic information in the sequence of their bases.",focus:7.2},
+    replication:{title:"DNA replication",caption:"The double helix is unwound and each original strand acts as a template. Each daughter DNA molecule contains one old and one newly made strand.",show:"Replication is semiconservative and uses complementary base pairing.",focus:7.2},
+    transcription:{title:"Transcription",caption:"RNA polymerase uses one DNA strand as a template to synthesize an RNA molecule. In RNA, uracil (U) replaces thymine (T).",show:"In eukaryotes, primary transcripts are processed before mature mRNA is exported.",focus:7.2},
+    translation:{title:"Translation",caption:"A ribosome reads mRNA codons and links amino acids into a polypeptide. Transfer RNAs help match codons with amino acids.",show:"The genetic code maps mRNA codons to amino acids; a start codon establishes the reading frame.",focus:7.2}
+  };
+  let mode="dna",playing=false,frame=0,zoom=7.2,rotX=.08,rotY=.2,drag=false,lastX=0,lastY=0;
+  const buttons=[...document.querySelectorAll(".genetics-mode")];
+  const title=document.querySelector("#geneticsModeTitle"),caption=document.querySelector("#geneticsCaption"),detail=document.querySelector("#geneticsDetail");
+  const play=document.querySelector("#geneticsPlay");
+  function setMode(next){if(!modes[next])return;mode=next;buttons.forEach(b=>{const active=b.dataset.geneticsMode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});if(title)title.textContent=modes[mode].title;if(caption)caption.textContent=modes[mode].caption;if(detail)detail.textContent=modes[mode].show;replication.visible=mode==="replication";rna.visible=mode==="transcription";ribosome.visible=mode==="translation";peptide.visible=mode==="translation";root.rotation.set(.08,.2,0);rotX=.08;rotY=.2;}
+  buttons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.geneticsMode)));
+  play?.addEventListener("click",()=>{playing=!playing;play.textContent=playing?"Ⅱ Pause animation":"▶ Play animation";play.setAttribute("aria-pressed",String(playing));});
+  const canvas=renderer.domElement;
+  canvas.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture?.(e.pointerId);});
+  canvas.addEventListener("pointermove",e=>{if(!drag)return;rotY+=(e.clientX-lastX)*.008;rotX=Math.max(-1.1,Math.min(1.1,rotX+(e.clientY-lastY)*.008));lastX=e.clientX;lastY=e.clientY;});
+  canvas.addEventListener("pointerup",()=>drag=false);canvas.addEventListener("pointercancel",()=>drag=false);
+  canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(5,Math.min(10,zoom+e.deltaY*.006));},{passive:false});
+  let pinchDistance=0,pinchZoom=zoom;const pointers=new Map();
+  canvas.addEventListener("pointerdown",e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const p=[...pointers.values()];pinchDistance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);pinchZoom=zoom;}});
+  canvas.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const p=[...pointers.values()];zoom=Math.max(5,Math.min(10,pinchZoom-(Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)-pinchDistance)*.018));}});
+  canvas.addEventListener("pointerup",e=>pointers.delete(e.pointerId));canvas.addEventListener("pointercancel",e=>pointers.delete(e.pointerId));
+  const resize=new ResizeObserver(()=>{const w=mount.clientWidth,h=mount.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});resize.observe(mount);
+  function animate(){frame=requestAnimationFrame(animate);if(playing){if(mode==="dna")root.rotation.y+=.008;if(mode==="replication")replication.rotation.y=Math.sin(frame*.035)*.3;if(mode==="transcription")rna.position.x=Math.sin(frame*.025)*.2;if(mode==="translation")peptide.position.y=Math.sin(frame*.03)*.12;}root.rotation.x+=(rotX-root.rotation.x)*.08;root.rotation.y+=(rotY-root.rotation.y)*.08;camera.position.z+=(zoom-camera.position.z)*.08;camera.lookAt(0,0,0);renderer.render(scene,camera);}
+  setMode("dna");animate();
+  mount.dataset.state="ready";
+  return {setMode,dispose(){cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();}};
+}
