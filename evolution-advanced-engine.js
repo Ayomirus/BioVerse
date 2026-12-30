@@ -28,8 +28,11 @@ export function simulatePopulationDivergence(options={}){
  let p1=start,p2=start;const history=[{generation:0,populationOne:p1,populationTwo:p2,divergence:0}];
  for(let g=1;g<=generations;g++){
   // Each population experiences selection favouring opposite alleles.
-  const selected1=p1/(p1+(1-p1)*(1-s)||1);
-  const selected2=p2*(1-s)/(p2*(1-s)+(1-p2)||1);
+  const q1=1-p1,q2=1-p2,h=.5;
+  const mean1=p1*p1+2*p1*q1*(1-h*s)+q1*q1*(1-s);
+  const mean2=p2*p2*(1-s)+2*p2*q2*(1-h*s)+q2*q2;
+  const selected1=mean1?(p1*p1+p1*q1*(1-h*s))/mean1:p1;
+  const selected2=mean2?(p2*p2*(1-s)+p2*q2*(1-h*s))/mean2:p2;
   p1=binomial(2*N,selected1,rng1)/(2*N);
   p2=binomial(2*N,selected2,rng2)/(2*N);
   history.push({generation:g,populationOne:p1,populationTwo:p2,divergence:Math.abs(p1-p2)});
