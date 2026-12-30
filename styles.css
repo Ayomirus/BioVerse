@@ -396,3 +396,9 @@
 .genetics-model canvas{max-width:100%;}
 .genetics-status-error{color:#ffb6a6!important;}
 @media(max-width:760px){.genetics-model{height:320px;min-height:280px}.genetics-stage-top{align-items:flex-start;flex-wrap:wrap;font-size:8px}.genetics-mode{min-width:calc(33.333% - 6px);}}
+
+/* Evolution 4.1 population-frequency history */
+.evolution-history{margin-top:12px;padding:12px;border:1px solid rgba(110,172,213,.14);border-radius:5px;background:rgba(5,13,24,.45)}
+.evolution-history-heading,.evolution-history-axis{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.evolution-history-heading span{color:#8299ae;font:8px var(--display);letter-spacing:.8px}.evolution-history-heading b{color:#a7dcd4;font:500 10px var(--display)}
+.evolution-history svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}.evolution-history-grid{fill:none;stroke:rgba(135,164,190,.18);stroke-width:1;stroke-dasharray:3 5}.evolution-history-trace{fill:none;stroke:#65d9c0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.evolution-history-marker{fill:#f5d17e;stroke:#fff;stroke-width:1.5}.evolution-history-axis{color:#8299ae;font:8px var(--display);letter-spacing:.5px}
