@@ -22,7 +22,7 @@ for (const src of localScripts) {
   if (!fs.existsSync(file)) errors.push("Missing local script: " + src);
 }
 
-for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways", "plantCellStage", "photosynthesisExperiment", "cell-processes", "divisionExperiment", "proteinTrafficExperiment", "signallingExperiment", "apoptosisExperiment", "cell-cycle-checkpoints", "geneticsStage", "geneticsStatus", "geneticsProgress", "replicationSequence", "transcriptionDNA", "translationRNA"]) {
+for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "evolutionHistoryTrace", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways", "plantCellStage", "photosynthesisExperiment", "cell-processes", "divisionExperiment", "proteinTrafficExperiment", "signallingExperiment", "apoptosisExperiment", "cell-cycle-checkpoints", "geneticsStage", "geneticsStatus", "geneticsProgress", "replicationSequence", "transcriptionDNA", "translationRNA"]) {
   if (!idSet.has(required)) errors.push("Missing core learning section: " + required);
 }
 if (!css.includes("@media(max-width:600px)") && !css.includes("@media (max-width: 600px)")) errors.push("Missing mobile CSS breakpoint at 600px.");
