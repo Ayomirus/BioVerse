@@ -52,7 +52,7 @@ export function simulateQuantitativeSelection(options={}){
  const histogram=()=>{const bins=Array(16).fill(0);for(const x of traits){const i=Math.max(0,Math.min(15,Math.floor((x+4)/.5)));bins[i]++;}return bins;};
  history.push({generation:0,...stats()});
  for(let g=1;g<=steps;g++){
-  const weights=traits.map(x=>{let fit;if(mode==="directional")fit=Math.exp(-.5*((x-optimum)/1.15)**2);else if(mode==="stabilizing")fit=Math.exp(-.5*(x/.75)**2);else fit=.2+.8*(1-Math.exp(-.5*((Math.abs(x)-1.7)/.55)**2));return 1-strength*(1-fit);});
+  const weights=traits.map(x=>{let fit;if(mode==="directional")fit=Math.exp(-.5*((x-optimum)/1.15)**2);else if(mode==="stabilizing")fit=Math.exp(-.5*(x/.75)**2);else fit=.15+.85*Math.max(Math.exp(-.5*((x-1.7)/.55)**2),Math.exp(-.5*((x+1.7)/.55)**2));return 1-strength*(1-fit);});
   const total=weights.reduce((a,b)=>a+b,0),next=[];
   for(let i=0;i<N;i++){let pick=rng()*total,j=0;while(j<weights.length-1&&pick>=weights[j]){pick-=weights[j];j++;}next.push(traits[j]+normal()*mutation);}
   traits=next;history.push({generation:g,...stats()});
