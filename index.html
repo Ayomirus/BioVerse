@@ -424,6 +424,23 @@
               <div class="cell-experiment-result"><b>How should this be interpreted?</b><p id="evoCladogramInsight">Choose a candidate tree to compare the minimum number of character-state changes.</p></div>
               <small class="cell-model-note">This uses a deliberately small, simplified character matrix and three candidate topologies. Lowest parsimony score means “best supported among these candidates under this method”, not proven ancestry. No DNA sequence alignment, statistical support, fossil calibration, or broad taxon sampling is included.</small>
             </article>
+            <article class="evolution-advanced-card evolution-isolation-card">
+              <span class="molecular-kicker">EXPERIMENT 006 · REPRODUCTIVE ISOLATION</span><h3>Explore barriers to gene flow</h3><p>Change prezygotic and postzygotic compatibility to see how successive reproductive barriers can reduce potential gene exchange between populations.</p>
+              <div class="evolution-advanced-controls">
+                <div class="cell-range-row"><label for="evoContact">Baseline population contact <output id="evoContactValue">50%</output></label><input id="evoContact" type="range" min="0" max="100" value="50"></div>
+                <div class="cell-range-row"><label for="evoTemporal">Temporal compatibility <output id="evoTemporalValue">100%</output></label><input id="evoTemporal" type="range" min="0" max="100" value="100"></div>
+                <div class="cell-range-row"><label for="evoHabitat">Habitat overlap <output id="evoHabitatValue">100%</output></label><input id="evoHabitat" type="range" min="0" max="100" value="100"></div>
+                <div class="cell-range-row"><label for="evoBehaviour">Behavioural compatibility <output id="evoBehaviourValue">100%</output></label><input id="evoBehaviour" type="range" min="0" max="100" value="100"></div>
+                <div class="cell-range-row"><label for="evoMechanical">Mechanical compatibility <output id="evoMechanicalValue">100%</output></label><input id="evoMechanical" type="range" min="0" max="100" value="100"></div>
+                <div class="cell-range-row"><label for="evoGametic">Gametic compatibility <output id="evoGameticValue">100%</output></label><input id="evoGametic" type="range" min="0" max="100" value="100"></div>
+                <div class="cell-range-row"><label for="evoHybridSurvival">Hybrid survival <output id="evoHybridSurvivalValue">100%</output></label><input id="evoHybridSurvival" type="range" min="0" max="100" value="100"></div>
+                <div class="cell-range-row"><label for="evoHybridFertility">Hybrid fertility <output id="evoHybridFertilityValue">100%</output></label><input id="evoHybridFertility" type="range" min="0" max="100" value="100"></div>
+              </div>
+              <div class="evolution-divergence-readouts"><div><span>PREZYGOTIC PASS-THROUGH</span><b id="evoPrezygoticValue">—</b></div><div><span>POSTZYGOTIC PASS-THROUGH</span><b id="evoPostzygoticValue">—</b></div><div><span>MODELLED GENE FLOW</span><b id="evoGeneFlowValue">—</b></div></div>
+              <div class="evolution-isolation-bars" id="evoBarrierRows"></div>
+              <div class="cell-experiment-result"><b>What does this mean?</b><p id="evoIsolationInsight">Adjust the barriers to explore how reproductive compatibility changes potential gene flow.</p></div>
+              <small class="cell-model-note">Each slider is an illustrative conditional pass-through fraction; the engine multiplies them as sequential gates. This is not a biological speciation test, measured mating probability, or prediction for any real species.</small>
+            </article>
           <p class="evolution-model-note">The original natural-selection and drift experiment remains available above. The added experiments are separate teaching models; none captures the full complexity of real evolutionary histories.</p>
         </div>
       </div>
@@ -796,5 +813,6 @@
   <script type="module" src="ecology-lab.js?v=1.0.0"></script>
   <script type="module" src="ecology-trophic-lab.js?v=2.0.0"></script>
   <script type="module" src="evolution-cladistics-lab.js?v=4.4.0"></script>
+  <script type="module" src="evolution-isolation-lab.js?v=4.5.0"></script>
 </body>
 </html>
