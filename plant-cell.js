@@ -10,7 +10,8 @@ chloroplast:["Chloroplast","A photosynthetic organelle. Light reactions occur in
 nucleus:["Nucleus","Contains most of the plant cell's DNA and coordinates gene expression. The nucleolus is involved in ribosome-subunit production."],
 mitochondrion:["Mitochondrion","Carries out major steps of aerobic respiration and supplies ATP. Plant cells contain mitochondria as well as chloroplasts."]
 };
-function choose(key){const d=descriptions[key];$("plantPartTitle").textContent=d[0];$("plantPartDescription").textContent=d[1];document.querySelectorAll("[data-plant-part]").forEach(b=>{const on=b.dataset.plantPart===key;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});}
+const partObjects={};
+function choose(key){const d=descriptions[key];Object.entries(partObjects).forEach(([name,objects])=>objects.forEach(obj=>{if(obj.material)obj.material.emissiveIntensity=name===key?1.05:(name==="wall"?.35:name==="membrane"?.5:name==="vacuole"?.25:name==="chloroplast"?.45:name==="nucleus"?.45:.35);}));$("plantPartTitle").textContent=d[0];$("plantPartDescription").textContent=d[1];document.querySelectorAll("[data-plant-part]").forEach(b=>{const on=b.dataset.plantPart===key;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});}
 if(mount){
  try{
   const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
@@ -18,16 +19,16 @@ if(mount){
   const root=new THREE.Group();scene.add(root);scene.add(new THREE.HemisphereLight(0xd9ffe9,0x1a2630,2));const keyLight=new THREE.PointLight(0x85e6bc,75,15);keyLight.position.set(3,4,5);scene.add(keyLight);const fill=new THREE.PointLight(0x8e9dff,40,12);fill.position.set(-4,-2,2);scene.add(fill);
   const mat=(color,extra={})=>new THREE.MeshPhysicalMaterial({color,roughness:.42,metalness:.02,clearcoat:.45,...extra});
   const wallMat=mat(0x9dbe72,{transparent:true,opacity:.25,side:THREE.DoubleSide,emissive:0x344c1e,emissiveIntensity:.35});
-  const wall=new THREE.Mesh(new THREE.BoxGeometry(4.7,3.15,2.1),wallMat);root.add(wall);
+  const wall=new THREE.Mesh(new THREE.BoxGeometry(4.7,3.15,2.1),wallMat);root.add(wall);partObjects.wall=[wall];
   const membrane=new THREE.Mesh(new THREE.BoxGeometry(4.48,2.93,1.91),mat(0x5ccab3,{transparent:true,opacity:.12,side:THREE.DoubleSide,emissive:0x145347,emissiveIntensity:.5}));root.add(membrane);
   const vacMat=mat(0x75a8db,{transparent:true,opacity:.3,side:THREE.DoubleSide,emissive:0x203e6e,emissiveIntensity:.25});
-  const vac=new THREE.Mesh(new THREE.BoxGeometry(2.65,1.78,1.32),vacMat);vac.position.set(.05,-.03,0);root.add(vac);
+  const vac=new THREE.Mesh(new THREE.BoxGeometry(2.65,1.78,1.32),vacMat);vac.position.set(.05,-.03,0);root.add(vac);partObjects.vacuole=[vac,tonoplast];
   const tonoplast=new THREE.Mesh(new THREE.BoxGeometry(2.72,1.84,1.37),mat(0x91c5e9,{transparent:true,opacity:.3,side:THREE.DoubleSide}));tonoplast.position.copy(vac.position);root.add(tonoplast);
   const chloroplastMat=mat(0x4da66a,{emissive:0x123f22,emissiveIntensity:.45}),thylakoidMat=mat(0x9ae17a,{emissive:0x326a35,emissiveIntensity:.45});
   const chloroplasts=[];
   const positions=[[-1.55,1.0,.25],[-.55,1.13,.5],[.7,1.12,.35],[1.6,.7,.1],[-1.65,-.75,.35],[-.75,-1.12,.2],[.75,-1.1,.3],[1.65,-.55,.2]];
-  positions.forEach((p,i)=>{const g=new THREE.Group();g.position.set(...p);g.rotation.z=(i%2?-.5:.5);const body=new THREE.Mesh(new THREE.SphereGeometry(.28,24,18),chloroplastMat);body.scale.set(1.35,.68,.65);g.add(body);for(let j=0;j<5;j++){const disc=new THREE.Mesh(new THREE.CylinderGeometry(.095,.095,.035,16),thylakoidMat);disc.rotation.x=Math.PI/2;disc.position.set(-.18+j*.09,0,.02);g.add(disc);}root.add(g);chloroplasts.push(g);});
-  const nucleus=new THREE.Mesh(new THREE.SphereGeometry(.39,28,22),mat(0x957ad6,{emissive:0x453078,emissiveIntensity:.45}));nucleus.position.set(-1.45,-.05,.4);root.add(nucleus);
+  positions.forEach((p,i)=>{const g=new THREE.Group();g.position.set(...p);g.rotation.z=(i%2?-.5:.5);const body=new THREE.Mesh(new THREE.SphereGeometry(.28,24,18),chloroplastMat);body.scale.set(1.35,.68,.65);g.add(body);for(let j=0;j<5;j++){const disc=new THREE.Mesh(new THREE.CylinderGeometry(.095,.095,.035,16),thylakoidMat);disc.rotation.x=Math.PI/2;disc.position.set(-.18+j*.09,0,.02);g.add(disc);}root.add(g);chloroplasts.push(g);});partObjects.chloroplast=chloroplasts;
+  const nucleus=new THREE.Mesh(new THREE.SphereGeometry(.39,28,22),mat(0x957ad6,{emissive:0x453078,emissiveIntensity:.45}));nucleus.position.set(-1.45,-.05,.4);root.add(nucleus);partObjects.nucleus=[nucleus,nucleolus];
   const nucleolus=new THREE.Mesh(new THREE.SphereGeometry(.12,18,14),mat(0xe6b8f4));nucleolus.position.set(-1.32,.02,.7);root.add(nucleolus);
   const mitoMat=mat(0xd88d62,{emissive:0x63301c,emissiveIntensity:.35});
   [[-1.65,.15,-.45],[1.5,1.0,-.3],[1.65,-1,.3],[-.8,-1.25,-.5]].forEach(p=>{const g=new THREE.Group();g.position.set(...p);const b=new THREE.Mesh(new THREE.SphereGeometry(.16,20,14),mitoMat);b.scale.set(1.5,.7,.7);g.add(b);for(let i=0;i<3;i++){const c=new THREE.Mesh(new THREE.TorusGeometry(.09,.012,5,16),mat(0xf2c08c));c.position.x=(i-1)*.07;g.add(c);}root.add(g);});
