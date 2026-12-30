@@ -1,5 +1,5 @@
 /* BioVerse 5.3 — interactive neuron, action potential and synapse models */
-import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynapse, describeTransmitter, calculateSummation, simulatePlasticity, estimateConduction, getRefractoryState, modelTransmitterClearance, simulateReceptorActivation, simulateNeuralCircuit, simulateSensoryAdaptation } from "./neuroscience-engine.js";
+import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynapse, describeTransmitter, calculateSummation, simulatePlasticity, estimateConduction, getRefractoryState, modelTransmitterClearance, simulateReceptorActivation, simulateNeuralCircuit, simulateSensoryAdaptation, simulateStretchReflex, simulateMotorRecruitment } from "./neuroscience-engine.js";
 (async () => {
   "use strict";
   const $=selector=>document.querySelector(selector);
@@ -126,6 +126,12 @@ import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynap
   ["#circuitInput","#circuitInhibition"].forEach(id=>$(id)?.addEventListener("input",updateCircuit));updateCircuit();
   const updateSensory=()=>{const r=simulateSensoryAdaptation({stimulus:Number($("#sensoryStimulus").value),elapsed:Number($("#sensoryElapsed").value)});$("#sensoryStimulusValue").textContent=r.stimulus+"%";$("#sensoryElapsedValue").textContent=r.elapsed+" s";$("#sensoryResponse").textContent=r.response.toFixed(1)+" / 100";$("#sensoryResponseBar").style.width=r.fraction*100+"%";$("#sensoryState").textContent=r.state;$("#sensoryDetail").textContent=r.note;};
   ["#sensoryStimulus","#sensoryElapsed"].forEach(id=>$(id)?.addEventListener("input",updateSensory));updateSensory();
+
+
+  const updateReflex=()=>{const r=simulateStretchReflex({stretch:Number($("#reflexStretch").value),descendingDrive:Number($("#reflexDrive").value),spinalInhibition:Number($("#reflexInhibition").value)});$("#reflexStretchValue").textContent=r.stretch+"%";$("#reflexDriveValue").textContent=r.descendingDrive+"%";$("#reflexInhibitionValue").textContent=r.spinalInhibition+"%";[["#reflexSpindle",r.afferentFires],["#reflexSpinal",r.afferentFires],["#reflexMotor",r.alphaMotorFires],["#reflexMuscle",r.muscleForce>0]].forEach(([id,on])=>$(id).classList.toggle("active",on));$("#reflexResult").textContent=r.muscleForce+"% modelled muscle force";$("#reflexDetail").textContent=r.interpretation+" Afferent drive: "+r.afferentDrive+"; motor drive: "+r.alphaMotorDrive+". "+r.note;};
+  ["#reflexStretch","#reflexDrive","#reflexInhibition"].forEach(id=>$(id)?.addEventListener("input",updateReflex));updateReflex();
+  const updateMotor=()=>{const r=simulateMotorRecruitment({command:Number($("#motorCommand").value),fatigue:Number($("#motorFatigue").value)});$("#motorCommandValue").textContent=r.command+"%";$("#motorFatigueValue").textContent=r.fatigue+"%";r.units.forEach((u,i)=>$("#motorUnit"+["One","Two","Three"][i]).classList.toggle("active",u.recruited));$("#motorForce").textContent=r.forcePercent+"%";$("#motorForceBar").style.width=r.forcePercent+"%";$("#motorRecruitmentResult").textContent=r.recruited+" of 3 motor-unit groups recruited";$("#motorRecruitmentDetail").textContent=r.interpretation+" "+r.note;};
+  ["#motorCommand","#motorFatigue"].forEach(id=>$(id)?.addEventListener("input",updateMotor));updateMotor();
 
   $("#synapseStimulus")?.addEventListener("input",event=>{$("#synapseStimulusValue").textContent=event.target.value+"%";});
   $("#runSynapse")?.addEventListener("click",()=>{
