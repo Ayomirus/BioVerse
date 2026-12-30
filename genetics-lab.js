@@ -61,7 +61,16 @@ export function createGeneticsLab(THREE, mount) {
   const lower=new THREE.Mesh(new THREE.SphereGeometry(.38,24,18),mat(0x9a83ef,0x39296c));lower.scale.set(1.15,.55,.8);lower.position.set(.12,-.95,.35);ribosome.add(lower);
   const peptide= new THREE.Group();root.add(peptide);
   for(let i=0;i<8;i++){const aa=new THREE.Mesh(new THREE.SphereGeometry(.075,14,10),[aMat,tMat,gMat,cMat][i%4]);aa.position.set(.35+i*.12,.1+i*.15,.45+Math.sin(i)*.08);peptide.add(aa);}
+  const chromosome=new THREE.Group();root.add(chromosome);
+  const chromMat=mat(0xa78cff,0x38236f),centroMat=mat(0x6be4d6,0x15534e);
+  for(const side of [-1,1]){
+    const pts=[];for(let i=0;i<=48;i++){const t=i/48*Math.PI*2;pts.push(new THREE.Vector3(side*.24+Math.cos(t)*(.11+Math.abs(Math.sin(t))*.055),Math.sin(t)*1.05,Math.sin(t*2)*.08));}
+    const chromatid=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),90,.085,10,false),chromMat);chromosome.add(chromatid);
+    for(const y of [-1.02,1.02]){const cap=new THREE.Mesh(new THREE.SphereGeometry(.09,14,10),centroMat);cap.position.set(side*.24,y,0);chromosome.add(cap);}
+  }
+  const centromere=new THREE.Mesh(new THREE.SphereGeometry(.2,20,14),centroMat);centromere.scale.set(1,.7,.8);chromosome.add(centromere);
   const modes={
+    chromosome:{title:"Chromosome packaging",caption:"A chromosome is one long DNA molecule associated with proteins. When replicated, it consists of two sister chromatids joined at a centromere.",show:"The X-shaped teaching model represents a replicated chromosome; real chromosomes vary in shape and are not always X-shaped.",focus:7.2},
     dna:{title:"DNA structure",caption:"DNA is a double helix made from two antiparallel nucleotide strands. A pairs with T; G pairs with C.",show:"The paired strands store genetic information in the sequence of their bases.",focus:7.2},
     replication:{title:"DNA replication",caption:"The double helix is unwound and each original strand acts as a template. Each daughter DNA molecule contains one old and one newly made strand.",show:"Replication is semiconservative and uses complementary base pairing.",focus:7.2},
     transcription:{title:"Transcription",caption:"RNA polymerase uses one DNA strand as a template to synthesize an RNA molecule. In RNA, uracil (U) replaces thymine (T).",show:"In eukaryotes, primary transcripts are processed before mature mRNA is exported.",focus:7.2},
@@ -71,7 +80,7 @@ export function createGeneticsLab(THREE, mount) {
   const buttons=[...document.querySelectorAll(".genetics-mode")];
   const title=document.querySelector("#geneticsModeTitle"),caption=document.querySelector("#geneticsCaption"),detail=document.querySelector("#geneticsDetail");
   const play=document.querySelector("#geneticsPlay");
-  function setMode(next){if(!modes[next])return;mode=next;buttons.forEach(b=>{const active=b.dataset.geneticsMode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});if(title)title.textContent=modes[mode].title;if(caption)caption.textContent=modes[mode].caption;if(detail)detail.textContent=modes[mode].show;replication.visible=mode==="replication";rna.visible=mode==="transcription";ribosome.visible=mode==="translation";peptide.visible=mode==="translation";root.rotation.set(.08,.2,0);rotX=.08;rotY=.2;}
+  function setMode(next){if(!modes[next])return;mode=next;buttons.forEach(b=>{const active=b.dataset.geneticsMode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});if(title)title.textContent=modes[mode].title;if(caption)caption.textContent=modes[mode].caption;if(detail)detail.textContent=modes[mode].show;replication.visible=mode==="replication";rna.visible=mode==="transcription";ribosome.visible=mode==="translation";peptide.visible=mode==="translation";chromosome.visible=mode==="chromosome";root.rotation.set(.08,.2,0);rotX=.08;rotY=.2;}
   buttons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.geneticsMode)));
   play?.addEventListener("click",()=>{playing=!playing;play.textContent=playing?"Ⅱ Pause animation":"▶ Play animation";play.setAttribute("aria-pressed",String(playing));});
   const canvas=renderer.domElement;
@@ -81,7 +90,7 @@ export function createGeneticsLab(THREE, mount) {
   const release=e=>{pointers.delete(e.pointerId);drag=false;if(pointers.size===1){const p=[...pointers.values()][0];lastX=p.x;lastY=p.y;drag=true;}};canvas.addEventListener("pointerup",release);canvas.addEventListener("pointercancel",release);
   canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(5,Math.min(10,zoom+e.deltaY*.006));},{passive:false});
   const resize=new ResizeObserver(()=>{const w=mount.clientWidth,h=mount.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});resize.observe(mount);
-  function animate(){frame=requestAnimationFrame(animate);if(playing){if(mode==="dna")root.rotation.y+=.008;if(mode==="replication")replication.rotation.y=Math.sin(frame*.035)*.3;if(mode==="transcription")rna.position.x=Math.sin(frame*.025)*.2;if(mode==="translation")peptide.position.y=Math.sin(frame*.03)*.12;}root.rotation.x+=(rotX-root.rotation.x)*.08;root.rotation.y+=(rotY-root.rotation.y)*.08;camera.position.z+=(zoom-camera.position.z)*.08;camera.lookAt(0,0,0);renderer.render(scene,camera);}
+  function animate(){frame=requestAnimationFrame(animate);if(playing){if(mode==="dna")root.rotation.y+=.008;if(mode==="chromosome")chromosome.rotation.y+=.006;if(mode==="replication")replication.rotation.y=Math.sin(frame*.035)*.3;if(mode==="transcription")rna.position.x=Math.sin(frame*.025)*.2;if(mode==="translation")peptide.position.y=Math.sin(frame*.03)*.12;}root.rotation.x+=(rotX-root.rotation.x)*.08;root.rotation.y+=(rotY-root.rotation.y)*.08;camera.position.z+=(zoom-camera.position.z)*.08;camera.lookAt(0,0,0);renderer.render(scene,camera);}
   setMode("dna");animate();
   mount.dataset.state="ready";
   return {setMode,dispose(){cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();}};
