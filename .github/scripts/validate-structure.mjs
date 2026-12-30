@@ -31,6 +31,9 @@ if (!html.includes("script.js?v=12.2.0")) errors.push("Main JavaScript asset cac
 if (!html.includes("styles.css?v=12.3.0")) errors.push("Main stylesheet cache version is stale.");
 const evolutionModule = fs.readFileSync(path.join(root, "evolution-lab.js"), "utf8");
 const physiologyModule = fs.readFileSync(path.join(root, "physiology-lab.js"), "utf8");
+const neuroscienceModule = fs.readFileSync(path.join(root, "neuroscience-lab.js"), "utf8");
+if (!neuroscienceModule.includes('from "./neuroscience-engine.js"')) errors.push("Neuroscience Lab is not connected to its signalling engine.");
+if (!fs.existsSync(path.join(root, "neuroscience-engine.js"))) errors.push("Missing neuroscience signalling engine.");
 if (!physiologyModule.includes('from "./physiology-engine.js"')) errors.push("Physiology Lab is not connected to its calculation engine.");
 if (!fs.existsSync(path.join(root, "physiology-engine.js"))) errors.push("Missing physiology calculation engine.");
 if (!evolutionModule.includes('from "./evolution-engine.js"')) errors.push("Evolution Lab is not connected to its simulation engine.");
