@@ -44,3 +44,22 @@ export function simulateImmuneResponse({pathogenLoad=55,barrierIntegrity=70,prio
  const estimatedOnsetHours=Number((72-memory*.48).toFixed(1)),responseBalance=clamp(innateActivation*.42+adaptiveActivation*.58,0,100);
  return {pathogenLoad:load,barrierIntegrity:barrier,priorExposure:memory,entryPressure:Number(entryPressure.toFixed(1)),innateActivation:Number(innateActivation.toFixed(1)),adaptiveActivation:Number(adaptiveActivation.toFixed(1)),estimatedOnsetHours,responseBalance:Number(responseBalance.toFixed(1)),interpretation:entryPressure<10?"Barrier protection limits the modelled entry pressure.":memory>50?"Prior exposure raises the modelled adaptive response.":"The model shows an early innate response followed by a slower adaptive response.",note:"Dimensionless educational model only. It is not a diagnosis, infection-risk calculator, vaccine-effect estimate or treatment predictor. Real immune responses depend on pathogen biology, host genetics, tissue, age, health, dose, route and many interacting pathways."};
 }
+
+
+/** BioVerse Microbiology 3.0 — non-operational horizontal gene-transfer teaching model. */
+export const HORIZONTAL_TRANSFER_ROUTES=Object.freeze([
+ {id:"conjugation",title:"Conjugation",detail:"A donor bacterium transfers plasmid DNA to a recipient through a contact-dependent transfer system. The transferred DNA may be maintained if it is compatible with the recipient and can replicate there. Real transfer depends on plasmid and host biology."},
+ {id:"transformation",title:"Transformation",detail:"A competent bacterium takes up extracellular DNA released into its environment. DNA may be degraded, recombined into the chromosome or maintained as a replicon only when biological compatibility requirements are met."},
+ {id:"transduction",title:"Transduction",detail:"A bacteriophage can move bacterial DNA between cells when host DNA is mistakenly packaged or transferred during a phage cycle. Generalised and specialised transduction differ in which bacterial genes can be moved."}
+].map(Object.freeze));
+export function getHorizontalTransferRoute(index){return Number.isInteger(index)&&index>=0&&index<HORIZONTAL_TRANSFER_ROUTES.length?{...HORIZONTAL_TRANSFER_ROUTES[index]}:null;}
+export function simulateHorizontalGeneTransfer({donorPrevalence=25,environmentalDNA=30,phageTransferOpportunity=15,recipientPopulation=10000}={}){
+ const clamp=(v,a,b,d=a)=>Math.max(a,Math.min(b,Number.isFinite(Number(v))?Number(v):d));
+ const donor=clamp(donorPrevalence,0,100,25),dna=clamp(environmentalDNA,0,100,30),phage=clamp(phageTransferOpportunity,0,100,15),recipients=Math.round(clamp(recipientPopulation,100,1000000,10000));
+ // Coefficients are deliberately abstract teaching weights, not measured transfer rates.
+ const conjugation=1-Math.exp(-0.0009*donor),transformation=1-Math.exp(-0.00045*dna),transduction=1-Math.exp(-0.0003*phage);
+ const noTransfer=(1-conjugation)*(1-transformation)*(1-transduction),combined=1-noTransfer;
+ const gained=Math.round(recipients*combined);
+ const routeShare=combined?{conjugation:Number((conjugation/combined*100).toFixed(1)),transformation:Number((transformation/combined*100).toFixed(1)),transduction:Number((transduction/combined*100).toFixed(1))}:{conjugation:0,transformation:0,transduction:0};
+ return {donorPrevalence:donor,environmentalDNA:dna,phageTransferOpportunity:phage,recipientPopulation:recipients,routeProbabilities:{conjugation:Number((conjugation*100).toFixed(3)),transformation:Number((transformation*100).toFixed(3)),transduction:Number((transduction*100).toFixed(3))},combinedTransferFraction:Number((combined*100).toFixed(3)),illustrativeRecipientsGainingTrait:gained,routeShare,interpretation:gained===0?"No transfer events are represented under these illustrative settings.": "The model combines three distinct horizontal-transfer routes; acquisition does not guarantee gene expression or a stable, beneficial phenotype.",note:"Dimensionless, non-operational teaching model. The route weights are invented for illustration, not observed frequencies or biological rate constants. It does not model DNA sequences, transfer machinery, phage infection protocols, gene expression, plasmid compatibility, fitness costs or clinical antimicrobial resistance."};
+}
