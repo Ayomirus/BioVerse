@@ -218,3 +218,38 @@
 .respiration-stages li.process-done{border-color:rgba(67,216,176,.27);background:rgba(67,216,176,.055)}.respiration-stages li.process-paused{opacity:.65}
 @media(max-width:700px){.cell-experiments{padding-top:38px}.cell-experiments-heading{text-align:left}.cell-experiment-grid{grid-template-columns:1fr;gap:12px}.cell-experiment-card{padding:16px}.cell-experiment-card>p{min-height:0;font-size:12px}.cell-experiment-card h4{font-size:19px}.cell-experiment-card>label:not(.cell-check),.cell-range-row label{font-size:10px}.cell-experiment-result p{font-size:12px}.cell-model-note{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.concentration-track i{transition:none}}
+
+/* BioVerse 4.0 — Evolution Laboratory */
+.evolution-section{padding:96px 0;background:radial-gradient(ellipse at 18% 10%,rgba(73,160,135,.1),transparent 42%),#080f1b;border-block:1px solid var(--line)}
+.evolution-heading{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:end;margin-bottom:30px}
+.evolution-heading h2{font:600 clamp(36px,4.5vw,54px)/1.08 var(--display);letter-spacing:-2px;margin:18px 0}
+.evolution-heading>div:first-child>p{max-width:650px;color:#9aabbd;font-size:13px;line-height:1.8}
+.evolution-principle{padding:18px;border-left:2px solid #65d9c0;background:rgba(54,132,117,.09);display:grid;gap:8px}
+.evolution-principle b{font:500 14px var(--display);color:#d4f4eb}.evolution-principle span{font-size:11px;line-height:1.7;color:#9db4b7}
+.evolution-lab-card{padding:20px;border:1px solid rgba(110,172,213,.2);border-radius:9px;background:linear-gradient(145deg,rgba(17,31,51,.92),rgba(8,15,27,.97))}
+.evolution-lab-top{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);font:9px var(--display);letter-spacing:1px;color:#8198ad}
+.evolution-live{color:#6fe6c6}.evolution-workspace{display:grid;grid-template-columns:.82fr 1.18fr;gap:18px;padding-top:18px}
+.evolution-controls{display:grid;align-content:start;gap:14px}.evolution-controls>label{display:grid;gap:7px;color:#8da5ba;font:9px var(--display);letter-spacing:.6px}
+.evolution-controls select{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:5px;background:#091525;color:#d8e7f4;font:12px var(--font)}
+.evolution-slider label{display:flex;justify-content:space-between;gap:8px;color:#9aafc2;font-size:11px}.evolution-slider output{color:var(--cyan);font-variant-numeric:tabular-nums}
+.evolution-slider input{width:100%;min-height:25px;accent-color:#62dcd8}.evolution-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.evolution-actions button{min-height:42px;font-size:10px}
+.evolution-fitness{margin:0;padding:11px;border:1px solid rgba(110,172,213,.13);border-radius:5px;color:#a9c6ca;font-size:10px;line-height:1.6}
+.evolution-observatory{min-width:0}.evolution-stats{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.evolution-stats>div{display:grid;gap:5px}.evolution-stats span,.evolution-habitat-label{color:#8299ae;font:8px var(--display);letter-spacing:.8px}.evolution-stats b{color:#e0edf6;font:500 17px var(--display)}
+.evolution-habitat{padding:12px;border:1px solid rgba(110,172,213,.15);border-radius:6px;background:#0a1422}.evolution-habitat-label{display:flex;justify-content:space-between;gap:8px}
+.evolution-population{display:block;width:100%;height:auto;max-height:390px;margin:8px auto 0;border-radius:4px;background:linear-gradient(135deg,#101a2b,#0a1321);transition:background .2s}
+.evolution-population.light{background:linear-gradient(135deg,#d5d9d4,#aeb9bd)}.evolution-population circle{stroke-width:2;stroke:rgba(255,255,255,.4)}
+.evolution-population circle.dark{fill:#27364a;stroke:#71d9c8}.evolution-population circle.light{fill:#e8e5d8;stroke:#73808a}
+.evolution-frequency{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.evolution-frequency>div{padding:11px;border:1px solid rgba(110,172,213,.13);border-radius:5px;background:rgba(5,13,24,.45)}
+.evolution-frequency span{display:block;color:#8299ae;font:8px var(--display);letter-spacing:.5px}.evolution-frequency b{display:inline-block;margin-top:6px;color:#d8e7f4;font:500 17px var(--display)}
+.evolution-frequency strong{float:right;margin-top:8px;color:var(--cyan);font:500 12px var(--display)}
+.evolution-frequency-track{height:5px;margin-top:8px;overflow:hidden;border-radius:6px;background:#1b2a3d}.evolution-frequency-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5dd9c7,#a58af3);transition:width .2s}
+.evolution-observation{margin-top:12px;padding:13px;border-left:2px solid #65d9c0;background:rgba(54,132,117,.08)}
+.evolution-observation b{color:#d4f4eb;font:500 12px var(--display)}.evolution-observation p{margin:6px 0 0;color:#a0b4c7;font-size:11px;line-height:1.65}
+.evolution-explainer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.evolution-explainer-grid article{padding:14px;border:1px solid rgba(110,172,213,.14);border-radius:5px;background:rgba(5,13,24,.4)}
+.evolution-explainer-grid b{color:#bcece0;font:500 12px var(--display)}.evolution-explainer-grid p{margin:7px 0 0;color:#91a4b8;font-size:10px;line-height:1.65}
+.evolution-model-note{margin:15px 0 0;color:#71869c;font-size:9px;line-height:1.7}
+@media(max-width:850px){.evolution-heading{grid-template-columns:1fr;gap:14px}.evolution-workspace{grid-template-columns:1fr}.evolution-controls{grid-template-columns:1fr 1fr}.evolution-controls>label{min-width:0}.evolution-slider{min-width:0}.evolution-actions,.evolution-fitness{grid-column:1/-1}}
+@media(max-width:600px){.evolution-section{padding:65px 0}.evolution-lab-card{padding:13px}.evolution-heading h2{font-size:38px}.evolution-controls{grid-template-columns:1fr}.evolution-actions{grid-template-columns:1fr 1fr}.evolution-explainer-grid{grid-template-columns:1fr}.evolution-stats b{font-size:15px}.evolution-population{max-height:none}.evolution-habitat{padding:8px}.evolution-habitat-label{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.evolution-population,.evolution-frequency-track i{transition:none}}
