@@ -246,3 +246,12 @@ The Neuroscience Lab now adds interactive neurotransmitter/receptor comparisons 
 ## BioVerse 5.4 — Neural circuits and sensory coding
 
 The Neuroscience Lab adds a Hill-style receptor occupancy explorer with EC₅₀ and efficacy controls, a small sensory/inhibitory/motor feed-forward circuit, and an exponential sensory adaptation experiment. These qualitative models teach saturation, inhibitory gating and adaptation; they are not fitted pharmacology, detailed network dynamics or predictions of real neural responses.
+
+
+## BioVerse 5.5 — Spinal reflexes and motor control
+
+The Neuroscience Lab adds a stretch-reflex teaching experiment linking muscle-spindle stretch input, a sensory afferent, spinal integration, alpha motor-neuron output and muscle force. A simplified inhibitory influence demonstrates reciprocal inhibition of an antagonist pathway, while a descending-drive control illustrates modulation of spinal output.
+
+A second experiment demonstrates orderly motor-unit recruitment using three illustrative threshold groups (small/slow, medium fast fatigue-resistant, and large fast fatigable) and a bounded fatigue factor. It distinguishes recruitment from the additional role of motor-neuron firing rate in grading muscle force.
+
+These are qualitative teaching models, not diagnostic reflex tests, electromyography, calibrated muscle mechanics or quantitative neuromuscular predictions. Their thresholds and force capacities are illustrative; real reflexes and muscle force depend on spindle dynamics, synaptic circuitry, motoneuron excitability, muscle mechanics, contraction history and descending control.
