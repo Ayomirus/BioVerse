@@ -316,3 +316,10 @@ The Evolution Lab adds two diploid, single-locus experiments:
 - **Population divergence:** compare two isolated finite populations experiencing opposing selection. Track allele-frequency divergence across generations.
 
 These are reproducible stochastic teaching models, not species-specific forecasts. The first uses a Wright–Fisher-style generation update with random mating and genotype viability selection. The divergence experiment uses diploid genotype fitness and finite gene-copy sampling; its allele-frequency gap is not a reproductive-isolation metric and does not prove speciation. Neither model includes polygenic traits, linkage, recombination, age structure, complex demography, ecological feedback or empirical parameter fitting.
+
+
+### Evolution 4.3 — Quantitative trait selection
+
+A third Evolution experiment compares directional, stabilizing and disruptive selection acting on a continuously varying trait. The teaching model creates a finite population with normally distributed inherited trait values, applies an illustrative fitness curve, samples parents according to relative fitness and adds normally distributed inherited variation to offspring. It reports the final mean, standard deviation and trait histogram.
+
+The model is an abstract demonstration of how selection can shift or reshape a trait distribution. It does not infer genetic architecture, heritability, real organism fitness, or the causes of a measured trait distribution. Its fitness curves and variation parameters are illustrative.
