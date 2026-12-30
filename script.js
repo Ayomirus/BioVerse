@@ -144,7 +144,7 @@ window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);resize.disco
   report("● STARTING GENETICS ENGINE");
   let geneticsLabInstance=null;
   try{
-    const {createReplicationSimulation}=await import("./replication-engine.js?v=3.2.0");
+    const {createReplicationSimulation}=await import("./replication-engine.js?v=12.1.0");
 function bindReplicationSimulator(){
     const input=document.querySelector("#replicationSequence");
     const start=document.querySelector("#replicationStart");
@@ -194,7 +194,7 @@ function bindReplicationSimulator(){
   }
     bindReplicationSimulator();
     const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-    const {createGeneticsLab}=await import("./genetics-lab.js?v=3.2.0");
+    const {createGeneticsLab}=await import("./genetics-lab.js?v=12.1.0");
     let attempts=0;
     const start=()=>{
       if(!mount.isConnected)return;
@@ -213,7 +213,7 @@ function bindReplicationSimulator(){
 
 (async()=>{
  try{
-  const {transcribeCodingDNA,translateRNA,compareMutation}=await import("./molecular-processes.js?v=3.2.0");
+  const {transcribeCodingDNA,translateRNA,compareMutation}=await import("./molecular-processes.js?v=12.1.0");
   const $=s=>document.querySelector(s);
   const transcriptionInput=$("#transcriptionDNA"),transcribe=$("#runTranscription"),rnaOut=$("#transcriptionRNA"),transDetail=$("#transcriptionDetail");
   const transcriptionPrevious=$("#transcriptionPrevious"),transcriptionNext=$("#transcriptionNext"),transcriptionComplete=$("#transcriptionComplete"),transcriptionReset=$("#transcriptionReset"),transcriptionStage=$("#transcriptionStage");
