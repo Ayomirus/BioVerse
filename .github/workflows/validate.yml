@@ -30,5 +30,6 @@ jobs:
           node --check learning-pathways.js
           node --check plant-cell.js
           node --check cell-deep-dive.js
+          node --check cell-cycle.js
       - name: Validate website structure
         run: node .github/scripts/validate-structure.mjs
