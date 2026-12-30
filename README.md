@@ -165,3 +165,14 @@ The Evolution Lab introduces a population-level experiment in which learners can
 The model is a deliberately simplified haploid, two-phenotype teaching simulation with inherited traits, symmetric mutation and finite-population sampling. Selection changes expected reproductive contribution when a phenotype matches the selected environment; drift uses equal expected fitness and changes frequencies through random sampling. A bottleneck reduces the breeding population to a small random sample before the next expansion.
 
 This is not a complete population-genetics model: it omits sexual reproduction, age structure, migration, recombination, dominance, multiple loci, explicit genotype frequencies and changing ecological interactions. Its illustrative fitness values should not be interpreted as measured biological estimates.
+
+
+## BioVerse 5.0 — Neuroscience Laboratory
+
+The Neuroscience Lab introduces a procedural 3D multipolar-neuron teaching model with dendrites, soma, nucleus, axon, illustrative myelin segments, nodes of Ranvier and axon terminals. Learners can rotate and zoom the model and send a schematic signal along the axon.
+
+A guided action-potential experiment steps through resting potential, threshold, depolarisation, repolarisation, after-hyperpolarisation and return to rest. It explains voltage-gated Na+ and K+ channel states and distinguishes rapid repolarisation from the longer-term gradient-maintenance role of the Na+/K+ ATPase.
+
+A chemical-synapse experiment lets learners vary an illustrative presynaptic stimulus and block postsynaptic receptors to examine action-potential arrival, calcium-dependent vesicle release and receptor-mediated postsynaptic response.
+
+These are conceptual teaching models, not electrophysiology recordings or molecular simulations. Neuron geometry is schematic; the action-potential phases are representative; the synapse model does not specify a real neurotransmitter/receptor pair or model release probability, reuptake or detailed postsynaptic currents.
