@@ -7,7 +7,6 @@ test("migration shifts allele frequency toward source",()=>{const r=simulateAlle
 test("divergent selection separates isolated populations reproducibly",()=>{const o={seed:12,populationSize:500,generations:50,initialA:.5,selection:.4};const a=simulatePopulationDivergence(o),b=simulatePopulationDivergence(o);assert.deepEqual(a,b);assert.ok(a.final.divergence>0);assert.equal(a.history.length,51);});
 test("invalid inputs are clamped to supported ranges",()=>{const r=simulateAlleleDynamics({populationSize:-1,generations:999,initialA:5,selectionCoefficient:-1,dominance:5});assert.equal(r.populationSize,20);assert.equal(r.generations,250);assert.equal(r.initialA,1);assert.equal(r.selectionCoefficient,0);assert.equal(r.dominance,1);});
 
-import test from "node:test";import assert from "node:assert/strict";
 import {simulateQuantitativeSelection} from "../evolution-advanced-engine.js";
 test("quantitative trait simulation is reproducible and returns histogram",()=>{const o={seed:5,populationSize:300,generations:20,mode:"directional"};const a=simulateQuantitativeSelection(o),b=simulateQuantitativeSelection(o);assert.deepEqual(a,b);assert.equal(a.history.length,21);assert.equal(a.histogram.reduce((x,y)=>x+y,0),300);});
 test("directional selection shifts mean toward selected optimum",()=>{const r=simulateQuantitativeSelection({seed:2,populationSize:1000,generations:35,mode:"directional",selectionStrength:90,optimum:2,mutationSd:.05});assert.ok(r.final.mean>0.5);});
