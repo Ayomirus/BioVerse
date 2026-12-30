@@ -1,0 +1,7 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {simulateImmuneResponse,getImmuneResponseStage} from "../microbiology-engine.js";
+test("barrier integrity reduces modelled entry pressure",()=>{const strong=simulateImmuneResponse({barrierIntegrity:100}),weak=simulateImmuneResponse({barrierIntegrity:0});assert.equal(strong.entryPressure,0);assert.ok(weak.entryPressure>strong.entryPressure);});
+test("prior exposure increases adaptive response and shortens illustrative onset",()=>{const naive=simulateImmuneResponse({priorExposure:0}),memory=simulateImmuneResponse({priorExposure:100});assert.ok(memory.adaptiveActivation>naive.adaptiveActivation);assert.ok(memory.estimatedOnsetHours<naive.estimatedOnsetHours);});
+test("immune inputs are clamped to supported ranges",()=>{const r=simulateImmuneResponse({pathogenLoad:200,barrierIntegrity:-10,priorExposure:300});assert.equal(r.pathogenLoad,100);assert.equal(r.barrierIntegrity,0);assert.equal(r.priorExposure,100);});
+test("zero pathogen pressure produces no modelled activation",()=>{const r=simulateImmuneResponse({pathogenLoad:0});assert.equal(r.entryPressure,0);assert.equal(r.innateActivation,0);assert.equal(r.adaptiveActivation,0);});
+test("immune stages are ordered and invalid stage indexes return null",()=>{assert.equal(getImmuneResponseStage(0).title,"Barrier defence");assert.equal(getImmuneResponseStage(7).title,"Memory");assert.equal(getImmuneResponseStage(8),null);});
