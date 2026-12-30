@@ -129,6 +129,17 @@
         </div>
         <div class="cell-stage">
           <div class="stage-top"><span>SPECIMEN / ANIMAL CELL</span><span class="live-indicator" id="modelStatus">● 3D MODEL LOADING</span></div>
+          <div class="cell-lab-toolbar" aria-label="3D cell exploration controls">
+            <button type="button" class="lab-tool-button" id="resetCellView">↺ Whole cell</button>
+            <button type="button" class="lab-tool-button" id="toggleCellAnimation" aria-pressed="false">▶ Play process</button>
+          </div>
+          <div class="cell-process-tabs" role="group" aria-label="Choose a biological process">
+            <button type="button" class="process-tab active" data-process="none">Explore</button>
+            <button type="button" class="process-tab" data-process="mitochondria">ATP production</button>
+            <button type="button" class="process-tab" data-process="golgi">Golgi packaging</button>
+            <button type="button" class="process-tab" data-process="er">ER transport</button>
+          </div>
+          <p class="process-caption" id="processCaption" aria-live="polite">Select an organelle to focus it, or choose a process to see a guided animation.</p>
           <div class="interactive-cell" id="interactiveCell" aria-label="Interactive three-dimensional animal cell. Drag to rotate and use the mouse wheel or pinch to zoom.">
             <div class="stage-ring ring-one"></div><div class="stage-ring ring-two"></div>
             <div class="cell-body"><div class="cytoplasm"></div><div class="nucleus selected-part" id="nucleusPart"><div class="nucleolus"></div></div><div class="mito mito-a" id="mitoPart"></div><div class="mito mito-b"></div><div class="golgi"></div><div class="vesicle v-one"></div><div class="vesicle v-two"></div></div>
