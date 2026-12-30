@@ -253,3 +253,43 @@
 @media(max-width:850px){.evolution-heading{grid-template-columns:1fr;gap:14px}.evolution-workspace{grid-template-columns:1fr}.evolution-controls{grid-template-columns:1fr 1fr}.evolution-controls>label{min-width:0}.evolution-slider{min-width:0}.evolution-actions,.evolution-fitness{grid-column:1/-1}}
 @media(max-width:600px){.evolution-section{padding:65px 0}.evolution-lab-card{padding:13px}.evolution-heading h2{font-size:38px}.evolution-controls{grid-template-columns:1fr}.evolution-actions{grid-template-columns:1fr 1fr}.evolution-explainer-grid{grid-template-columns:1fr}.evolution-stats b{font-size:15px}.evolution-population{max-height:none}.evolution-habitat{padding:8px}.evolution-habitat-label{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.evolution-population,.evolution-frequency-track i{transition:none}}
+
+/* BioVerse 5.0 — Neuroscience Laboratory */
+.neuroscience-section{padding:96px 0;background:radial-gradient(ellipse at 80% 25%,rgba(123,101,191,.12),transparent 45%),#090f1c;border-block:1px solid var(--line)}
+.neuroscience-heading{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:end;margin-bottom:28px}
+.neuroscience-heading h2{font:600 clamp(36px,4.5vw,54px)/1.08 var(--display);letter-spacing:-2px;margin:18px 0}
+.neuroscience-heading>div:first-child>p{max-width:650px;color:#9aabbd;font-size:13px;line-height:1.8}
+.neuroscience-principle{padding:18px;border-left:2px solid #a58af3;background:rgba(123,101,191,.09);display:grid;gap:8px}
+.neuroscience-principle b{font:500 14px var(--display);color:#e4dafa}.neuroscience-principle span{font-size:11px;line-height:1.7;color:#aaa2c2}
+.neuron-model-card{padding:18px;border:1px solid rgba(110,172,213,.2);border-radius:8px;background:linear-gradient(145deg,rgba(17,31,51,.92),rgba(8,15,27,.97))}
+.neuron-card-top{display:flex;justify-content:space-between;gap:10px;color:#8198ad;font:9px var(--display);letter-spacing:1px}
+.neuron-model{height:330px;position:relative;overflow:hidden;margin-top:12px;border-radius:6px;background:radial-gradient(ellipse at center,rgba(74,89,145,.2),rgba(5,11,21,.35) 70%);touch-action:none}
+.neuron-canvas{display:block;width:100%;height:100%;outline:none;cursor:grab;touch-action:none}.neuron-canvas:active{cursor:grabbing}
+.neuron-model-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 2px;border-bottom:1px solid var(--line)}
+.neuron-model-controls>span{margin-left:auto;color:#71869c;font:8px var(--display);letter-spacing:.6px}
+.neuron-legend{display:flex;gap:14px;flex-wrap:wrap;padding:13px 2px 0;color:#9aafc2;font-size:9px}
+.neuron-legend span{display:flex;align-items:center;gap:6px}.neuron-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend-dendrite{background:#70b9e9}.legend-soma{background:#9a86e8}.legend-axon{background:#61d8cf}.legend-myelin{background:#d6c8a2}.legend-terminal{background:#9c88ed}
+.neuroscience-note{margin:12px 0 0;color:#71869c;font-size:9px;line-height:1.6}
+.neuroscience-experiment-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}
+.neuroscience-experiment-card{min-width:0;padding:19px;border:1px solid rgba(110,172,213,.2);border-radius:7px;background:linear-gradient(145deg,rgba(17,31,51,.88),rgba(8,15,27,.95))}
+.neuroscience-experiment-card h3{font:500 19px var(--display);margin:10px 0}.neuroscience-experiment-card>p{color:#91a4b8;font-size:11px;line-height:1.7;min-height:52px}
+.action-potential-chart{padding:8px 10px;border:1px solid rgba(110,172,213,.13);border-radius:5px;background:#091525}.action-potential-chart svg{display:block;width:100%;height:auto}
+.action-potential-readout{margin-top:12px;padding:13px;border-left:2px solid #a58af3;background:rgba(123,101,191,.09)}
+.action-potential-readout>div{display:flex;justify-content:space-between;gap:10px;color:#9e91c6;font:8px var(--display);letter-spacing:.7px}
+.action-potential-readout>div b{color:#e0d4ff;font-size:15px}.action-potential-readout h4{font:500 14px var(--display);margin:9px 0 5px;color:#e3eaf3}
+.action-potential-readout p{margin:0;color:#a0b4c7;font-size:11px;line-height:1.65}.action-potential-readout small{display:block;margin-top:9px;color:#81cfc3;font-size:9px;line-height:1.5}
+.neuroscience-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.neuroscience-actions button{min-height:40px}.neuroscience-actions button:disabled{opacity:.4;cursor:not-allowed}
+.synapse-diagram{display:grid;grid-template-columns:1fr;gap:0;margin:15px 0;padding:12px;border:1px solid rgba(110,172,213,.13);border-radius:5px;background:#091525;text-align:center}
+.synapse-terminal{position:relative;min-height:82px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid rgba(165,138,243,.25);border-radius:22px 22px 5px 5px;background:rgba(123,101,191,.12)}
+.synapse-terminal b,.synapse-post b{width:100%;color:#bcb0df;font:500 10px var(--display)}
+.vesicle-dot{width:13px;height:13px;border-radius:50%;background:#d9b7f7;border:2px solid #9678d5;box-shadow:0 0 8px rgba(165,138,243,.35)}
+.synapse-cleft{height:55px;display:flex;align-items:center;justify-content:center;gap:18px;position:relative}
+.synapse-cleft i{width:6px;height:6px;border-radius:50%;background:#f2c36d;box-shadow:0 0 8px rgba(242,195,109,.5)}
+.synapse-cleft span{position:absolute;right:4px;bottom:2px;color:#8299ae;font-size:8px}
+.synapse-post{min-height:65px;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;border:1px solid rgba(97,216,207,.25);border-radius:5px 5px 20px 20px;background:rgba(97,216,207,.07)}
+.synapse-post b{color:#a9e5df}.receptor-shape{width:12px;height:22px;border:2px solid #67d8cb;border-radius:5px 5px 2px 2px}
+.neuroscience-experiment-card .cell-range-row{margin-top:12px}.neuroscience-experiment-card .cell-check{margin:10px 0}
+.neuroscience-experiment-card>.lab-tool-button{min-height:40px}
+@media(max-width:850px){.neuroscience-heading{grid-template-columns:1fr;gap:14px}.neuroscience-experiment-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.neuroscience-section{padding:65px 0}.neuroscience-heading h2{font-size:38px}.neuron-model-card{padding:12px}.neuron-model{height:270px}.neuron-model-controls>span{width:100%;margin:3px 0 0}.neuroscience-experiment-card{padding:15px}.neuroscience-experiment-card>p{min-height:0;font-size:12px}.action-potential-readout p{font-size:12px}}
