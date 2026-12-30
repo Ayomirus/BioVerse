@@ -22,8 +22,8 @@ if(mount){
   const wall=new THREE.Mesh(new THREE.BoxGeometry(4.7,3.15,2.1),wallMat);root.add(wall);partObjects.wall=[wall];
   const membrane=new THREE.Mesh(new THREE.BoxGeometry(4.48,2.93,1.91),mat(0x5ccab3,{transparent:true,opacity:.12,side:THREE.DoubleSide,emissive:0x145347,emissiveIntensity:.5}));root.add(membrane);
   const vacMat=mat(0x75a8db,{transparent:true,opacity:.3,side:THREE.DoubleSide,emissive:0x203e6e,emissiveIntensity:.25});
-  const vac=new THREE.Mesh(new THREE.BoxGeometry(2.65,1.78,1.32),vacMat);vac.position.set(.05,-.03,0);root.add(vac);partObjects.vacuole=[vac,tonoplast];
-  const tonoplast=new THREE.Mesh(new THREE.BoxGeometry(2.72,1.84,1.37),mat(0x91c5e9,{transparent:true,opacity:.3,side:THREE.DoubleSide}));tonoplast.position.copy(vac.position);root.add(tonoplast);
+  const vac=new THREE.Mesh(new THREE.BoxGeometry(2.65,1.78,1.32),vacMat);vac.position.set(.05,-.03,0);root.add(vac);
+  const tonoplast=new THREE.Mesh(new THREE.BoxGeometry(2.72,1.84,1.37),mat(0x91c5e9,{transparent:true,opacity:.3,side:THREE.DoubleSide}));tonoplast.position.copy(vac.position);root.add(tonoplast);partObjects.vacuole=[vac,tonoplast];
   const chloroplastMat=mat(0x4da66a,{emissive:0x123f22,emissiveIntensity:.45}),thylakoidMat=mat(0x9ae17a,{emissive:0x326a35,emissiveIntensity:.45});
   const chloroplasts=[];
   const positions=[[-1.55,1.0,.25],[-.55,1.13,.5],[.7,1.12,.35],[1.6,.7,.1],[-1.65,-.75,.35],[-.75,-1.12,.2],[.75,-1.1,.3],[1.65,-.55,.2]];
