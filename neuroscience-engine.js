@@ -161,3 +161,20 @@ export function simulateAxonExcitability({stimulus=70,intervalMs=10,myelinated=t
  const nodes=myelinated?Math.max(2,Math.round(length/1.2)):0;
  return {stimulus:input,intervalMs:interval,myelinated:Boolean(myelinated),diameter:diam,lengthCm:length,threshold,absoluteRefractory:absolute,relativeRefractory:relative,actionPotential:fired,amplitudeMv:fired?100:0,conductionVelocityMs:Number(velocity.toFixed(2)),travelTimeMs:Number(travelTimeMs.toFixed(2)),conductionMode:myelinated?"Saltatory conduction: regeneration at nodes of Ranvier":"Continuous conduction: neighbouring membrane regions regenerate the signal",nodesOfRanvier:nodes,interpretation:absolute?"Absolute refractory period: Na⁺ channels in the recently active segment have not recovered from inactivation, so a second action potential cannot be initiated there.":relative?"Relative refractory period: some Na⁺ channels have recovered, but elevated K⁺ conductance means a stronger stimulus is needed.":fired?"Threshold is reached. The action potential is all-or-none; its amplitude is not graded by stimulus strength once threshold is crossed.":"The stimulus remains below threshold, so this segment does not generate an action potential.",note:"Teaching estimate only. Refractory windows, threshold shift, axon diameter and conduction speeds are illustrative. This is not a Hodgkin–Huxley ionic-current model or a calibrated cable simulation; actual conduction depends on geometry, temperature and membrane/channel properties."};
 }
+
+
+/** Postsynaptic integration teaching model: spatial and temporal summation of EPSPs/IPSPs. */
+export function simulateSynapticIntegration({excitatoryInputs=3,inhibitoryInputs=1,temporalFrequency=50}={}) {
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):min));
+ const exc=clamp(excitatoryInputs,0,8),inh=clamp(inhibitoryInputs,0,8),freq=clamp(temporalFrequency,0,100);
+ const pulses=1+Math.round(freq/25);
+ const singleEPSP=2.5,singleIPSP=3;
+ const temporalGain=1+0.35*(pulses-1);
+ const spatialEPSP=exc*singleEPSP;
+ const temporalEPSP=spatialEPSP*(temporalGain-1);
+ const inhibitoryPotential=inh*singleIPSP;
+ const netChange=spatialEPSP+temporalEPSP-inhibitoryPotential;
+ const membranePotential=Math.max(-80,Math.min(30,-70+netChange));
+ const fired=membranePotential>=-55;
+ return {excitatoryInputs:exc,inhibitoryInputs:inh,temporalFrequency:freq,temporalPulses:pulses,restingPotentialMv:-70,singleEPSP, singleIPSP,spatialEPSPMv:Number(spatialEPSP.toFixed(1)),temporalSummationMv:Number(temporalEPSP.toFixed(1)),inhibitorySummationMv:Number(inhibitoryPotential.toFixed(1)),netChangeMv:Number(netChange.toFixed(1)),membranePotentialMv:Number(membranePotential.toFixed(1)),thresholdMv:-55,thresholdReached:fired,postsynapticActionPotential:fired,interpretation:fired?"The combined excitatory drive depolarises the modelled postsynaptic membrane to threshold. In a real neuron, an action potential is initiated at the axon initial segment if local conditions reach threshold.":netChange>0?"Excitatory inputs depolarise the membrane, but the combined drive remains below threshold.":"Inhibitory input balances or outweighs excitation, keeping the membrane below firing threshold.",note:"Qualitative summation model. EPSP/IPSP amplitudes, linear addition and temporal gain are illustrative; real synaptic potentials depend on receptor conductance, reversal potentials, dendritic cable properties, timing and nonlinear interactions. The model does not solve multicompartment neuronal dynamics."};
+}
