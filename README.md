@@ -176,3 +176,12 @@ A guided action-potential experiment steps through resting potential, threshold,
 A chemical-synapse experiment lets learners vary an illustrative presynaptic stimulus and block postsynaptic receptors to examine action-potential arrival, calcium-dependent vesicle release and receptor-mediated postsynaptic response.
 
 These are conceptual teaching models, not electrophysiology recordings or molecular simulations. Neuron geometry is schematic; the action-potential phases are representative; the synapse model does not specify a real neurotransmitter/receptor pair or model release probability, reuptake or detailed postsynaptic currents.
+
+
+## BioVerse 6.0 — Physiology Laboratory
+
+The Physiology Lab introduces an interactive, schematic 3D cardiorespiratory and renal overview and an integrated homeostasis experiment. Learners can adjust activity, hydration, environmental heat and blood glucose to explore illustrative cardiovascular, respiratory, thermoregulatory, renal and endocrine responses.
+
+The model calculates teaching estimates for heart rate, stroke volume, cardiac output, minute ventilation, oxygen demand, sweat rate, ADH response, relative renal perfusion, and insulin/glucagon response. The accompanying explanation connects exercise demand, fluid balance, thermoregulation and glucose regulation.
+
+These values are deliberately labelled as illustrative and are not clinical predictions or patient-specific measurements. The 3D anatomy is schematic rather than a precise anatomical reconstruction. The simulation is a conceptual model, not a validated physiological or pharmacokinetic simulator.
