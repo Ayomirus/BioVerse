@@ -306,3 +306,13 @@ The deterministic model combines logistic prey growth with predator-dependent co
 The Ecology Lab now includes a trophic-energy budget experiment. Learners can vary producer energy input and illustrative transfer efficiencies from producers to herbivores and from herbivores to carnivores. A separate decomposition control explores how much organic matter is returned to an available nutrient pool. The display compares energy available at three trophic levels and diagrams the decomposer-mediated return of mineral nutrients to producers.
 
 The model reinforces two distinct ecological principles: energy flows through trophic levels and is ultimately dissipated as heat, while matter and nutrients can be recycled. The frequently taught ~10% trophic transfer is a rough generalisation, not a universal constant. All numerical coefficients are teaching assumptions, not field measurements or species-specific estimates. The experiment is not a complete food-web or biogeochemical-cycle model.
+
+
+## BioVerse Evolution 4.2 — Population genetics and divergence
+
+The Evolution Lab adds two diploid, single-locus experiments:
+
+- **Allele and genotype dynamics:** explore an autosomal two-allele model with viability selection, dominance, forward and reverse mutation, migration from a source population, and finite-population sampling. The display compares observed genotype frequencies with Hardy–Weinberg expectations calculated from the final allele frequency.
+- **Population divergence:** compare two isolated finite populations experiencing opposing selection. Track allele-frequency divergence across generations.
+
+These are reproducible stochastic teaching models, not species-specific forecasts. The first uses a Wright–Fisher-style generation update with random mating and genotype viability selection. The divergence experiment uses diploid genotype fitness and finite gene-copy sampling; its allele-frequency gap is not a reproductive-isolation metric and does not prove speciation. Neither model includes polygenic traits, linkage, recombination, age structure, complex demography, ecological feedback or empirical parameter fitting.
