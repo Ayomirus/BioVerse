@@ -370,7 +370,38 @@
             </div>
           </div>
           <div class="evolution-explainer-grid"><article><b>Natural selection</b><p>Individuals with heritable traits better suited to the current environment tend, on average, to leave more offspring. The environment does not create a needed mutation.</p></article><article><b>Genetic drift</b><p>Chance sampling changes allele frequencies, especially in small populations. Drift can increase or remove variants regardless of whether they are beneficial.</p></article><article><b>Mutation</b><p>Mutation introduces new genetic variation. It is not directed toward what an organism needs; its effects depend on context.</p></article></div>
-          <p class="evolution-model-note">Model scope: a simplified haploid, two-phenotype population with inherited traits, symmetric mutation and finite-population sampling. Fitness values are illustrative. It omits sexual reproduction, age structure, migration, recombination, dominance, multiple loci and changing ecological interactions; real evolution is more complex.</p>
+          <div class="evolution-advanced-grid">
+            <article class="evolution-advanced-card">
+              <span class="molecular-kicker">EXPERIMENT 002 · DIPLOID POPULATION GENETICS</span><h3>Track alleles and genotypes</h3><p>Explore how selection, dominance, mutation and migration change two alleles at one autosomal locus.</p>
+              <div class="evolution-advanced-controls">
+                <div class="cell-range-row"><label for="evoPopSize">Population size <output id="evoPopSizeValue">500</output></label><input id="evoPopSize" type="range" min="100" max="2000" step="50" value="500"></div>
+                <div class="cell-range-row"><label for="evoInitialA">Starting allele A <output id="evoInitialAValue">50%</output></label><input id="evoInitialA" type="range" min="1" max="99" value="50"></div>
+                <div class="cell-range-row"><label for="evoSelection">Selection coefficient (s) <output id="evoSelectionValue">20%</output></label><input id="evoSelection" type="range" min="0" max="100" value="20"></div>
+                <div class="cell-range-row"><label for="evoDominance">Dominance (h) <output id="evoDominanceValue">50%</output></label><input id="evoDominance" type="range" min="0" max="100" value="50"></div>
+                <div class="cell-range-row"><label for="evoMutation">Forward mutation A → a <output id="evoMutationValue">0.10%</output></label><input id="evoMutation" type="range" min="0" max="50" value="10"></div>
+                <div class="cell-range-row"><label for="evoReverseMutation">Reverse mutation a → A <output id="evoReverseMutationValue">0.01%</output></label><input id="evoReverseMutation" type="range" min="0" max="50" value="1"></div>
+                <div class="cell-range-row"><label for="evoMigration">Migration rate <output id="evoMigrationValue">0%</output></label><input id="evoMigration" type="range" min="0" max="100" value="0"></div>
+                <div class="cell-range-row"><label for="evoSource">Source population allele A <output id="evoSourceValue">50%</output></label><input id="evoSource" type="range" min="0" max="100" value="50"></div>
+              </div>
+              <div class="evolution-advanced-readouts"><div><span>ALLELE A (p)</span><b id="evoFinalA">—</b></div><div><span>ALLELE a (q)</span><b id="evoFinalB">—</b></div><div><span>GENOTYPE AA</span><b id="evoGenotypeAA">—</b></div><div><span>GENOTYPE Aa</span><b id="evoGenotypeAa">—</b></div><div><span>GENOTYPE aa</span><b id="evoGenotypeaa">—</b></div></div>
+              <div class="evolution-advanced-chart"><b>ALLELE A FREQUENCY · 60 GENERATIONS</b><svg viewBox="0 0 520 130" role="img" aria-label="Line chart of allele A frequency through generations"><path d="M12 16 H508 M12 64 H508 M12 112 H508" class="evolution-history-grid"/><polyline id="evoAlleleTrace" points="12,64" class="evolution-history-trace"/></svg></div>
+              <div class="cell-experiment-result"><b>Hardy–Weinberg comparison</b><p>Expected AA / Aa / aa at final allele frequency: <strong id="evoHWExpected">—</strong></p><small id="evoAlleleInsight">Adjust parameters to explore allele-frequency change.</small></div>
+              <small class="cell-model-note">Mutation sliders are shown as percentages per generation; the engine converts them to rates. Single-locus teaching model; values are illustrative, not clinical or species-specific estimates.</small>
+            </article>
+            <article class="evolution-advanced-card">
+              <span class="molecular-kicker">EXPERIMENT 003 · DIVERGENCE & ISOLATION</span><h3>Watch populations diverge</h3><p>Two separated populations experience opposing selection. Compare how their allele frequencies can move apart.</p>
+              <div class="evolution-advanced-controls">
+                <div class="cell-range-row"><label for="evoDivSize">Population size (each) <output id="evoDivSizeValue">300</output></label><input id="evoDivSize" type="range" min="100" max="1500" step="50" value="300"></div>
+                <div class="cell-range-row"><label for="evoDivStart">Starting allele A in both <output id="evoDivStartValue">50%</output></label><input id="evoDivStart" type="range" min="1" max="99" value="50"></div>
+                <div class="cell-range-row"><label for="evoDivSelection">Opposing selection strength <output id="evoDivSelectionValue">25%</output></label><input id="evoDivSelection" type="range" min="0" max="80" value="25"></div>
+              </div>
+              <div class="evolution-divergence-readouts"><div><span>POPULATION 1 · A</span><b id="evoPopOne">—</b></div><div><span>POPULATION 2 · A</span><b id="evoPopTwo">—</b></div><div><span>ALLELE-FREQUENCY GAP</span><b id="evoDivDistance">—</b></div></div>
+              <div class="evolution-advanced-chart"><b>ALLELE A FREQUENCY · 80 GENERATIONS</b><svg viewBox="0 0 520 130" role="img" aria-label="Two lines showing allele A frequency in two isolated populations"><path d="M12 16 H508 M12 64 H508 M12 112 H508" class="evolution-history-grid"/><polyline id="evoDivergenceOne" points="12,64" class="evolution-history-trace"/><polyline id="evoDivergenceTwo" points="12,64" class="evolution-history-trace" style="stroke:#b79bff"/></svg><div class="evolution-divergence-legend"><span>Population 1</span><span>Population 2</span></div></div>
+              <div class="cell-experiment-result"><b>Does divergence mean speciation?</b><p id="evoDivergenceNote">Allele-frequency divergence is one possible component of evolutionary divergence, not proof that reproductive isolation has evolved.</p></div>
+              <small class="cell-model-note">The populations are modelled as isolated, with opposite selection and finite sampling. The divergence score is not a species boundary or a biological speciation test.</small>
+            </article>
+          </div>
+          <p class="evolution-model-note">The original natural-selection and drift experiment remains available above. The added experiments are separate diploid, single-locus teaching models; neither captures the full complexity of real evolutionary histories.</p>
         </div>
       </div>
     </section>
@@ -728,6 +759,7 @@
   <script src="script.js?v=12.2.0"></script>
   <script src="cell-processes.js?v=3.3.0"></script>
   <script type="module" src="evolution-lab.js?v=4.1.0"></script>
+  <script type="module" src="evolution-advanced-lab.js?v=4.2.0"></script>
   <script type="module" src="neuroscience-lab.js?v=5.8.0"></script>
   <script type="module" src="physiology-lab.js?v=6.2.0"></script>
   <script type="module" src="cosmos-explorer.js?v=7.1.0"></script>
