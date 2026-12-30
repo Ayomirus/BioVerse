@@ -21,7 +21,8 @@
     <nav class="desktop-nav" aria-label="Main navigation">
       <a class="nav-link active" href="#home">Discover</a>
       <a class="nav-link" href="#explore">Explore</a>
-      <a class="nav-link" href="#cell-lab">3D Lab</a>
+      <a class="nav-link" href="#cell-lab">Cell Lab</a>
+      <a class="nav-link" href="#genetics-lab">Genetics Lab</a>
       <a class="nav-link" href="#quiz">Knowledge check</a>
     </nav>
     <a class="github-link" href="https://github.com/Ayomirus/BioVerse" target="_blank" rel="noreferrer"><span class="github-dot">↗</span> GitHub</a>
@@ -88,7 +89,7 @@
         </article>
         <article class="topic-card" data-category="Biology" data-search="genetics dna genes chromosomes inheritance">
           <div class="topic-visual dna-visual"><div class="dna-art"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="visual-index">BIO / 002</span></div>
-          <div class="topic-content"><div class="card-kicker">GENETICS <span>• 6 MIN READ</span></div><h3>The language of DNA</h3><p>Discover how genetic information is stored, copied and used by living cells.</p><a href="#article-dna" class="card-link">Explore genetics <span>↗</span></a></div>
+          <div class="topic-content"><div class="card-kicker">GENETICS <span>• 6 MIN READ</span></div><h3>The language of DNA</h3><p>Discover how genetic information is stored, copied and used by living cells.</p><a href="#genetics-lab" class="card-link">Enter Genetics Lab <span>↗</span></a></div>
         </article>
         <article class="topic-card" data-category="Biology" data-search="evolution natural selection adaptation species">
           <div class="topic-visual evolution-visual"><div class="evo-rings"><b>EVOLVE</b></div><span class="visual-index">BIO / 003</span></div>
@@ -148,6 +149,42 @@
           <div class="model-hint" id="modelHint">DRAG TO ROTATE · PINCH TO ZOOM · SELECT ANY ORGANELLE FOR DETAIL</div>
           <div class="stage-caption"><span class="caption-number">01 / 03</span><div><b id="organelleTitle">Nucleus</b><p id="organelleDescription">The cell's information centre, containing most of its DNA.</p></div><span class="caption-hint">SELECT A STRUCTURE ↗</span></div>
         </div>
+      </div>
+    </section>
+
+    <section class="genetics-section" id="genetics-lab">
+      <div class="section-wrap genetics-layout">
+        <div class="genetics-intro">
+          <div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 002</div>
+          <h2>Decode the<br><span class="gradient-text">language of life.</span></h2>
+          <p>Explore how cells store, copy and use genetic information. Switch between DNA structure, replication, transcription and translation.</p>
+          <div class="genetics-lessons">
+            <article><span class="lesson-index">01</span><div><b>DNA & genes</b><p>DNA is a nucleotide polymer. A gene is a DNA sequence that contributes to a functional product.</p></div></article>
+            <article><span class="lesson-index">02</span><div><b>Chromosomes</b><p>DNA is packaged with proteins. A replicated chromosome contains two sister chromatids joined at a centromere.</p></div></article>
+            <article><span class="lesson-index">03</span><div><b>Gene expression</b><p>Information can be transcribed into RNA and, for protein-coding genes, translated into a polypeptide.</p></div></article>
+          </div>
+        </div>
+        <div class="genetics-stage-card">
+          <div class="genetics-stage-top"><span>SPECIMEN / GENETIC INFORMATION</span><span class="live-indicator" id="geneticsStatus">● 3D MODEL LOADING</span></div>
+          <div class="genetics-mode-tabs" role="group" aria-label="Choose a genetics process">
+            <button class="genetics-mode active" data-genetics-mode="dna" aria-pressed="true">DNA structure</button>
+            <button class="genetics-mode" data-genetics-mode="replication" aria-pressed="false">Replication</button>
+            <button class="genetics-mode" data-genetics-mode="transcription" aria-pressed="false">Transcription</button>
+            <button class="genetics-mode" data-genetics-mode="translation" aria-pressed="false">Translation</button>
+          </div>
+          <div class="genetics-model" id="geneticsStage" aria-label="Interactive 3D genetics model. Drag to rotate and pinch to zoom."></div>
+          <div class="genetics-model-controls"><button class="lab-tool-button" id="geneticsPlay" type="button" aria-pressed="false">▶ Play animation</button><span>DRAG TO ROTATE · PINCH TO ZOOM</span></div>
+          <div class="genetics-explanation"><span class="caption-number">GENETICS / 001</span><div><b id="geneticsModeTitle">DNA structure</b><p id="geneticsCaption">DNA is a double helix made from two antiparallel nucleotide strands. A pairs with T; G pairs with C.</p><small id="geneticsDetail">The paired strands store genetic information in the sequence of their bases.</small></div></div>
+        </div>
+      </div>
+      <div class="section-wrap base-pair-challenge">
+        <div><div class="eyebrow">QUICK KNOWLEDGE CHECK / 001</div><h3>Test your base-pairing knowledge.</h3><p>Which DNA base pairs with adenine (A)?</p></div>
+        <div class="base-pair-actions" role="group" aria-label="Choose the base that pairs with adenine">
+          <button type="button" class="base-choice" data-base="T">Thymine (T)</button>
+          <button type="button" class="base-choice" data-base="G">Guanine (G)</button>
+          <button type="button" class="base-choice" data-base="C">Cytosine (C)</button>
+        </div>
+        <p class="base-feedback" id="basePairFeedback" aria-live="polite">Choose an answer to check your understanding.</p>
       </div>
     </section>
 
