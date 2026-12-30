@@ -140,5 +140,5 @@ if(animationRunning&&animationMode==="er")detailedModels.er.group.rotation.y=Mat
 renderer.render(scene,camera);}animate();
 if(status)status.textContent="● INTERACTIVE 3D";if(hint)hint.textContent="DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM · TAP AN ORGANELLE";
 window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();});
-}).catch(fallback);
+}).catch(error=>{console.error("BioVerse 3D module failed to load:",error);const gs=document.querySelector("#geneticsStatus");if(gs){gs.textContent="● 3D MODEL UNAVAILABLE — retry or refresh";gs.classList.add("fallback");}fallback();});
 })();
