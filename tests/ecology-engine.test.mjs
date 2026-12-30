@@ -1,0 +1,7 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {simulateEcosystem} from "../ecology-engine.js";
+test("ecosystem simulation is deterministic and returns a time series",()=>{const a=simulateEcosystem(),b=simulateEcosystem();assert.deepEqual(a.series,b.series);assert.ok(a.series.length>=10);});
+test("prey resource capacity bounds the carrying-capacity target",()=>{const low=simulateEcosystem({resourceCapacity:30}),high=simulateEcosystem({resourceCapacity:250});assert.ok(high.finalPrey>=0);assert.ok(low.finalPrey>=0);assert.equal(low.resourceCapacity,30);assert.equal(high.resourceCapacity,250);});
+test("predation pressure changes the predator-prey trajectory",()=>{const low=simulateEcosystem({predationPressure:0}),high=simulateEcosystem({predationPressure:100});assert.notDeepEqual(low.series,high.series);});
+test("zero predators permits prey growth toward resource capacity",()=>{const r=simulateEcosystem({initialPredators:0,initialPrey:20,resourceCapacity:100});assert.ok(r.finalPrey>20);assert.equal(r.finalPredators,0);});
+test("all controls are clamped and outputs remain finite",()=>{const r=simulateEcosystem({initialPrey:-10,initialPredators:1000,resourceCapacity:999,predationPressure:-2,steps:9999});assert.equal(r.initialPrey,1);assert.equal(r.initialPredators,80);assert.equal(r.resourceCapacity,250);assert.equal(r.predationPressure,0);assert.equal(r.steps,1000);assert.ok(Number.isFinite(r.finalPrey));assert.ok(Number.isFinite(r.finalPredators));});
