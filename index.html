@@ -427,7 +427,32 @@
             <div class="neuro-refractory" aria-live="polite"><b id="neuroRefractoryState">Outside the main refractory interval</b><p id="neuroRefractoryDetail">The membrane is at rest or returning to rest; excitability depends on channel state and inputs.</p></div>
           </article>
         </div>
+                    <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 008 · RECEPTOR DYNAMICS</span><h3>Explore receptor occupancy</h3>
+            <p>Increase transmitter concentration and see how receptor occupancy approaches saturation. EC₅₀ is the concentration producing half-maximal occupancy in this simplified model.</p>
+            <div class="cell-range-row"><label for="neuroLigand">Transmitter concentration <output id="neuroLigandValue">50</output></label><input id="neuroLigand" type="range" min="0" max="500" value="50"></div>
+            <div class="cell-range-row"><label for="neuroEC50">EC₅₀ <output id="neuroEC50Value">50</output></label><input id="neuroEC50" type="range" min="10" max="250" value="50"></div>
+            <div class="cell-range-row"><label for="neuroEfficacy">Receptor efficacy <output id="neuroEfficacyValue">100%</output></label><input id="neuroEfficacy" type="range" min="0" max="100" value="100"></div>
+            <div class="neuro-plasticity-meter"><span>RECEPTOR OCCUPANCY</span><b id="neuroOccupancy">50.0%</b><i><em id="neuroOccupancyBar" style="width:50%"></em></i></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="neuroReceptorState">Intermediate receptor occupancy</b><p id="neuroReceptorDetail">Half of available receptors are occupied at EC₅₀ in this model.</p></div>
+          </article>
           <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 009 · NEURAL CIRCUIT</span><h3>Follow a signal through a circuit</h3>
+            <p>A sensory neuron activates an output pathway while an inhibitory interneuron can reduce the motor neuron's drive.</p>
+            <div class="cell-range-row"><label for="circuitInput">Sensory stimulus <output id="circuitInputValue">70%</output></label><input id="circuitInput" type="range" min="0" max="100" value="70"></div>
+            <div class="cell-range-row"><label for="circuitInhibition">Inhibitory influence <output id="circuitInhibitionValue">35%</output></label><input id="circuitInhibition" type="range" min="0" max="100" value="35"></div>
+            <div class="neuro-circuit" aria-label="Sensory neuron to inhibitory interneuron and motor neuron circuit"><div><b id="circuitSensoryState">SENSORY</b><span>Sensory neuron</span></div><i>→</i><div><b id="circuitInterneuronState">INTERNEURON</b><span>Inhibitory cell</span></div><i>→</i><div><b id="circuitMotorState">MOTOR</b><span>Output neuron</span></div></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="circuitResult">Circuit response</b><p id="circuitDetail">Adjust sensory input and inhibition to see how the output changes.</p></div>
+          </article>
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 010 · SENSORY CODING</span><h3>Why a constant stimulus feels different</h3>
+            <p>Some sensory pathways reduce their response during a sustained, unchanging stimulus. Explore a simplified adaptation curve.</p>
+            <div class="cell-range-row"><label for="sensoryStimulus">Stimulus intensity <output id="sensoryStimulusValue">70%</output></label><input id="sensoryStimulus" type="range" min="0" max="100" value="70"></div>
+            <div class="cell-range-row"><label for="sensoryElapsed">Time after onset <output id="sensoryElapsedValue">5 s</output></label><input id="sensoryElapsed" type="range" min="0" max="60" value="5"></div>
+            <div class="neuro-plasticity-meter"><span>RECEPTOR RESPONSE</span><b id="sensoryResponse">33.1 / 100</b><i><em id="sensoryResponseBar" style="width:47.3%"></em></i></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="sensoryState">Adapting response</b><p id="sensoryDetail">A sustained stimulus can produce a declining response in adapting sensory receptors.</p></div>
+          </article>
+<article class="neuroscience-experiment-card">
             <span class="molecular-kicker">EXPERIMENT 007 · SYNAPTIC CLEARANCE</span><h3>How does the signal end?</h3>
             <p>After release, neurotransmitters are cleared from the synaptic space through transporter uptake, enzymatic breakdown or diffusion.</p>
             <div class="cell-range-row"><label for="neuroReuptake">Transporter reuptake <output id="neuroReuptakeValue">50%</output></label><input id="neuroReuptake" type="range" min="0" max="100" value="50"></div>
@@ -520,7 +545,7 @@
   <script src="script.js?v=12.2.0"></script>
   <script src="cell-processes.js?v=3.3.0"></script>
   <script type="module" src="evolution-lab.js?v=4.1.0"></script>
-  <script type="module" src="neuroscience-lab.js?v=5.3.0"></script>
+  <script type="module" src="neuroscience-lab.js?v=5.4.0"></script>
   <script type="module" src="physiology-lab.js?v=6.2.0"></script>
   <script type="module" src="cosmos-explorer.js?v=7.1.0"></script>
   <script type="module" src="learning-pathways.js?v=8.0.0"></script>
