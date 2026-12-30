@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15.0.0">
+  <link rel="stylesheet" href="styles.css?v=15.1.0">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -676,6 +676,44 @@
         </div>
       </div>
     </section>
+    <div class="physiology-simulation cardiovascular-simulation" id="cardiovascular-lab">
+      <div class="physiology-sim-heading"><div><span class="molecular-kicker">PHYSIOLOGY 7.0 / CARDIOVASCULAR MECHANICS 005</span><h3>Inside the cardiac cycle</h3><p>Change ventricular filling, contractility, afterload and vascular resistance. Follow the effects on stroke volume, ejection fraction, cardiac output and arterial pressure.</p></div><button class="lab-tool-button" id="cvReset" type="button">Reset experiment</button></div>
+      <div class="physiology-controls">
+        <div class="phys-control"><label for="cvHR">Heart rate <output id="cvHRValue">72 bpm</output></label><input id="cvHR" type="range" min="40" max="180" value="72"><small>Beats per minute</small></div>
+        <div class="phys-control"><label for="cvEDV">End-diastolic volume <output id="cvEDVValue">120 mL</output></label><input id="cvEDV" type="range" min="60" max="200" value="120"><small>Ventricular filling / preload</small></div>
+        <div class="phys-control"><label for="cvContractility">Contractility <output id="cvContractilityValue">60%</output></label><input id="cvContractility" type="range" min="0" max="100" value="60"><small>Intrinsic force-generation state</small></div>
+        <div class="phys-control"><label for="cvAfterload">Afterload <output id="cvAfterloadValue">90 mmHg</output></label><input id="cvAfterload" type="range" min="60" max="180" value="90"><small>Illustrative arterial pressure opposing ejection</small></div>
+        <div class="phys-control"><label for="cvSVR">Systemic vascular resistance <output id="cvSVRValue">1200 dyn·s·cm⁻⁵</output></label><input id="cvSVR" type="range" min="600" max="2000" step="10" value="1200"><small>Resistance faced by systemic blood flow</small></div>
+        <div class="phys-control"><label for="cvCompliance">Arterial compliance <output id="cvComplianceValue">1.8 mL/mmHg</output></label><input id="cvCompliance" type="range" min=".8" max="3" step=".1" value="1.8"><small>Volume change per pressure change</small></div>
+      </div>
+      <div class="physiology-output-grid">
+        <div class="phys-output-group"><span>VENTRICULAR PUMP</span><div class="phys-output"><small>End-systolic volume</small><b id="cvESV">—</b></div><div class="phys-output"><small>Stroke volume</small><b id="cvSV">—</b></div><div class="phys-output"><small>Ejection fraction</small><b id="cvEF">—</b></div><div class="phys-homeostasis-track"><i id="cvEjectionBar"></i></div></div>
+        <div class="phys-output-group"><span>HAEMODYNAMICS</span><div class="phys-output"><small>Cardiac output</small><b id="cvCO">—</b></div><div class="phys-output"><small>Blood pressure (SBP/DBP)</small><b id="cvBP">—</b></div><div class="phys-output"><small>Mean arterial pressure</small><b id="cvMAP">—</b></div><div class="phys-output"><small>Pulse pressure</small><b id="cvPulsePressure">—</b></div></div>
+        <div class="phys-output-group"><span>CARDIAC TIMING</span><div class="phys-output"><small>One cardiac cycle</small><b id="cvCycle">—</b></div><div class="phys-output"><small>Ventricular systole</small><b id="cvSystole">—</b></div><div class="phys-output"><small>Ventricular diastole</small><b id="cvDiastole">—</b></div></div>
+      </div>
+      <div class="cell-experiment-result" aria-live="polite"><b>Mechanics interpretation</b><p id="cvInsight">Ventricular filling establishes preload; contraction ejects stroke volume.</p></div>
+      <small class="cell-model-note">Teaching model: ESV fraction changes with contractility and afterload; stroke volume = EDV − ESV; ejection fraction = SV/EDV; cardiac output = HR × SV; MAP ≈ CO × SVR/80. Pressure estimates use a simplified arterial-compliance relationship. Real cardiovascular regulation includes autonomic reflexes, venous return, ventricular pressure–volume loops, valve dynamics, vascular tone and regional flow. Not a clinical calculator.</small>
+    </div>
+    <div class="physiology-simulation respiratory-simulation" id="respiratory-lab">
+      <div class="physiology-sim-heading"><div><span class="molecular-kicker">PHYSIOLOGY 7.0 / PULMONARY GAS EXCHANGE 006</span><h3>From breath to tissue oxygen</h3><p>Explore how tidal volume, breathing rate, dead space, inspired oxygen, gas-transfer efficiency, haemoglobin and blood chemistry shape oxygen transport. Cardiac output is linked live from the experiment above.</p></div><button class="lab-tool-button" id="respReset" type="button">Reset experiment</button></div>
+      <div class="physiology-controls">
+        <div class="phys-control"><label for="respTV">Tidal volume <output id="respTVValue">500 mL</output></label><input id="respTV" type="range" min="250" max="1000" step="10" value="500"><small>Air moved with each breath</small></div>
+        <div class="phys-control"><label for="respRate">Respiratory rate <output id="respRateValue">12 /min</output></label><input id="respRate" type="range" min="5" max="40" value="12"><small>Breaths per minute</small></div>
+        <div class="phys-control"><label for="respDeadSpace">Dead-space volume <output id="respDeadSpaceValue">150 mL</output></label><input id="respDeadSpace" type="range" min="80" max="350" step="5" value="150"><small>Ventilated volume not participating in gas exchange</small></div>
+        <div class="phys-control"><label for="respFiO2">Inspired oxygen (FiO₂) <output id="respFiO2Value">21%</output></label><input id="respFiO2" type="range" min="21" max="60" value="21"><small>Fraction of oxygen in inspired gas</small></div>
+        <div class="phys-control"><label for="respAagradient">A–a oxygen gradient <output id="respAagradientValue">10 mmHg</output></label><input id="respAagradient" type="range" min="0" max="100" value="10"><small>Illustrative alveolar-to-arterial oxygen difference</small></div>
+        <div class="phys-control"><label for="respHb">Haemoglobin <output id="respHbValue">15 g/dL</output></label><input id="respHb" type="range" min="6" max="20" step=".5" value="15"><small>Main carrier of blood oxygen</small></div>
+        <div class="phys-control"><label for="respPH">Blood pH <output id="respPHValue">7.40</output></label><input id="respPH" type="range" min="7" max="7.8" step=".01" value="7.4"><small>Bohr effect on haemoglobin affinity</small></div>
+        <div class="phys-control"><label for="respTemp">Blood temperature <output id="respTempValue">37.0 °C</output></label><input id="respTemp" type="range" min="34" max="41" step=".1" value="37"><small>Temperature-dependent oxygen affinity</small></div>
+      </div>
+      <div class="physiology-output-grid">
+        <div class="phys-output-group"><span>VENTILATION + CO₂</span><div class="phys-output"><small>Alveolar ventilation</small><b id="respVA">—</b></div><div class="phys-output"><small>Arterial CO₂ (PaCO₂)</small><b id="respPaCO2">—</b></div></div>
+        <div class="phys-output-group"><span>ALVEOLAR GAS EXCHANGE</span><div class="phys-output"><small>Alveolar O₂ (PAO₂)</small><b id="respPAO2">—</b></div><div class="phys-output"><small>Arterial O₂ (PaO₂)</small><b id="respPaO2">—</b></div><div class="phys-output"><small>Linked cardiac output</small><b id="respLinkedCO">—</b></div></div>
+        <div class="phys-output-group"><span>HAEMOGLOBIN + DELIVERY</span><div class="phys-output"><small>Estimated O₂ saturation</small><b id="respSat">—</b></div><div class="phys-homeostasis-track"><i id="respSatBar"></i></div><div class="phys-output"><small>P50 (affinity indicator)</small><b id="respP50">—</b></div><div class="phys-output"><small>Arterial O₂ content</small><b id="respContent">—</b></div><div class="phys-output"><small>O₂ delivery per minute</small><b id="respDelivery">—</b></div></div>
+      </div>
+      <div class="cell-experiment-result" aria-live="polite"><b>Gas-exchange interpretation</b><p id="respInsight">Alveolar ventilation controls CO₂ clearance; oxygen delivery depends on saturation, haemoglobin and cardiac output.</p></div>
+      <small class="cell-model-note">Teaching model: alveolar ventilation = (tidal volume − dead space) × respiratory rate; PaCO₂ is scaled inversely to alveolar ventilation; alveolar oxygen uses the alveolar gas equation at sea-level pressure and RQ 0.8. Arterial oxygen subtracts a user-set A–a gradient. Saturation uses a simplified Hill curve with pH/temperature P50 shifts; O₂ content = 1.34 × Hb × SaO₂ + 0.003 × PaO₂; delivery = cardiac output × content × 10. Real lungs have regional ventilation–perfusion distributions, shunt, diffusion limits and dynamic control. Not a clinical or oxygen-therapy tool.</small>
+    </div>
     <div class="physiology-simulation acidbase-simulation" id="acid-base-lab">
       <div class="physiology-sim-heading"><div><span class="molecular-kicker">INTEGRATED EXPERIMENT / ACID–BASE PHYSIOLOGY 004</span><h3>Balance the blood pH</h3><p>Adjust bicarbonate, carbon dioxide and electrolytes. Explore the Henderson–Hasselbalch relationship, anion gap and expected compensation.</p></div></div>
       <div class="physiology-controls">
@@ -930,5 +968,6 @@
   <script type="module" src="microbiology-biofilm-lab.js?v=4.0.0"></script>
   <script type="module" src="physiology-renal-lab.js?v=6.4.0"></script>
   <script type="module" src="physiology-acidbase-lab.js?v=6.5.0"></script>
+  <script type="module" src="physiology-cardiorespiratory-lab.js?v=7.0.0"></script>
 </body>
 </html>
