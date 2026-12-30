@@ -11,12 +11,15 @@ export function createEvolutionSimulation(options={}) {
   let seed=initialSeed;
   let generation=0;
   let population=[];
+  let history=[];
 
   const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
-  const copy=()=>({generation,population:population.slice(),darkCount:population.filter(x=>x==="dark").length,lightCount:population.filter(x=>x==="light").length,populationSize:population.length,darkFrequency:population.length?population.filter(x=>x==="dark").length/population.length:0});
+  const frequency=()=>population.length?population.filter(x=>x==="dark").length/population.length:0;
+  const copy=()=>({generation,population:population.slice(),darkCount:population.filter(x=>x==="dark").length,lightCount:population.filter(x=>x==="light").length,populationSize:population.length,darkFrequency:frequency(),history:history.map(point=>({...point}))});
   const reset=()=>{
     seed=initialSeed;generation=0;
     population=Array.from({length:populationSize},()=>random()<initialDarkFrequency?"dark":"light");
+    history=[{generation,darkFrequency:frequency(),event:"start"}];
     return copy();
   };
   const advance=(settings={})=>{
@@ -39,6 +42,8 @@ export function createEvolutionSimulation(options={}) {
       next.push(trait);
     }
     population=next;generation++;
+    history.push({generation,darkFrequency:frequency(),event:"generation"});
+    if(history.length>500)history=history.slice(-500);
     return copy();
   };
   const bottleneck=(survivors=12)=>{
@@ -46,6 +51,8 @@ export function createEvolutionSimulation(options={}) {
     const sampled=population.slice();
     for(let i=sampled.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[sampled[i],sampled[j]]=[sampled[j],sampled[i]];}
     population=sampled.slice(0,count);
+    history.push({generation,darkFrequency:frequency(),event:"bottleneck"});
+    if(history.length>500)history=history.slice(-500);
     return copy();
   };
   reset();
