@@ -433,3 +433,8 @@
 .neuro-motor-units b.active{color:#77e4ca;border-color:#54c9ad;background:rgba(84,201,173,.12);box-shadow:0 0 14px rgba(84,201,173,.12)}
 .neuro-motor-units span{font-size:8px;color:#9eb1c0}
 @media(max-width:420px){.neuro-reflex-path{gap:2px;padding:8px 3px}.neuro-reflex-path b{font-size:6px;letter-spacing:0}.neuro-reflex-path i{font-size:9px}.neuro-motor-units{gap:5px}.neuro-motor-units>div{padding:8px 3px}.neuro-motor-units span{font-size:7px}}
+
+/* BioVerse 5.6 — neuromuscular transmission and muscle activation */
+.neuro-reflex-path b.active,.neuro-motor-units b.active{box-shadow:0 0 12px rgba(84,201,173,.12)}
+.neuro-motor-units b{transition:color .2s,border-color .2s,background .2s}
+@media(max-width:420px){.neuro-motor-units span{line-height:1.3}}
