@@ -523,3 +523,6 @@
 
 /* Microbiology 4.0 — biofilm physiology */
 .microbiology-biofilm-card{grid-column:1/-1}.biofilm-survival-bars{display:flex;overflow:hidden}.biofilm-survival-bars i{height:10px;display:block;transition:width .2s}.biofilm-survival-bars i:first-child{background:#65d9a6}.biofilm-survival-bars i:last-child{background:#b99aff}.microbiology-biofilm-card .microbiology-meter{margin-top:10px}.microbiology-biofilm-card .microbiology-meter em{background:linear-gradient(90deg,#5bc8a5,#b99aff)}
+
+/* Physiology 6.3 — nephron filtration and tubular handling */
+.renal-simulation{margin-top:22px}.renal-output-grid{margin-top:18px}.renal-bars{margin-top:18px}.renal-bars>div>span{font-size:9px;letter-spacing:.8px;color:#9db4c6}.renal-bars .phys-homeostasis-track{margin:7px 0 13px}.renal-bars .phys-homeostasis-track i{background:linear-gradient(90deg,#59c9a8,#70a9e8)}.renal-bars p{margin-top:12px}
