@@ -456,6 +456,19 @@
               <div class="cell-experiment-result"><b>Why correct for multiple substitutions?</b><p id="evoSeqInsight">Observed sequence differences can underestimate historical substitutions when the same site changes more than once.</p></div>
               <small class="cell-model-note">JC69 is a deliberately simple nucleotide-substitution model: equal base frequencies, equal rates among all substitutions, independent sites and a constant rate. This is simulated teaching data, not a real sequence alignment or a species divergence-time estimate. At saturation, corrected distance is not estimable.</small>
             </article>
+            <article class="evolution-advanced-card evolution-coevolution-card">
+              <span class="molecular-kicker">EXPERIMENT 008 · COEVOLUTION</span><h3>Explore an evolutionary arms race</h3><p>Model reciprocal changes in prey defence and predator offence. Selection favours a response to the opposing trait, while biological costs constrain escalation.</p>
+              <div class="evolution-advanced-controls">
+                <div class="cell-range-row"><label for="evoCoDefense">Starting prey defence <output id="evoCoDefenseValue">30</output></label><input id="evoCoDefense" type="range" min="0" max="100" value="30"></div>
+                <div class="cell-range-row"><label for="evoCoOffense">Starting predator offence <output id="evoCoOffenseValue">25</output></label><input id="evoCoOffense" type="range" min="0" max="100" value="25"></div>
+                <div class="cell-range-row"><label for="evoCoSelection">Selection strength <output id="evoCoSelectionValue">50%</output></label><input id="evoCoSelection" type="range" min="0" max="100" value="50"></div>
+                <div class="cell-range-row"><label for="evoCoCost">Trait cost <output id="evoCoCostValue">20%</output></label><input id="evoCoCost" type="range" min="0" max="100" value="20"></div>
+              </div>
+              <div class="evolution-divergence-readouts"><div><span>FINAL PREY DEFENCE</span><b id="evoCoDefenseFinal">—</b></div><div><span>FINAL PREDATOR OFFENCE</span><b id="evoCoOffenseFinal">—</b></div><div><span>ENCOUNTER SUCCESS INDEX</span><b id="evoCoSuccess">—</b></div></div>
+              <div class="evolution-sequence-chart"><b>RECIPROCAL TRAIT CHANGE</b><svg id="evoCoChart" viewBox="0 0 520 120" role="img" aria-label="Line chart of prey defence and predator offence through evolutionary time"><path d="M10 110 H510 M10 10 V110" class="evolution-history-grid"/></svg><div class="eco-chart-legend"><span><i class="evo-co-key-defense"></i> Prey defence</span><span><i class="evo-co-key-offense"></i> Predator offence</span></div></div>
+              <div class="cell-experiment-result"><b>What is coevolution?</b><p id="evoCoInsight">Reciprocal selection can shape interacting traits, but escalation is not inevitable.</p></div>
+              <small class="cell-model-note">This schematic trait model is not a population-genetic or ecological prediction. Its selection gradients and costs are illustrative, not measured biological parameters. Real coevolution can involve multiple genes, trade-offs, spatial structure, alternative prey and environmental change.</small>
+            </article>
           <p class="evolution-model-note">The original natural-selection and drift experiment remains available above. The added experiments are separate teaching models; none captures the full complexity of real evolutionary histories.</p>
         </div>
       </div>
@@ -847,6 +860,7 @@
   <script type="module" src="evolution-cladistics-lab.js?v=4.4.0"></script>
   <script type="module" src="evolution-isolation-lab.js?v=4.5.0"></script>
   <script type="module" src="evolution-sequence-lab.js?v=4.6.0"></script>
+  <script type="module" src="evolution-coevolution-lab.js?v=4.7.0"></script>
   <script type="module" src="ecology-cascade-lab.js?v=2.1.0"></script>
 </body>
 </html>
