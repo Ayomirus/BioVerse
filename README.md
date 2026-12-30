@@ -201,3 +201,12 @@ BioVerse now includes four guided cross-disciplinary learning pathways: DNA to l
 A searchable concept library provides concise definitions and links each concept to the relevant laboratory. The library currently covers 20 foundational concepts across cell biology, genetics, evolution, neuroscience, physiology and astronomy.
 
 The GitHub Actions validation workflow also runs a structural check for duplicate HTML IDs, broken in-page links, missing local JavaScript files and missing core laboratory sections. This supplements JavaScript syntax checks; it does not replace interactive browser, scientific-content or mobile-device testing.
+
+
+## BioVerse 9.0 — Plant Cell and Photosynthesis Expansion
+
+The Cell Lab now includes a separate interactive 3D plant-cell teaching model with a cellulose cell wall, plasma membrane, large central vacuole and tonoplast, chloroplasts with simplified thylakoid stacks, nucleus and mitochondria. Selectable structures have explanatory descriptions.
+
+A photosynthesis experiment lets learners vary relative light, carbon-dioxide and water availability and identify the limiting input in a simplified limiting-factor model. The output is a relative teaching index, not a measured photosynthesis rate. The model does not simulate light saturation, temperature effects, stomatal regulation, photorespiration or species-specific physiology.
+
+The original animal-cell explorer, organelle models, membrane transport and cellular respiration experiments are preserved.
