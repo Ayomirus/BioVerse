@@ -167,6 +167,12 @@ The model is a deliberately simplified haploid, two-phenotype teaching simulatio
 This is not a complete population-genetics model: it omits sexual reproduction, age structure, migration, recombination, dominance, multiple loci, explicit genotype frequencies and changing ecological interactions. Its illustrative fitness values should not be interpreted as measured biological estimates.
 
 
+## BioVerse 4.1 — Testable evolution engine
+
+The Evolution Lab's population logic is now separated into `evolution-engine.js`, independently testable from the browser interface. The engine provides deterministic seeded runs, selection, neutral genetic drift, symmetric mutation, population bottlenecks and generation expansion after a bottleneck. Its state snapshots are copied so the interface cannot mutate the simulation's internal population.
+
+Six automated tests cover reproducibility, selection response, neutral drift, mutation, bottleneck expansion and snapshot/reset isolation. The model remains a simplified haploid two-phenotype teaching experiment; it is not a full population-genetics simulator.
+
 ## BioVerse 5.0 — Neuroscience Laboratory
 
 The Neuroscience Lab introduces a procedural 3D multipolar-neuron teaching model with dendrites, soma, nucleus, axon, illustrative myelin segments, nodes of Ranvier and axon terminals. Learners can rotate and zoom the model and send a schematic signal along the axon.
