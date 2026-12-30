@@ -27,3 +27,6 @@ jobs:
           node --check neuroscience-lab.js
           node --check physiology-lab.js
           node --check cosmos-explorer.js
+          node --check learning-pathways.js
+      - name: Validate website structure
+        run: node .github/scripts/validate-structure.mjs
