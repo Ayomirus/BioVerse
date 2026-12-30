@@ -11,7 +11,7 @@ nucleus:["Nucleus","Contains most of the plant cell's DNA and coordinates gene e
 mitochondrion:["Mitochondrion","Carries out major steps of aerobic respiration and supplies ATP. Plant cells contain mitochondria as well as chloroplasts."]
 };
 const partObjects={};
-function choose(key){const d=descriptions[key];Object.entries(partObjects).forEach(([name,objects])=>objects.forEach(obj=>{if(obj.material)obj.material.emissiveIntensity=name===key?1.05:(name==="wall"?.35:name==="membrane"?.5:name==="vacuole"?.25:name==="chloroplast"?.45:name==="nucleus"?.45:.35);}));$("plantPartTitle").textContent=d[0];$("plantPartDescription").textContent=d[1];document.querySelectorAll("[data-plant-part]").forEach(b=>{const on=b.dataset.plantPart===key;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});}
+function choose(key){const d=descriptions[key];Object.entries(partObjects).forEach(([name,objects])=>objects.forEach(obj=>{const meshes=obj.material?[obj]:(obj.children||[]);meshes.forEach(mesh=>{if(mesh.material)mesh.material.emissiveIntensity=name===key?1.05:(name==="wall"?.35:name==="membrane"?.5:name==="vacuole"?.25:name==="chloroplast"?.45:name==="nucleus"?.45:.35);});}));$("plantPartTitle").textContent=d[0];$("plantPartDescription").textContent=d[1];document.querySelectorAll("[data-plant-part]").forEach(b=>{const on=b.dataset.plantPart===key;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});}
 if(mount){
  try{
   const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
