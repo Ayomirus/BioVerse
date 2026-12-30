@@ -1,3 +1,4 @@
+import { calculatePhysiology } from "./physiology-engine.js";
 /* BioVerse 6.0 — integrated human physiology teaching laboratory */
 (async()=>{
 "use strict";
@@ -64,39 +65,25 @@ if(mount){
 }
 const controls=["activity","hydration","heat","glucose"];
 const values={activity:0,hydration:80,heat:25,glucose:5.2};
-const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const fmt=(n,d=0)=>Number(n).toFixed(d);
 function update(){
- controls.forEach(key=>{values[key]=Number($(key).value);$("phys-"+key+"-value").textContent=key==="glucose"?fmt(values[key],1)+" mmol/L":fmt(values[key])+(key==="activity"||key==="hydration"||key==="heat"?"%":"");});
- const a=values.activity/100,h=values.hydration/100,t=values.heat/100,g=values.glucose;
- const hr=Math.round(68+82*a+Math.max(0,.75-h)*24+18*t);
- const stroke=clamp(72+18*a-22*(1-h)-8*t,42,105);
- const output=hr*stroke/1000;
- const vent=clamp(7.2+52*a+8*t,6,75);
- const demand=clamp(250+2350*a+230*t,220,3000);
- const sweat=clamp(0.08+1.25*a*t+.55*t,0.05,2.2);
- const adh=clamp(18+(1-h)*78+t*13,10,100);
- const renal=clamp(100-(1-h)*36-a*7,45,105);
- const insulin=clamp((g-3.5)*16+4,0,100),glucagon=clamp((6-g)*17+5,0,100);
- const temp=37+(.25*a)+(.42*t)-(.12*(h-.7));
- const set=(id,val)=>$(id).textContent=val;
- set("phys-heart-rate",hr+" bpm");set("phys-stroke",fmt(stroke)+" mL/beat");set("phys-cardiac-output",fmt(output,1)+" L/min");
- set("phys-ventilation",fmt(vent,1)+" L/min");set("phys-oxygen-demand",fmt(demand)+" mL O₂/min");
- set("phys-body-temp",fmt(temp,1)+" °C");set("phys-sweat",fmt(sweat,2)+" L/h");
- set("phys-adh",adh>=65?"High":"Moderate / low");set("phys-renal",fmt(renal)+"%");set("phys-insulin",insulin>45?"Increased":insulin<10?"Low":"Basal");set("phys-glucagon",glucagon>45?"Increased":glucagon<10?"Low":"Basal");
- const notes=[];
- if(a>.55)notes.push("Working muscles raise ATP demand. Sympathetic drive increases heart rate and contractility, while ventilation rises to support gas exchange and CO₂ removal.");
- else notes.push("At rest, cardiac output and ventilation are near baseline. Tissues continue to extract oxygen and produce carbon dioxide.");
- if(h<.5)notes.push("Reduced hydration lowers effective circulating volume. ADH release and renal water conservation increase; a lower stroke volume can provoke compensatory tachycardia.");
- else if(h>.8)notes.push("Hydration is relatively adequate, supporting circulating volume. The kidneys can excrete excess water as needed rather than conserving it strongly.");
- if(t>.55)notes.push("Heat promotes skin vasodilation and sweating. Evaporation removes heat, while fluid loss can challenge blood volume if water is not replaced.");
- if(g<4)notes.push("Low blood glucose favours glucagon signalling, promoting hepatic glycogen breakdown and glucose production.");
- else if(g>7)notes.push("Elevated blood glucose favours insulin secretion, promoting glucose uptake and storage in responsive tissues.");
- else notes.push("Glucose is within the usual fasting reference interval for many adults; insulin and glucagon still adjust continuously.");
- set("physiologyNarrative",notes.join(" "));
- const balance=clamp(100-Math.abs(temp-37)*25-Math.max(0,60-renal)*.45-Math.max(0,65-h*100)*.22,35,100);
- set("phys-homeostasis",Math.round(balance)+"/100");
- $("phys-homeostasis-bar").style.width=balance+"%";
+  controls.forEach(key=>{values[key]=Number($(key).value);$("phys-"+key+"-value").textContent=key==="glucose"?fmt(values[key],1)+" mmol/L":fmt(values[key])+"%";});
+  const result=calculatePhysiology(values);
+  const set=(id,value)=>$(id).textContent=value;
+  set("phys-heart-rate",result.heartRate+" bpm");
+  set("phys-stroke",fmt(result.strokeVolume)+" mL/beat");
+  set("phys-cardiac-output",fmt(result.cardiacOutput,1)+" L/min");
+  set("phys-ventilation",fmt(result.minuteVentilation,1)+" L/min");
+  set("phys-oxygen-demand",fmt(result.oxygenDemand)+" mL O₂/min");
+  set("phys-body-temp",fmt(result.coreTemperature,1)+" °C");
+  set("phys-sweat",fmt(result.sweatRate,2)+" L/h");
+  set("phys-adh",result.labels.adh);
+  set("phys-renal",fmt(result.renalPerfusion)+"%");
+  set("phys-insulin",result.labels.insulin);
+  set("phys-glucagon",result.labels.glucagon);
+  set("physiologyNarrative",result.narrative);
+  set("phys-homeostasis",Math.round(result.homeostasisIndex)+"/100");
+  $("phys-homeostasis-bar").style.width=result.homeostasisIndex+"%";
 }
 controls.forEach(key=>$(key).addEventListener("input",update));
 $("physiologyReset").addEventListener("click",()=>{Object.assign(values,{activity:0,hydration:80,heat:25,glucose:5.2});controls.forEach(key=>$(key).value=values[key]);update();});
