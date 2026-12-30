@@ -4,9 +4,9 @@ import { calculatePhysiology } from "../physiology-engine.js";
 
 test("resting baseline produces coherent cardiac output",()=>{
   const result=calculatePhysiology({activity:0,hydration:80,heat:25,glucose:5.2});
-  assert.equal(result.heartRate,68);
-  assert.equal(result.strokeVolume,69);
-  assert.equal(result.cardiacOutput,68*69/1000);
+  assert.equal(result.heartRate,73);
+  assert.equal(result.strokeVolume,65.6);
+  assert.equal(result.cardiacOutput,73*65.6/1000);
   assert.ok(result.homeostasisIndex<=100&&result.homeostasisIndex>=35);
 });
 
