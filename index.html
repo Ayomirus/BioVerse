@@ -766,6 +766,23 @@
           </div>
           <small class="cell-model-note">Energy is not recycled: it flows through trophic levels and is ultimately dissipated as heat. Decomposers recycle matter and nutrients. This is a simplified energy budget, not a measured food web or a universal ecological efficiency rule.</small>
         </div>
+        <div class="eco-experiment-card eco-cascade-card">
+          <div class="immune-panel-heading"><div><span class="molecular-kicker">EXPERIMENT 003 · TROPHIC CASCADES</span><h3>Trace a four-level food web</h3><p>Vary starting populations, resource capacity and apex-predator removal. Follow how top-down pressure can propagate through a simplified food chain.</p></div><div class="immune-panel-tag">FOOD-WEB DYNAMICS</div></div>
+          <div class="eco-layout">
+            <div class="immune-controls">
+              <div class="cell-range-row"><label for="ecoCascadeProducers">Initial producers <output id="ecoCascadeProducersValue">100</output></label><input id="ecoCascadeProducers" type="range" min="5" max="300" value="100"></div>
+              <div class="cell-range-row"><label for="ecoCascadeHerbivores">Initial herbivores <output id="ecoCascadeHerbivoresValue">30</output></label><input id="ecoCascadeHerbivores" type="range" min="0" max="120" value="30"></div>
+              <div class="cell-range-row"><label for="ecoCascadeMeso">Initial mesopredators <output id="ecoCascadeMesoValue">8</output></label><input id="ecoCascadeMeso" type="range" min="0" max="60" value="8"></div>
+              <div class="cell-range-row"><label for="ecoCascadeApex">Initial apex predators <output id="ecoCascadeApexValue">3</output></label><input id="ecoCascadeApex" type="range" min="0" max="40" value="3"></div>
+              <div class="cell-range-row"><label for="ecoCascadeCapacity">Producer resource capacity <output id="ecoCascadeCapacityValue">180</output></label><input id="ecoCascadeCapacity" type="range" min="40" max="400" value="180"></div>
+              <div class="cell-range-row"><label for="ecoCascadeHarvest">Apex-predator removal pressure <output id="ecoCascadeHarvestValue">0%</output></label><input id="ecoCascadeHarvest" type="range" min="0" max="100" value="0"></div>
+              <div class="eco-trophic-readouts"><div><span>PRODUCERS</span><b id="ecoCascadeProducersFinal">—</b></div><div><span>HERBIVORES</span><b id="ecoCascadeHerbivoresFinal">—</b></div><div><span>MESOPREDATORS</span><b id="ecoCascadeMesopredatorsFinal">—</b></div><div><span>APEX PREDATORS</span><b id="ecoCascadeApexPredatorsFinal">—</b></div></div>
+              <div class="cell-experiment-result"><b>Interpreting a trophic cascade</b><p id="ecoCascadeInsight">Adjust top-predator pressure and compare the responses at every trophic level.</p></div>
+            </div>
+            <div class="eco-chart-panel"><div class="eco-chart-heading"><b>FOUR POPULATIONS THROUGH TIME</b><span>MODEL UNITS</span></div><div id="ecoCascadeChart" class="eco-cascade-chart" role="img" aria-label="Stacked miniature bars show producer, herbivore, mesopredator and apex predator populations over time"></div><div class="eco-chart-legend eco-cascade-legend"><span><i class="eco-legend-producer"></i> Producers</span><span><i class="eco-legend-herbivore"></i> Herbivores</span><span><i class="eco-legend-meso"></i> Mesopredators</span><span><i class="eco-legend-apex"></i> Apex predators</span></div><p class="eco-chart-caption">Each vertical group shows all four populations at one sampled time point, scaled to the largest value in this run.</p></div>
+          </div>
+          <small class="cell-model-note">This is a deterministic four-level teaching model with simplified feeding, conversion, mortality and logistic producer growth. It omits spatial structure, seasonality, omnivory, alternative prey, disease and nutrient feedback. It is not a calibrated ecosystem or wildlife-management forecast; a trophic cascade is not guaranteed in every real food web.</small>
+        </div>
       </div>
     </section>
     <section class="pathways-section" id="learning-pathways">
@@ -830,5 +847,6 @@
   <script type="module" src="evolution-cladistics-lab.js?v=4.4.0"></script>
   <script type="module" src="evolution-isolation-lab.js?v=4.5.0"></script>
   <script type="module" src="evolution-sequence-lab.js?v=4.6.0"></script>
+  <script type="module" src="ecology-cascade-lab.js?v=2.1.0"></script>
 </body>
 </html>
