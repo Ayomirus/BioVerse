@@ -171,7 +171,7 @@ This is not a complete population-genetics model: it omits sexual reproduction, 
 
 The Evolution Lab's population logic is now separated into `evolution-engine.js`, independently testable from the browser interface. The engine provides deterministic seeded runs, selection, neutral genetic drift, symmetric mutation, population bottlenecks and generation expansion after a bottleneck. Its state snapshots are copied so the interface cannot mutate the simulation's internal population.
 
-Six automated tests cover reproducibility, selection response, neutral drift, mutation, bottleneck expansion and snapshot/reset isolation. The model remains a simplified haploid two-phenotype teaching experiment; it is not a full population-genetics simulator.
+Seven automated tests cover reproducibility, selection response, neutral drift, mutation, bottleneck expansion and snapshot/reset isolation. The model remains a simplified haploid two-phenotype teaching experiment; it is not a full population-genetics simulator.
 
 ## BioVerse 5.0 — Neuroscience Laboratory
 
