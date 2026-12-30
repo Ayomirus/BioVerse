@@ -351,3 +351,10 @@ JC69 assumes equal nucleotide frequencies, equal substitution rates among all nu
 The Ecology Lab now includes a dynamic four-level trophic cascade experiment: producers, herbivores, mesopredators and apex predators. Learners can vary starting population sizes, producer resource capacity and added apex-predator removal pressure, then compare the resulting population trajectories.
 
 The deterministic model combines logistic producer growth, simplified consumer intake, trophic conversion and mortality. It illustrates how changing pressure at the top of a food chain can propagate through other levels, but a cascade is not guaranteed in real ecosystems. The model omits spatial structure, seasonality, omnivory, alternative prey, disease, nutrient feedback and species-specific calibration. It is not a wildlife-management forecast.
+
+
+## Evolution 4.7 — Coevolutionary arms race
+
+The Evolution Lab adds a reciprocal-trait experiment for prey defence and predator offence. Learners can set initial trait values, selection strength and a simplified trait cost, then inspect how the two traits respond through time. An encounter-success index is included as an illustrative readout, not a measured predation probability.
+
+This is a schematic teaching model with deliberately simplified selection gradients. It is not a population-genetic or ecological prediction and is not calibrated to any real predator–prey pair. Real coevolution can involve many traits, genetic constraints, trade-offs, spatial structure, alternative prey and environmental change; reciprocal escalation is not inevitable.
