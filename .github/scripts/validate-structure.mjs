@@ -28,7 +28,7 @@ for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "evolutionH
 if (!css.includes("@media(max-width:600px)") && !css.includes("@media (max-width: 600px)")) errors.push("Missing mobile CSS breakpoint at 600px.");
 if (!css.includes("touch-action")) errors.push("Missing touch interaction styling.");
 if (!html.includes("script.js?v=12.2.0")) errors.push("Main JavaScript asset cache version is stale.");
-if (!html.includes("styles.css?v=12.2.0")) errors.push("Main stylesheet cache version is stale.");
+if (!html.includes("styles.css?v=12.3.0")) errors.push("Main stylesheet cache version is stale.");
 const evolutionModule = fs.readFileSync(path.join(root, "evolution-lab.js"), "utf8");
 if (!evolutionModule.includes('from "./evolution-engine.js"')) errors.push("Evolution Lab is not connected to its simulation engine.");
 if (!fs.existsSync(path.join(root, "evolution-engine.js"))) errors.push("Missing Evolution simulation engine.");
