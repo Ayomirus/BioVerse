@@ -6,7 +6,9 @@
   if(mount){
     let THREE;
     try { THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"); }
-    catch(error) { $("#neuronStatus").textContent="● 3D LIBRARY UNAVAILABLE — INTERACTIVE EXPERIMENTS REMAIN"; $("#neuronStatus").classList.add("fallback"); mount.innerHTML="<div class='neuron-fallback' role='img' aria-label='Neuron diagram fallback'><b>Neuron structure</b><span>Dendrites → Cell body → Myelinated axon → Axon terminals</span><small>3D rendering requires WebGL and the Three.js library.</small></div>"; }
+    catch(firstError) {
+      try { THREE=await import("https://unpkg.com/three@0.170.0/build/three.module.js"); }
+      catch(error) { $("#neuronStatus").textContent="● 3D LIBRARY UNAVAILABLE — INTERACTIVE EXPERIMENTS REMAIN"; $("#neuronStatus").classList.add("fallback"); mount.innerHTML="<div class='neuron-fallback' role='img' aria-label='Neuron diagram fallback'><b>Neuron structure</b><span>Dendrites → Cell body → Myelinated axon → Axon terminals</span><small>3D rendering requires WebGL and the Three.js library.</small></div>"; }
     if(THREE){
     let renderer,frame=0,signalActive=false,signalProgress=0,dragging=false,lastX=0,lastY=0;
     const scene=new THREE.Scene();
