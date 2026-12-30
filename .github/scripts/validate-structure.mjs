@@ -52,6 +52,10 @@ if (!fs.existsSync(path.join(root, "physiology-engine.js"))) errors.push("Missin
 if (!evolutionModule.includes('from "./evolution-engine.js"')) errors.push("Evolution Lab is not connected to its simulation engine.");
 if (!fs.existsSync(path.join(root, "evolution-engine.js"))) errors.push("Missing Evolution simulation engine.");
 if (!html.includes("evolution-lab.js?v=4.1.0")) errors.push("Evolution lab cache version is stale.");
+if (!html.includes("evolution-sequence-lab.js?v=4.6.0")) errors.push("Molecular evolution renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "evolution-sequence-lab.js"))) errors.push("Missing molecular evolution renderer.");
+if (!fs.existsSync(path.join(root, "evolution-sequence-engine.js"))) errors.push("Missing molecular evolution engine.");
+if (!fs.existsSync(path.join(root, "tests/evolution-sequence.test.mjs"))) errors.push("Missing molecular evolution tests.");
 if (!html.includes("evolution-isolation-lab.js?v=4.5.0")) errors.push("Reproductive isolation renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "evolution-isolation-lab.js"))) errors.push("Missing reproductive isolation renderer.");
 if (!fs.existsSync(path.join(root, "evolution-isolation-engine.js"))) errors.push("Missing reproductive isolation engine.");
