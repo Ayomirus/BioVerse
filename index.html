@@ -734,6 +734,18 @@
           </div>
           <small class="cell-model-note">The percentages and route weights are invented teaching indices, not measured transfer rates. Gene acquisition does not guarantee expression, stable inheritance or a beneficial phenotype. This is not a laboratory protocol or a clinical antimicrobial-resistance predictor.</small>
         </div>
+        <article class="microbiology-card microbiology-biofilm-card">
+          <span class="molecular-kicker">EXPERIMENT 006 · BIOFILM PHYSIOLOGY</span><h3>Build a microbial biofilm</h3><p>Explore how extracellular polymeric substance (EPS) matrix and compound penetration alter local exposure in a simplified biofilm community.</p>
+          <div class="cell-range-row"><label for="biofilmFounders">Founder cells <output id="biofilmFoundersValue">1,000</output></label><input id="biofilmFounders" type="range" min="100" max="100000" step="100" value="1000"></div>
+          <div class="cell-range-row"><label for="biofilmMatrix">EPS matrix production <output id="biofilmMatrixValue">60%</output></label><input id="biofilmMatrix" type="range" min="0" max="100" value="60"></div>
+          <div class="cell-range-row"><label for="biofilmDrug">External antimicrobial exposure <output id="biofilmDrugValue">50%</output></label><input id="biofilmDrug" type="range" min="0" max="100" value="50"></div>
+          <div class="cell-range-row"><label for="biofilmPenetration">Compound penetration potential <output id="biofilmPenetrationValue">45%</output></label><input id="biofilmPenetration" type="range" min="0" max="100" value="45"></div>
+          <div class="cell-range-row"><label for="biofilmTime">Biofilm development time <output id="biofilmTimeValue">24 h</output></label><input id="biofilmTime" type="range" min="0" max="72" value="24"></div>
+          <div class="microbiology-readouts immune-readouts"><div><span>MODELLED BIOMASS</span><b id="biofilmBiomass">—</b></div><div><span>EPS MATURITY INDEX</span><b id="biofilmEPS">—</b></div><div><span>EFFECTIVE PENETRATION</span><b id="biofilmPenetrationOut">—</b></div><div><span>PLANKTONIC SURVIVAL INDEX</span><b id="biofilmPlanktonic">—</b></div><div><span>BIOFILM SURVIVAL INDEX</span><b id="biofilmSurvival">—</b></div></div>
+          <div class="microbe-population-split biofilm-survival-bars"><i id="biofilmPlanktonicBar"></i><i id="biofilmSurvivalBar"></i></div><div class="microbiology-meter"><i><em id="biofilmMatrixBar"></em></i></div>
+          <div class="cell-experiment-result"><b>Why biofilms can be tolerant</b><p id="biofilmInsight">The matrix can alter local exposure, but tolerance also involves physiology and heterogeneous microenvironments.</p></div>
+          <small class="cell-model-note">This conceptual model is not a pharmacokinetic simulation, clinical predictor or treatment recommendation. Real biofilm tolerance also involves slow growth, stress responses, persister cells, gradients and compound-specific interactions. Biofilm resistance and tolerance are not interchangeable terms.</small>
+        </article>
       </div>
     </section>
     <section class="ecology-section" id="ecology-lab">
@@ -879,5 +891,6 @@
   <script type="module" src="ecology-cascade-lab.js?v=2.1.0"></script>
   <script type="module" src="ecology-interactions-lab.js?v=2.2.0"></script>
   <script type="module" src="ecology-interactions-lab.js?v=2.2.0"></script>
+  <script type="module" src="microbiology-biofilm-lab.js?v=4.0.0"></script>
 </body>
 </html>
