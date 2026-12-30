@@ -81,3 +81,23 @@ export function getRefractoryState(phaseIndex) {
  if(phaseIndex===4)return {state:"Relative refractory period",explanation:"Some Na⁺ channels have recovered, but elevated K⁺ conductance and hyperpolarisation mean a stronger-than-usual input may be required."};
  return {state:"Outside the main refractory interval",explanation:"The membrane is at rest or returning to rest; excitability depends on the current channel state and inputs."};
 }
+
+/** Hill-style receptor occupancy teaching curve; not a fitted drug-response model. */
+export function simulateReceptorActivation({concentration=50,ec50=50,hill=1,receptorCount=100,efficacy=1}={}) {
+ const clamp=(v,min,max,fallback=min)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):fallback));
+ const c=clamp(concentration,0,10000),ec=clamp(ec50,.001,10000,50),n=clamp(hill,.2,4,1),count=clamp(receptorCount,0,10000,100),eff=clamp(efficacy,0,1,1);
+ const cn=Math.pow(c,n),en=Math.pow(ec,n),occupancy=cn+en===0?0:cn/(cn+en);
+ return {concentration:c,ec50:ec,hill:n,receptorCount:count,efficacy:eff,occupancyPercent:Number((occupancy*100).toFixed(1)),activatedReceptors:Number((count*occupancy).toFixed(1)),relativeResponse:Number((occupancy*eff*100).toFixed(1)),interpretation:occupancy>=.8?"High receptor occupancy in this model.":occupancy>=.2?"Intermediate receptor occupancy in this model.":"Low receptor occupancy in this model.",note:"A simplified Hill equation illustrates saturable binding. Real receptor signalling can involve multiple binding sites, desensitisation, spare receptors and downstream amplification."};
+}
+export function simulateNeuralCircuit({sensoryInput=70,inhibition=35,threshold=50}={}) {
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):min));
+ const sensory=clamp(sensoryInput,0,100),inh=clamp(inhibition,0,100),limit=clamp(threshold,1,100,50);
+ const sensoryFires=sensory>=limit,interneuronDrive=sensoryFires?sensory*.72:0,interneuronFires=interneuronDrive>=limit;
+ const motorDrive=Math.max(0,(sensoryFires?sensory*.9:0)-(interneuronFires?inh*.65:0)),motorFires=motorDrive>=limit;
+ return {sensoryInput:sensory,inhibition:inh,threshold:limit,sensoryNeuron:sensoryFires?"fires":"silent",inhibitoryInterneuron:interneuronFires?"fires":"silent",motorNeuron:motorFires?"fires":"silent",sensoryFires,interneuronFires,motorFires,motorDrive:Number(motorDrive.toFixed(1)),interpretation:motorFires?"The sensory input drives the output neuron despite inhibitory feedback.":sensoryFires?"The sensory neuron is active, but inhibition or weak drive prevents the output neuron reaching threshold.":"The sensory input is below threshold, so the circuit remains quiet.",note:"A deliberately small threshold network. It omits membrane dynamics, synaptic delays, stochastic firing and real anatomical connectivity."};
+}
+export function simulateSensoryAdaptation({stimulus=70,elapsed=5,adaptationRate=.15}={}) {
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):min));
+ const s=clamp(stimulus,0,100),t=clamp(elapsed,0,60),rate=clamp(adaptationRate,0,1),response=s*Math.exp(-rate*t);
+ return {stimulus:s,elapsed:t,adaptationRate:rate,response:Number(response.toFixed(1)),fraction:Number((s?response/s:0).toFixed(3)),state:response>=s*.75?"Strong response":response>=s*.3?"Adapting response":"Reduced sustained response",note:"Illustrative exponential adaptation. Different sensory receptors adapt at different rates; some encode change while others continue signalling stimulus intensity."};
+}
