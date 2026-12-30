@@ -60,15 +60,3 @@ export function simulateSpeciesInteractions({speciesA=45,speciesB=45,interaction
  return {initial:{a:initialA,b:initialB},final:{a:+a.toFixed(2),b:+b.toFixed(2)},interaction:alpha,history,note:"Symmetric two-species Lotka–Volterra-style competition/facilitation model with logistic self-limitation. Positive interaction coefficients represent competition; negative values represent reciprocal facilitation. This abstraction omits asymmetric effects, spatial structure, resource identity, environmental variation and species-specific calibration. It is not a field prediction."};
 }
 
-/** Ecology 2.2 — Lotka–Volterra competition and mutualism teaching models. */
-const bound=(v,lo,hi,def)=>Math.max(lo,Math.min(hi,Number.isFinite(Number(v))?Number(v):def));
-export function simulateSpeciesInteractions({interaction="competition",speciesA=45,speciesB=35,growthA=.8,growthB=.7,capacityA=100,capacityB=100,interactionStrength=0.5,steps=600}={}){
- const mode=interaction==="mutualism"?"mutualism":"competition";let a=bound(speciesA,0,200,45),b=bound(speciesB,0,200,35);const ra=bound(growthA,.05,2,.8),rb=bound(growthB,.05,2,.7),ka=bound(capacityA,20,300,100),kb=bound(capacityB,20,300,100),alpha=bound(interactionStrength,0,2,.5),n=Math.round(bound(steps,100,1200,600)),dt=.02,history=[{step:0,a,b}];let minA=a,maxA=a,minB=b,maxB=b;
- for(let i=1;i<=n;i++){
-  const da=mode==="competition"?ra*a*(1-(a+alpha*b)/ka):ra*a*(1-a/ka)+ra*alpha*a*b/ka;
-  const db=mode==="competition"?rb*b*(1-(b+alpha*a)/kb):rb*b*(1-b/kb)+rb*alpha*a*b/kb;
-  a=bound(a+dt*da,0,100000,0);b=bound(b+dt*db,0,100000,0);minA=Math.min(minA,a);maxA=Math.max(maxA,a);minB=Math.min(minB,b);maxB=Math.max(maxB,b);
-  if(i%(n/30)===0)history.push({step:i,a:+a.toFixed(2),b:+b.toFixed(2)});
- }
- return {interaction:mode,initial:{a:bound(speciesA,0,200,45),b:bound(speciesB,0,200,35)},parameters:{growthA:ra,growthB:rb,capacityA:ka,capacityB:kb,interactionStrength:alpha},final:{a:+a.toFixed(2),b:+b.toFixed(2)},ranges:{a:[+minA.toFixed(2),+maxA.toFixed(2)],b:[+minB.toFixed(2),+maxB.toFixed(2)]},history,note:mode==="competition"?"Lotka–Volterra competition form with symmetric interaction coefficient alpha applied to the competitor's density. Real competition coefficients are species- and context-specific; this simplified model omits spatial structure, resource partitioning, evolution and environmental variability.":"Illustrative density-dependent mutualism extension. Positive reciprocal interaction terms are capped indirectly by logistic self-limitation, but real mutualisms can saturate, become costly or turn exploitative. This is not a universal mutualism law or a calibrated field model."};
-}
