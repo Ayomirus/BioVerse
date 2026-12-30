@@ -796,6 +796,18 @@
           </div>
           <small class="cell-model-note">This is a deterministic four-level teaching model with simplified feeding, conversion, mortality and logistic producer growth. It omits spatial structure, seasonality, omnivory, alternative prey, disease and nutrient feedback. It is not a calibrated ecosystem or wildlife-management forecast; a trophic cascade is not guaranteed in every real food web.</small>
         </div>
+        <div class="eco-experiment-card eco-interactions-card">
+          <div class="immune-panel-heading"><div><span class="molecular-kicker">EXPERIMENT 004 · INTERSPECIFIC INTERACTIONS</span><h3>Competition or mutualism?</h3><p>Change the interaction coefficient to explore how two populations affect one another under logistic self-limitation.</p></div><div class="immune-panel-tag">COMMUNITY ECOLOGY</div></div>
+          <div class="eco-layout"><div class="immune-controls">
+            <div class="cell-range-row"><label for="ecoInteractA">Starting species A <output id="ecoInteractAValue">45</output></label><input id="ecoInteractA" type="range" min="0" max="150" value="45"></div>
+            <div class="cell-range-row"><label for="ecoInteractB">Starting species B <output id="ecoInteractBValue">45</output></label><input id="ecoInteractB" type="range" min="0" max="150" value="45"></div>
+            <div class="cell-range-row"><label for="ecoInteractStrength">Interaction coefficient <output id="ecoInteractStrengthValue">40%</output></label><input id="ecoInteractStrength" type="range" min="-80" max="150" value="40"></div>
+            <div class="cell-range-row"><label for="ecoInteractGrowth">Intrinsic growth setting <output id="ecoInteractGrowthValue">50</output></label><input id="ecoInteractGrowth" type="range" min="1" max="100" value="50"></div>
+            <div class="eco-trophic-readouts"><div><span>SPECIES A</span><b id="ecoInteractAFinal">—</b></div><div><span>SPECIES B</span><b id="ecoInteractBFinal">—</b></div></div>
+            <div class="cell-experiment-result"><b id="ecoInteractType">—</b><p id="ecoInteractInsight">Explore how interaction strength changes both populations.</p></div>
+          </div><div class="eco-chart-panel"><div class="eco-chart-heading"><b>POPULATION TRAJECTORIES</b><span>MODEL UNITS</span></div><svg id="ecoInteractChart" viewBox="0 0 520 120" role="img" aria-label="Line chart of two interacting species populations through time"><path d="M8 110 H512 M8 10 V110" class="evolution-history-grid"/></svg><div class="eco-chart-legend"><span><i class="eco-interact-key-a"></i> Species A</span><span><i class="eco-interact-key-b"></i> Species B</span></div></div></div>
+          <small class="cell-model-note">Positive coefficients represent competition; negative coefficients represent reciprocal facilitation. This symmetric two-species Lotka–Volterra-style model is intentionally simplified. Real mutualisms may be asymmetric, conditional or costly, and this model is not calibrated to a real community.</small>
+        </div>
       </div>
     </section>
     <section class="pathways-section" id="learning-pathways">
@@ -862,5 +874,6 @@
   <script type="module" src="evolution-sequence-lab.js?v=4.6.0"></script>
   <script type="module" src="evolution-coevolution-lab.js?v=4.7.0"></script>
   <script type="module" src="ecology-cascade-lab.js?v=2.1.0"></script>
+  <script type="module" src="ecology-interactions-lab.js?v=2.2.0"></script>
 </body>
 </html>
