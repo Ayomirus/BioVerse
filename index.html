@@ -614,6 +614,26 @@
           </div>
           <small class="cell-model-note">This dimensionless educational model is not a diagnosis, infection-risk calculator, vaccine-effect estimate or treatment predictor. Immune responses vary with pathogen, tissue and host context.</small>
         </div>
+        <div class="immune-lab-panel hgt-panel">
+          <div class="immune-panel-heading"><div><span class="molecular-kicker">EXPERIMENT 005 · MICROBIAL GENETICS</span><h3>How bacteria exchange genes</h3><p>Compare conjugation, transformation and transduction, three distinct routes of horizontal gene transfer that can move genetic information between bacteria.</p></div><div class="immune-panel-tag">HORIZONTAL GENE TRANSFER</div></div>
+          <div class="hgt-experiment-grid">
+            <div class="immune-controls">
+              <div class="cell-range-row"><label for="hgtDonors">Donor prevalence <output id="hgtDonorsValue">25%</output></label><input id="hgtDonors" type="range" min="0" max="100" value="25"></div>
+              <div class="cell-range-row"><label for="hgtDNA">Environmental DNA availability <output id="hgtDNAValue">30%</output></label><input id="hgtDNA" type="range" min="0" max="100" value="30"></div>
+              <div class="cell-range-row"><label for="hgtPhage">Phage-mediated transfer opportunity <output id="hgtPhageValue">15%</output></label><input id="hgtPhage" type="range" min="0" max="100" value="15"></div>
+              <div class="cell-range-row"><label for="hgtRecipients">Recipient population <output id="hgtRecipientsValue">10,000</output></label><input id="hgtRecipients" type="range" min="100" max="100000" step="100" value="10000"></div>
+              <div class="microbiology-readouts immune-readouts"><div><span>CONJUGATION</span><b id="hgtConjugation">—</b></div><div><span>TRANSFORMATION</span><b id="hgtTransformation">—</b></div><div><span>TRANSDUCTION</span><b id="hgtTransduction">—</b></div><div><span>COMBINED INDEX</span><b id="hgtCombined">—</b></div></div>
+              <div class="immune-bar-row"><span>Conjugation</span><i><em id="hgtConjugationBar"></em></i></div><div class="immune-bar-row"><span>Transformation</span><i><em id="hgtTransformationBar"></em></i></div><div class="immune-bar-row"><span>Transduction</span><i><em id="hgtTransductionBar"></em></i></div>
+              <div class="cell-experiment-result" aria-live="polite"><b id="hgtResult">Compare transfer opportunities</b><p>Illustrative recipients acquiring the modelled trait: <strong id="hgtGained">—</strong>. <span id="hgtDetail">Adjust the inputs to compare the conceptual routes.</span></p></div>
+            </div>
+            <div class="immune-timeline">
+              <div class="immune-stage-buttons hgt-route-buttons" role="group" aria-label="Horizontal gene transfer routes"><button type="button" data-hgt-route="0" class="active" aria-pressed="true">Conjugation</button><button type="button" data-hgt-route="1" aria-pressed="false">Transformation</button><button type="button" data-hgt-route="2" aria-pressed="false">Transduction</button></div>
+              <div class="immune-stage-scene hgt-route-scene" id="hgtRouteScene" data-route="conjugation"><div class="hgt-route-art"><span class="hgt-donor">DONOR</span><span class="hgt-transfer">DNA</span><span class="hgt-recipient">RECIPIENT</span></div><span>GENETIC MATERIAL MOVEMENT</span></div>
+              <div class="cell-experiment-result"><b id="hgtRouteTitle">Conjugation</b><p id="hgtRouteDetail">A donor bacterium transfers plasmid DNA to a recipient through a contact-dependent transfer system.</p></div>
+            </div>
+          </div>
+          <small class="cell-model-note">The percentages and route weights are invented teaching indices, not measured transfer rates. Gene acquisition does not guarantee expression, stable inheritance or a beneficial phenotype. This is not a laboratory protocol or a clinical antimicrobial-resistance predictor.</small>
+        </div>
       </div>
     </section>
     <section class="pathways-section" id="learning-pathways">
@@ -671,5 +691,6 @@
   <script type="module" src="cell-cycle.js?v=12.0.0"></script>
   <script type="module" src="microbiology-lab.js?v=1.0.0"></script>
   <script type="module" src="microbiology-immune-lab.js?v=2.0.0"></script>
+  <script type="module" src="microbiology-hgt-lab.js?v=3.0.0"></script>
 </body>
 </html>
