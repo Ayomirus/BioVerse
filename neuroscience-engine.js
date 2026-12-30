@@ -124,3 +124,26 @@ export function simulateMotorRecruitment({command=55,fatigue=0}={}) {
  const force=Math.round(rawForce*(1-f*.006));
  return {command:c,fatigue:f,recruited:recruited.length,totalUnits:units.length,units:units.map(u=>({name:u.name,threshold:u.threshold,recruited:c>=u.threshold,capacity:u.capacity})),forcePercent:Math.max(0,Math.min(100,force)),interpretation:recruited.length===0?"Drive is below the recruitment threshold of the first motor unit.":recruited.length===1?"Low-threshold small motor units are active; force is graded by recruitment and firing rate.":recruited.length===2?"Additional medium-threshold motor units are recruited as neural drive rises.":"High drive recruits the full illustrative pool, including large, high-threshold units.",note:"Illustrates orderly recruitment broadly associated with the size principle. Motor-unit thresholds and force capacities are invented teaching values; real force also depends strongly on discharge rate, muscle length, contraction velocity and fatigue."};
 }
+
+
+/** Neuromuscular-junction teaching model from motor-nerve impulse to end-plate response. */
+export function simulateNeuromuscularJunction({nerveImpulse=80,calciumEntry=75,receptorBlock=0,acetylcholinesterase=65}={}) {
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):min));
+ const nerve=clamp(nerveImpulse,0,100),ca=clamp(calciumEntry,0,100),block=clamp(receptorBlock,0,100),ache=clamp(acetylcholinesterase,0,100);
+ const nerveActive=nerve>=30,release=nerveActive?nerve/100*ca/100*100:0;
+ const available=release*(1-ache/160),effective=available*(1-block/100);
+ const endPlate=effective>=18,margin=Math.max(0,effective-18);
+ return {nerveImpulse:nerve,calciumEntry:ca,receptorBlock:block,acetylcholinesterase:ache,nerveActive,relativeAChRelease:Number(release.toFixed(1)),relativeAChAvailability:Number(available.toFixed(1)),endPlateDrive:Number(effective.toFixed(1)),endPlatePotential:endPlate, muscleActionPotential:endPlate&&margin>=8,interpretation:!nerveActive?"The motor-nerve input is below the illustrative release threshold.":!endPlate?"ACh is released, but the end-plate drive does not reach the modelled threshold; receptor blockade or reduced release can weaken transmission.":"ACh activates nicotinic receptors, producing an end-plate depolarisation that reaches the modelled muscle action-potential threshold.",note:"Conceptual neuromuscular-junction model. ACh release is calcium-dependent; acetylcholinesterase terminates ACh signalling. The values are dimensionless teaching indices, not measured end-plate potentials or drug-response estimates."};
+}
+
+/** Skeletal-muscle excitation–contraction coupling teaching model. */
+export function simulateExcitationContraction({muscleImpulse=true,calciumRelease=70,atpAvailability=80,blocker=0}={}) {
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):min));
+ const ca=clamp(calciumRelease,0,100),atp=clamp(atpAvailability,0,100),block=clamp(blocker,0,100),impulse=Boolean(muscleImpulse);
+ const cytosolicCa=impulse?ca*(1-block/100):0;
+ const troponinActivation=cytosolicCa/100;
+ const crossBridgeCapacity=troponinActivation*(.35+.65*atp/100);
+ const force=Math.round(crossBridgeCapacity*100);
+ const relaxationPossible=atp>=10;
+ return {muscleImpulse:impulse,calciumRelease:ca,atpAvailability:atp,blocker:block,cytosolicCalciumIndex:Number(cytosolicCa.toFixed(1)),troponinActivationPercent:Number((troponinActivation*100).toFixed(1)),crossBridgeCapacityPercent:Number((crossBridgeCapacity*100).toFixed(1)),forcePercent:force,contraction:force>=10,relaxationPossible,interpretation:!impulse?"Without a muscle action potential, the model does not trigger sarcoplasmic-reticulum Ca²⁺ release.":force<10?"Calcium-dependent activation is too low to produce appreciable modelled force.":"Ca²⁺ binds troponin, shifts tropomyosin and permits actin–myosin cross-bridge cycling; ATP supports cross-bridge cycling and Ca²⁺ reuptake.",note:"Simplified skeletal-muscle excitation–contraction coupling. Real force depends on sarcomere length, calcium transients, myosin kinetics, motor-unit activity, fibre type and metabolic state. ATP is required for cross-bridge cycling and relaxation; this is not a quantitative muscle model."};
+}
