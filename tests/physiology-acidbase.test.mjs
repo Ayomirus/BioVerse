@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {calculateAcidBase} from "../physiology-acidbase-engine.js";
+test("normal reference values produce near-normal pH and anion gap",()=>{const r=calculateAcidBase();assert.ok(r.pH>7.35&&r.pH<7.45);assert.equal(r.anionGap,12);});
+test("low bicarbonate with acidemia identifies metabolic acidosis and Winter estimate",()=>{const r=calculateAcidBase({bicarbonate:12,paCO2:26});assert.equal(r.primary,"Metabolic acidosis");assert.equal(r.expectedCompensation,26);});
+test("high carbon dioxide with acidemia identifies respiratory acidosis",()=>{const r=calculateAcidBase({bicarbonate:24,paCO2:60,compensation:"chronic"});assert.equal(r.primary,"Respiratory acidosis");assert.equal(r.expectedCompensation,32);});
+test("low carbon dioxide with alkalemia identifies respiratory alkalosis",()=>{const r=calculateAcidBase({bicarbonate:24,paCO2:25});assert.equal(r.primary,"Respiratory alkalosis");});
+test("concurrent acidifying metabolic and respiratory changes are flagged as mixed",()=>{const r=calculateAcidBase({bicarbonate:12,paCO2:60});assert.equal(r.mixed,true);});
+test("electrolyte anion gap is sodium minus chloride minus bicarbonate",()=>{const r=calculateAcidBase({sodium:140,chloride:100,bicarbonate:10});assert.equal(r.anionGap,30);});
+test("extreme inputs remain finite and bounded",()=>{const r=calculateAcidBase({sodium:999,chloride:-2,bicarbonate:0,paCO2:0});for(const k of ["pH","anionGap"])assert.ok(Number.isFinite(r[k]));});
