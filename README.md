@@ -210,3 +210,8 @@ The Cell Lab now includes a separate interactive 3D plant-cell teaching model wi
 A photosynthesis experiment lets learners vary relative light, carbon-dioxide and water availability and identify the limiting input in a simplified limiting-factor model. The output is a relative teaching index, not a measured photosynthesis rate. The model does not simulate light saturation, temperature effects, stomatal regulation, photorespiration or species-specific physiology.
 
 The original animal-cell explorer, organelle models, membrane transport and cellular respiration experiments are preserved.
+
+
+## BioVerse quality assurance
+
+See [QUALITY_ASSURANCE.md](QUALITY_ASSURANCE.md) for the distinction between automated checks and manual browser/device acceptance. Passing the GitHub Actions workflow confirms static syntax and structure checks only; it does not certify live WebGL rendering, mobile usability or scientific completeness.
