@@ -46,3 +46,14 @@ test("snapshots are isolated and reset restores the initial population",()=>{
   assert.equal(simulation.getState().population.includes("corrupted"),false);
   assert.deepEqual(simulation.reset(),createEvolutionSimulation({seed:31}).getState());
 });
+
+test("frequency history records generations and bottleneck events",()=>{
+  const simulation=createEvolutionSimulation({seed:12});
+  simulation.advance({mechanism:"drift"});
+  simulation.bottleneck(12);
+  const history=simulation.getState().history;
+  assert.equal(history[0].event,"start");
+  assert.equal(history[1].generation,1);
+  assert.equal(history[2].event,"bottleneck");
+  assert.equal(history[2].darkFrequency,simulation.getState().darkFrequency);
+});
