@@ -19,7 +19,7 @@ These are static checks. They do not execute WebGL scenes or validate scientific
 
 ## Automated biological-engine tests
 
-The validation workflow runs the Node test suite in `tests/*.test.mjs`. It currently covers DNA transcription, translation and mutation; sequence-driven DNA replication; and the Evolution Lab's population engine. These tests exercise deterministic logic and data contracts, not rendered browser behaviour.
+The validation workflow runs the Node test suite in `tests/*.test.mjs`. It currently covers DNA transcription, translation and mutation; sequence-driven DNA replication; the Evolution Lab's population engine, and the Physiology Lab's integrated response calculations. These tests exercise deterministic logic and data contracts, not rendered browser behaviour.
 
 ## Manual browser acceptance
 
