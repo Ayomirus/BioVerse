@@ -414,6 +414,16 @@
               <small class="cell-model-note">A single quantitative trait is represented by continuous values and an illustrative fitness curve. It does not model real genetic architecture or empirical trait distributions.</small>
             </article>
           </div>
+            <article class="evolution-advanced-card evolution-cladistics-card">
+              <span class="molecular-kicker">EXPERIMENT 005 · PHYLOGENETICS & CLADISTICS</span><h3>Build and compare evolutionary trees</h3><p>Use shared derived characters to compare three candidate relationships among five vertebrates. The scoring uses the Fitch parsimony algorithm.</p>
+              <div class="evolution-cladistics-matrix-wrap"><table id="evoCladisticsMatrix" class="evolution-cladistics-matrix" aria-label="Character matrix for five vertebrate taxa"></table></div>
+              <label for="evoCladogramChoice" class="evolution-select-label">CANDIDATE CLADOGRAM<select id="evoCladogramChoice"></select></label>
+              <div class="evolution-cladogram-display"><span>ROOTED TREE · SCHEMATIC NEWICK FORM</span><code id="evoCladogramTree"></code><b id="evoCladogramName"></b></div>
+              <div class="evolution-divergence-readouts"><div><span>PARSIMONY SCORE</span><b id="evoCladogramScore">—</b></div><div><span>COMPARISON</span><b id="evoCladogramStatus">—</b></div></div>
+              <div class="evolution-cladogram-breakdown" id="evoCladogramBreakdown"></div>
+              <div class="cell-experiment-result"><b>How should this be interpreted?</b><p id="evoCladogramInsight">Choose a candidate tree to compare the minimum number of character-state changes.</p></div>
+              <small class="cell-model-note">This uses a deliberately small, simplified character matrix and three candidate topologies. Lowest parsimony score means “best supported among these candidates under this method”, not proven ancestry. No DNA sequence alignment, statistical support, fossil calibration, or broad taxon sampling is included.</small>
+            </article>
           <p class="evolution-model-note">The original natural-selection and drift experiment remains available above. The added experiments are separate teaching models; none captures the full complexity of real evolutionary histories.</p>
         </div>
       </div>
@@ -772,7 +782,7 @@
   <script src="script.js?v=12.2.0"></script>
   <script src="cell-processes.js?v=3.3.0"></script>
   <script type="module" src="evolution-lab.js?v=4.1.0"></script>
-  <script type="module" src="evolution-advanced-lab.js?v=4.3.0"></script>
+  <script type="module" src="evolution-advanced-lab.js?v=4.4.0"></script>
   <script type="module" src="neuroscience-lab.js?v=5.8.0"></script>
   <script type="module" src="physiology-lab.js?v=6.2.0"></script>
   <script type="module" src="cosmos-explorer.js?v=7.1.0"></script>
@@ -785,5 +795,6 @@
   <script type="module" src="microbiology-hgt-lab.js?v=3.0.0"></script>
   <script type="module" src="ecology-lab.js?v=1.0.0"></script>
   <script type="module" src="ecology-trophic-lab.js?v=2.0.0"></script>
+  <script type="module" src="evolution-cladistics-lab.js?v=4.4.0"></script>
 </body>
 </html>
