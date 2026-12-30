@@ -402,3 +402,13 @@
 .evolution-history-heading,.evolution-history-axis{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .evolution-history-heading span{color:#8299ae;font:8px var(--display);letter-spacing:.8px}.evolution-history-heading b{color:#a7dcd4;font:500 10px var(--display)}
 .evolution-history svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}.evolution-history-grid{fill:none;stroke:rgba(135,164,190,.18);stroke-width:1;stroke-dasharray:3 5}.evolution-history-trace{fill:none;stroke:#65d9c0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.evolution-history-marker{fill:#f5d17e;stroke:#fff;stroke-width:1.5}.evolution-history-axis{color:#8299ae;font:8px var(--display);letter-spacing:.5px}
+
+/* BioVerse 5.3 — advanced neural signalling experiments */
+.neuroscience-advanced-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.neuro-select-row{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:10px;margin:12px 0;color:#a9bbca;font-size:11px}
+.neuro-select-row select{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;background:#0a1422;color:#dce8f1}
+.neuro-plasticity-meter{display:grid;gap:7px;padding:12px;margin:12px 0;border:1px solid var(--line);border-radius:7px;background:#0a1422}
+.neuro-plasticity-meter span{font-size:8px;letter-spacing:1px;color:#8da4b8}.neuro-plasticity-meter b{font:600 16px var(--display);color:#70e0c0}
+.neuro-plasticity-meter i{height:7px;border-radius:8px;background:#1b3041;overflow:hidden}.neuro-plasticity-meter em{display:block;height:100%;width:50%;background:linear-gradient(90deg,#6bc9e6,#8d83ef);transition:width .2s}
+.neuro-refractory{margin-top:12px;padding:12px;border-left:2px solid #a88cff;background:rgba(123,94,177,.09)}.neuro-refractory b{font-size:11px;color:#d2baff}.neuro-refractory p{font-size:10px;line-height:1.5;color:#a9bbca;margin:5px 0 0}
+@media(max-width:760px){.neuroscience-advanced-grid{grid-template-columns:1fr}.neuro-select-row{grid-template-columns:1fr}.neuroscience-advanced-grid .neuroscience-experiment-card{padding:16px}}
