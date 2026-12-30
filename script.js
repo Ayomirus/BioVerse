@@ -67,10 +67,6 @@ if(!stage)return;
 import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").then(async THREE=>{
 const {createDetailedMitochondrion}=await import("./mitochondrion.js");
 const {createDetailedOrganelleModels}=await import("./organelle-models.js");
-const {createGeneticsLab}=await import("./genetics-lab.js");
-const geneticsLab=createGeneticsLab(THREE,document.querySelector("#geneticsStage"));
-const geneticsStatus=document.querySelector("#geneticsStatus");
-if(geneticsStatus)geneticsStatus.textContent=geneticsLab?"● INTERACTIVE 3D":"● 2D FALLBACK";
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"default"});}catch(e){fallback();return;}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;renderer.domElement.className="cell-3d-canvas";renderer.domElement.setAttribute("role","img");renderer.domElement.setAttribute("aria-label","Rotatable three-dimensional animal cell. Drag to rotate, scroll to zoom and select organelles.");stage.append(renderer.domElement);stage.classList.add("webgl-ready");
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,0,8.3);const root=new THREE.Group();scene.add(root);
@@ -140,5 +136,28 @@ if(animationRunning&&animationMode==="er")detailedModels.er.group.rotation.y=Mat
 renderer.render(scene,camera);}animate();
 if(status)status.textContent="● INTERACTIVE 3D";if(hint)hint.textContent="DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM · TAP AN ORGANELLE";
 window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();});
-}).catch(error=>{console.error("BioVerse 3D module failed to load:",error);const gs=document.querySelector("#geneticsStatus");if(gs){gs.textContent="● 3D MODEL UNAVAILABLE — retry or refresh";gs.classList.add("fallback");}fallback();});
+}).catch(error=>{console.error("BioVerse cell 3D module failed to load:",error);fallback();});
+(async()=>{
+  const mount=document.querySelector("#geneticsStage"),status=document.querySelector("#geneticsStatus");
+  if(!mount)return;
+  const report=(message,failed=false)=>{if(status){status.textContent=message;status.classList.toggle("fallback",failed);}};
+  report("● STARTING GENETICS ENGINE");
+  try{
+    const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+    const {createGeneticsLab}=await import("./genetics-lab.js?v=3.1.3");
+    let attempts=0;
+    const start=()=>{
+      if(!mount.isConnected)return;
+      const width=mount.clientWidth,height=mount.clientHeight;
+      if((width<10||height<10)&&attempts++<60){requestAnimationFrame(start);return;}
+      if(width<10||height<10){report("● 3D STAGE HAS NO SIZE — refresh the page",true);return;}
+      try{
+        const lab=createGeneticsLab(THREE,mount);
+        if(lab){report("● INTERACTIVE 3D READY");window.addEventListener("pagehide",()=>lab.dispose(),{once:true});}
+        else report("● WEBGL UNAVAILABLE ON THIS DEVICE",true);
+      }catch(error){console.error("Genetics model initialization failed:",error);report("● GENETICS MODEL ERROR — "+(error?.message||"initialization failed"),true);}
+    };
+    requestAnimationFrame(start);
+  }catch(error){console.error("Genetics module loading failed:",error);report("● GENETICS MODULE FAILED TO LOAD — "+(error?.message||"network or module error"),true);}
+})();
 })();
