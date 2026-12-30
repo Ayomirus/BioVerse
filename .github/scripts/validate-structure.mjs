@@ -1,0 +1,31 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const errors = [];
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+if (duplicates.length) errors.push("Duplicate HTML ids: " + [...new Set(duplicates)].join(", "));
+
+const idSet = new Set(ids);
+const anchors = [...html.matchAll(/\bhref="#([^"]+)"/g)].map(match => match[1]);
+const missing = [...new Set(anchors.filter(anchor => !idSet.has(anchor)))];
+if (missing.length) errors.push("Broken in-page links: " + missing.join(", "));
+
+const localScripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)]
+  .map(match => match[1].split("?")[0])
+  .filter(src => !/^https?:\/\//i.test(src));
+for (const src of localScripts) {
+  const file = path.join(root, src);
+  if (!fs.existsSync(file)) errors.push("Missing local script: " + src);
+}
+
+for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways"]) {
+  if (!idSet.has(required)) errors.push("Missing core learning section: " + required);
+}
+if (errors.length) {
+  console.error(errors.join("\n"));
+  process.exit(1);
+}
+console.log("BioVerse structure validation passed: unique IDs, in-page links, local scripts and core lab sections.");
