@@ -25,7 +25,7 @@ for (const src of localScripts) {
 for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways", "plantCellStage", "photosynthesisExperiment"]) {
   if (!idSet.has(required)) errors.push("Missing core learning section: " + required);
 }
-if (!/@media\\s*\\(max-width:\\s*600px\\)/.test(css)) errors.push("Missing mobile CSS breakpoint at 600px.");
+if (!css.includes("@media(max-width:600px)") && !css.includes("@media (max-width: 600px)")) errors.push("Missing mobile CSS breakpoint at 600px.");
 if (!css.includes("touch-action")) errors.push("Missing touch interaction styling.");
 
 if (errors.length) {
