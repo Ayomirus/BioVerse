@@ -1,6 +1,5 @@
 // BioVerse 3.1 — sequence-driven DNA replication teaching engine
 // Deterministic educational model; it is not a kinetic or atomic-scale simulation.
-const DNA = new Set(["A","C","G","T"]);
 const dnaPair = base => ({A:"T",T:"A",C:"G",G:"C"})[base];
 const rnaPair = base => ({A:"U",T:"A",C:"G",G:"C"})[base];
 
@@ -22,6 +21,7 @@ export function createReplicationSimulation(input = "ATGCCGTACGTA") {
     templateBottom: bottomTemplate,
     opened: 0,
     ssbBound: false,
+    topoisomeraseRelaxed: false,
     leadingPrimer: "",
     leadingNew: "",
     laggingFragments: [],
@@ -48,7 +48,7 @@ export function createReplicationSimulation(input = "ATGCCGTACGTA") {
   save("Leading-strand priming", `Primase lays an RNA primer (${state.leadingPrimer}) on the leading-strand template. DNA polymerase needs a free 3′-OH to begin extension.`);
   for (let i = 2; i < template.length; i++) {
     state.leadingNew += dnaPair(template[i]);
-    save("Leading-strand synthesis", `DNA polymerase extends the leading daughter strand 5′→3′. Added ${state.leadingNew.at(-1)} opposite template base ${template[i]}.`);
+    save("Leading-strand synthesis", `DNA polymerase extends the leading daughter strand 5′→3′. Added ${state.leadingNew[state.leadingNew.length - 1]} opposite template base ${template[i]}.`);
   }
 
   const chunkSize = 4;
@@ -68,8 +68,8 @@ export function createReplicationSimulation(input = "ATGCCGTACGTA") {
   }
 
   state.primersReplaced = true;
-  state.leadingPrimer = state.leadingPrimer.replaceAll("U", "T");
-  state.laggingFragments.forEach(fragment => { fragment.primer = fragment.primer.replaceAll("U", "T"); });
+  state.leadingPrimer = state.leadingPrimer.replace(/U/g, "T");
+  state.laggingFragments.forEach(fragment => { fragment.primer = fragment.primer.replace(/U/g, "T"); });
   save("Primer replacement", "RNA primers are removed and the gaps are filled with DNA. The exact enzymes differ between bacteria and eukaryotes; this model shows the shared outcome.");
   state.laggingFragments.forEach(fragment => { fragment.joined = true; });
   state.ligated = true;
