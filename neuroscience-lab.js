@@ -1,5 +1,5 @@
-/* BioVerse 5.2 — interactive neuron, action potential and synapse models */
-import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynapse } from "./neuroscience-engine.js";
+/* BioVerse 5.3 — interactive neuron, action potential and synapse models */
+import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynapse, describeTransmitter, calculateSummation, simulatePlasticity, estimateConduction, getRefractoryState } from "./neuroscience-engine.js";
 (async () => {
   "use strict";
   const $=selector=>document.querySelector(selector);
@@ -103,6 +103,17 @@ import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynap
   $("#actionPotentialPrevious")?.addEventListener("click",()=>{phase=Math.max(0,phase-1);renderPhase();});
   $("#actionPotentialReset")?.addEventListener("click",()=>{phase=0;renderPhase();});
   renderPhase();
+
+  const updateTransmitter=()=>{const p=describeTransmitter($("#neuroTransmitter").value,$("#neuroReceptor").value);if(!p)return;$("#neuroTransmitterName").textContent=p.name;$("#neuroTransmitterRole").textContent=p.role;$("#neuroTransmitterMechanism").textContent=p.mechanism;};
+  $("#neuroTransmitter")?.addEventListener("change",updateTransmitter);$("#neuroReceptor")?.addEventListener("change",updateTransmitter);updateTransmitter();
+  const updatePlasticity=()=>{const r=simulatePlasticity({calcium:Number($("#plasticityCalcium").value),frequency:Number($("#plasticityFrequency").value),repetitions:Number($("#plasticityRepetitions").value)});$("#plasticityCalciumValue").textContent=r.calcium+"%";$("#plasticityFrequencyValue").textContent=r.frequency+"%";$("#plasticityRepetitionsValue").textContent=r.repetitions;$("#plasticityStrength").textContent=r.strength.toFixed(1)+" / 100";$("#plasticityStrengthBar").style.width=r.strength+"%";$("#plasticityState").textContent=r.state;$("#plasticityDetail").textContent=r.note;};
+  ["#plasticityCalcium","#plasticityFrequency","#plasticityRepetitions"].forEach(id=>$(id)?.addEventListener("input",updatePlasticity));updatePlasticity();
+  const updateSummation=()=>{const r=calculateSummation({excitatory:Number($("#neuroExcitatory").value),inhibitory:Number($("#neuroInhibitory").value),temporalRate:Number($("#neuroTemporal").value)});$("#neuroExcitatoryValue").textContent=r.excitatory;$("#neuroInhibitoryValue").textContent=r.inhibitory;$("#neuroTemporalValue").textContent=r.temporalRate;$("#neuroSummationResult").textContent=r.fires?"Threshold reached — action potential likely":"Threshold not reached";$("#neuroSummationDetail").textContent=r.interpretation+" Net drive: "+r.netDrive+" (illustrative threshold: "+r.threshold+").";};
+  ["#neuroExcitatory","#neuroInhibitory","#neuroTemporal"].forEach(id=>$(id)?.addEventListener("input",updateSummation));updateSummation();
+  const updateConduction=()=>{const r=estimateConduction({diameter:Number($("#neuroAxonDiameter").value),myelinated:$("#neuroMyelinated").checked});$("#neuroAxonDiameterValue").textContent=r.diameter.toFixed(1)+" μm";$("#neuroConductionVelocity").textContent=r.relativeVelocity+" relative units";$("#neuroConductionDetail").textContent="Estimated travel time across 1 m: "+r.travelTimeMs.toFixed(1)+" ms. "+r.note;};
+  $("#neuroAxonDiameter")?.addEventListener("input",updateConduction);$("#neuroMyelinated")?.addEventListener("change",updateConduction);updateConduction();
+  const updateRefractory=()=>{const r=getRefractoryState(phase);$("#neuroRefractoryState").textContent=r.state;$("#neuroRefractoryDetail").textContent=r.explanation;};
+  const originalRenderPhase=renderPhase;renderPhase=()=>{originalRenderPhase();updateRefractory();};renderPhase();
 
   $("#synapseStimulus")?.addEventListener("input",event=>{$("#synapseStimulusValue").textContent=event.target.value+"%";});
   $("#runSynapse")?.addEventListener("click",()=>{
