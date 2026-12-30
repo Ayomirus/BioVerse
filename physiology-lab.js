@@ -9,6 +9,7 @@ if(mount){
  catch(firstError){
   try{THREE=await import("https://unpkg.com/three@0.170.0/build/three.module.js");}
   catch(error){$("physiologyStatus").textContent="● 3D LIBRARY UNAVAILABLE";mount.innerHTML="<div class='physiology-fallback'><b>Cardiorespiratory system</b><span>Heart → Pulmonary circulation → Lungs → Systemic circulation</span><small>The interactive physiology experiments remain available below.</small></div>";}
+ }
  if(THREE){
   let renderer,raf,drag=false,lastX=0,lastY=0;
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(37,1,.1,100);
