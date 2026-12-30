@@ -379,3 +379,10 @@ This is a teaching abstraction, not a field forecast. It omits asymmetric effect
 The Microbiology Lab adds a conceptual biofilm experiment. Learners vary founder-cell abundance, EPS matrix production, external antimicrobial exposure, penetration potential and development time. The model illustrates how matrix properties can alter local exposure and compares simplified survival indices for planktonic and biofilm-associated cells.
 
 This is not a pharmacokinetic simulation, clinical predictor or treatment recommendation. Biofilm tolerance also involves slow growth, stress responses, persister cells, chemical gradients and compound-specific interactions. Resistance and tolerance are distinct biological concepts.
+
+
+## Physiology 6.3 — Renal filtration and tubular handling
+
+The Physiology Lab adds a nephron handling experiment with controls for glomerular filtration rate, plasma solute concentration, tubular solute reabsorption, baseline water reabsorption and ADH effect. It calculates a modelled filtered load, excretion, fractional excretion and urine volume, while showing the distinction between filtration and selective tubular reabsorption.
+
+This is a simplified teaching calculator, not a kidney-function test or clinical estimate. It does not reproduce segment-specific transport, secretion, countercurrent multiplication, medullary gradients or renal autoregulation.
