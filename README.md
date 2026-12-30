@@ -278,3 +278,10 @@ The model explicitly does not claim to implement the Hodgkin–Huxley equations:
 Experiment 016 combines excitatory postsynaptic potentials (EPSPs) and inhibitory postsynaptic potentials (IPSPs). Learners vary the number of simultaneous inputs to explore spatial summation and input frequency to explore temporal summation, then observe a modelled membrane potential relative to firing threshold.
 
 This is a linear, dimensionless teaching model, not a compartmental neuron simulation. Its EPSP/IPSP increments and temporal gain are illustrative. Real integration depends on synaptic conductances, reversal potentials, dendritic geometry, membrane time constants and nonlinear channel activity. The experiment does not predict a real neuron's firing behaviour.
+
+
+## BioVerse Microbiology 2.0 — Host defence and immune response
+
+The Microbiology Lab now includes an interactive host-defence experiment. Learners can vary an illustrative pathogen challenge, barrier integrity and prior antigen-specific exposure, then compare modelled entry pressure, innate activation, adaptive activation and an illustrative response-onset interval. An eight-stage guided sequence covers physical barriers, innate recognition, inflammation and leukocyte recruitment, phagocytosis, antigen presentation, clonal expansion, effector mechanisms and immune memory.
+
+The stage explanations distinguish innate pattern recognition from antigen-specific adaptive immunity, and describe antigen presentation through MHC, lymphocyte clonal expansion, antibody functions and T-cell effector roles. The model uses dimensionless teaching indices to make relationships explorable; its percentages and onset values are not biological measurements, infection-risk estimates, vaccine-effect estimates, diagnoses or treatment predictions. Real immune responses depend on pathogen biology, host and tissue context, dose, route and many interacting pathways.
