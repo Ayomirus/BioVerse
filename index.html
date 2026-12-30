@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12.5.0">
+  <link rel="stylesheet" href="styles.css?v=12.6.0">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -568,6 +568,32 @@
         </div>
       </div>
     </section>
+
+    <section class="microbiology-section" id="microbiology-lab">
+      <div class="section-wrap">
+        <div class="microbiology-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 009</div><h2>Enter the <span class="gradient-text">microbial world.</span></h2><p>Investigate bacterial population growth, environmental limits and antimicrobial pressure, then follow the stages of a simplified viral replication cycle.</p></div><div class="microbiology-principle"><b>Microbes shape every ecosystem.</b><span>Microorganisms drive nutrient cycles, form symbioses, cause infections and evolve rapidly under selection.</span></div></div>
+        <div class="microbiology-grid">
+          <article class="microbiology-card"><span class="molecular-kicker">EXPERIMENT 001 · BACTERIAL POPULATION DYNAMICS</span><h3>Grow a bacterial culture</h3><p>Change starting population, nutrient availability and elapsed time. Compare exponential growth with a finite carrying capacity.</p>
+            <div class="cell-range-row"><label for="microbeStart">Starting population <output id="microbeStartValue">100</output></label><input id="microbeStart" type="range" min="10" max="1000" step="10" value="100"></div>
+            <div class="cell-range-row"><label for="microbeNutrients">Nutrient availability <output id="microbeNutrientsValue">75%</output></label><input id="microbeNutrients" type="range" min="5" max="100" value="75"></div>
+            <div class="cell-range-row"><label for="microbeTime">Elapsed time <output id="microbeTimeValue">8 h</output></label><input id="microbeTime" type="range" min="0" max="24" value="8"></div>
+            <div class="microbiology-readouts"><div><span>MODELLED POPULATION</span><b id="microbePopulation">—</b></div><div><span>CARRYING CAPACITY</span><b id="microbeCapacity">—</b></div><div><span>GROWTH PHASE</span><b id="microbePhase">—</b></div></div><div class="microbiology-meter"><i><em id="microbePopulationBar"></em></i></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="microbeGrowthResult">Population growth</b><p id="microbeGrowthDetail">Adjust the conditions to explore microbial population dynamics.</p></div><small class="cell-model-note">A logistic teaching model with nutrient-scaled carrying capacity. It is not a species-specific growth curve; real growth depends on temperature, pH, oxygen, substrate, strain and culture conditions.</small>
+          </article>
+          <article class="microbiology-card"><span class="molecular-kicker">EXPERIMENT 002 · ANTIMICROBIAL SELECTION</span><h3>Apply antimicrobial pressure</h3><p>Explore how a susceptible population responds to treatment and how a resistant subpopulation changes the outcome.</p>
+            <div class="cell-range-row"><label for="microbeDrug">Antimicrobial pressure <output id="microbeDrugValue">60%</output></label><input id="microbeDrug" type="range" min="0" max="100" value="60"></div>
+            <div class="cell-range-row"><label for="microbeResistance">Initial resistant fraction <output id="microbeResistanceValue">5%</output></label><input id="microbeResistance" type="range" min="0" max="100" value="5"></div>
+            <div class="microbiology-readouts"><div><span>SUSCEPTIBLE CELLS</span><b id="microbeSusceptible">—</b></div><div><span>RESISTANT CELLS</span><b id="microbeResistant">—</b></div><div><span>RESISTANT SHARE</span><b id="microbeResistantShare">—</b></div></div><div class="microbe-population-split"><i id="microbeSusceptibleBar"></i><i id="microbeResistantBar"></i></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="microbeDrugResult">Selection response</b><p id="microbeDrugDetail">Change antimicrobial pressure and starting resistance to compare population outcomes.</p></div><small class="cell-model-note">This illustrates selection, not the evolution of resistance within one treatment interval. Resistance mechanisms differ, and treatment choice must follow clinical guidance and susceptibility testing.</small>
+          </article>
+          <article class="microbiology-card microbiology-virus-card"><span class="molecular-kicker">EXPERIMENT 003 · VIRAL REPLICATION</span><h3>Follow a virus through a host cell</h3><p>Select a stage to trace a simplified enveloped-virus replication cycle. Different viruses use different entry, genome-expression and release strategies.</p>
+            <div class="microbe-stage-tabs" role="group" aria-label="Viral replication stages"><button type="button" data-virus-stage="0" class="active" aria-pressed="true">1 · Attach</button><button type="button" data-virus-stage="1" aria-pressed="false">2 · Enter</button><button type="button" data-virus-stage="2" aria-pressed="false">3 · Uncoat</button><button type="button" data-virus-stage="3" aria-pressed="false">4 · Express</button><button type="button" data-virus-stage="4" aria-pressed="false">5 · Assemble</button><button type="button" data-virus-stage="5" aria-pressed="false">6 · Release</button></div>
+            <div class="virus-cell-scene" id="virusCellScene"><div class="virus-cell-membrane"></div><div class="virus-particle" id="virusParticle">✳</div><span id="virusSceneLabel">Host-cell surface</span></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="virusStageTitle">Attachment</b><p id="virusStageDetail">Viral surface proteins bind compatible molecules on the host-cell surface. Receptor compatibility helps determine host and tissue tropism.</p></div><small class="cell-model-note">Generalised teaching sequence for selected enveloped viruses. Some viruses enter by membrane fusion or endocytosis; genome replication and release differ widely among virus families.</small>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="pathways-section" id="learning-pathways">
       <div class="section-wrap">
         <div class="pathways-heading"><div><div class="eyebrow"><span class="pulse"></span> CONNECTED LEARNING / PLATFORM 008</div><h2>Follow the <span class="gradient-text">connections.</span></h2><p>Science becomes more powerful when ideas connect. Follow guided routes between the laboratories, then look up concepts across biology and astronomy.</p></div><div class="pathways-principle"><b>One scientific world.</b><span>Genetic information shapes cells. Cells form tissues. Tissues build organs. Organisms interact, populations evolve and planets orbit stars.</span></div></div>
@@ -621,5 +647,6 @@
   <script type="module" src="plant-cell.js?v=9.0.0"></script>
   <script type="module" src="cell-deep-dive.js?v=11.0.0"></script>
   <script type="module" src="cell-cycle.js?v=12.0.0"></script>
+  <script type="module" src="microbiology-lab.js?v=1.0.0"></script>
 </body>
 </html>
