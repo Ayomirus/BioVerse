@@ -76,3 +76,8 @@ The test suite covers the six-stage action-potential walkthrough, safe phase loo
 ## Advanced neuroscience coverage
 
 Automated tests cover neurotransmitter/receptor descriptions, excitatory and inhibitory summation, qualitative synaptic plasticity, myelination/conduction comparisons, refractory-state classification and bounded transmitter clearance. These checks validate deterministic teaching-model behaviour, not biological parameter accuracy or browser rendering.
+
+
+## Neuroscience 5.4 coverage
+
+Tests cover saturating receptor occupancy, efficacy-dependent response, sensory/interneuron/motor circuit state, and declining sensory response during sustained stimulation. Tests validate deterministic teaching-model behaviour and boundaries, not physiological calibration or browser performance.
