@@ -26,6 +26,7 @@
       <a class="nav-link" href="#evolution-lab">Evolution Lab</a>
       <a class="nav-link" href="#neuroscience-lab">Neuroscience</a>
       <a class="nav-link" href="#physiology-lab">Physiology</a>
+      <a class="nav-link" href="#microbiology-lab">Microbiology</a>
       <a class="nav-link" href="#cosmos-explorer">Cosmos</a>
       <a class="nav-link" href="#learning-pathways">Pathways</a>
       <a class="nav-link" href="#quiz">Knowledge check</a>
@@ -67,7 +68,7 @@
     </section>
 
     <section class="stats-strip section-wrap">
-      <div><span class="stat-number">06</span><span class="stat-label">Learning domains</span></div>
+      <div><span class="stat-number">07</span><span class="stat-label">Learning domains</span></div>
       <div><span class="stat-number">01</span><span class="stat-label">Curiosity-driven mission</span></div>
       <div><span class="stat-number">∞</span><span class="stat-label">Questions worth asking</span></div>
       <div class="stats-note">SCIENCE IS A JOURNEY,<br>NOT A FINISH LINE.</div>
@@ -592,6 +593,27 @@
             <div class="cell-experiment-result" aria-live="polite"><b id="virusStageTitle">Attachment</b><p id="virusStageDetail">Viral surface proteins bind compatible molecules on the host-cell surface. Receptor compatibility helps determine host and tissue tropism.</p></div><small class="cell-model-note">Generalised teaching sequence for selected enveloped viruses. Some viruses enter by membrane fusion or endocytosis; genome replication and release differ widely among virus families.</small>
           </article>
         </div>
+        <div class="immune-lab-panel">
+          <div class="immune-panel-heading"><div><span class="molecular-kicker">EXPERIMENT 004 · HOST DEFENCE</span><h3>How the immune system responds</h3><p>Explore the relationship between physical barriers, innate recognition, antigen-specific lymphocytes and immune memory.</p></div><div class="immune-panel-tag">INNATE + ADAPTIVE IMMUNITY</div></div>
+          <div class="immune-experiment-grid">
+            <div class="immune-controls">
+              <div class="cell-range-row"><label for="immuneLoad">Illustrative pathogen challenge <output id="immuneLoadValue">55%</output></label><input id="immuneLoad" type="range" min="0" max="100" value="55"></div>
+              <div class="cell-range-row"><label for="immuneBarrier">Barrier integrity <output id="immuneBarrierValue">70%</output></label><input id="immuneBarrier" type="range" min="0" max="100" value="70"></div>
+              <div class="cell-range-row"><label for="immuneMemory">Prior antigen-specific exposure <output id="immuneMemoryValue">0%</output></label><input id="immuneMemory" type="range" min="0" max="100" value="0"></div>
+              <div class="microbiology-readouts immune-readouts"><div><span>ENTRY PRESSURE</span><b id="immuneEntry">—</b></div><div><span>INNATE RESPONSE</span><b id="immuneInnate">—</b></div><div><span>ADAPTIVE RESPONSE</span><b id="immuneAdaptive">—</b></div><div><span>MODELLED ONSET</span><b id="immuneOnset">—</b></div></div>
+              <div class="immune-bar-row"><span>Entry pressure</span><i><em id="immuneEntryBar"></em></i></div><div class="immune-bar-row"><span>Innate</span><i><em id="immuneInnateBar"></em></i></div><div class="immune-bar-row"><span>Adaptive</span><i><em id="immuneAdaptiveBar"></em></i></div>
+              <div class="cell-experiment-result" aria-live="polite"><b id="immuneResult">Immune response overview</b><p id="immuneDetail">Adjust the controls to compare the conceptual response.</p></div>
+            </div>
+            <div class="immune-timeline">
+              <div class="immune-stage-buttons" role="group" aria-label="Immune response stages">
+                <button type="button" data-immune-stage="0" class="active" aria-pressed="true">1 · Barrier</button><button type="button" data-immune-stage="1" aria-pressed="false">2 · Recognise</button><button type="button" data-immune-stage="2" aria-pressed="false">3 · Recruit</button><button type="button" data-immune-stage="3" aria-pressed="false">4 · Engulf</button><button type="button" data-immune-stage="4" aria-pressed="false">5 · Present</button><button type="button" data-immune-stage="5" aria-pressed="false">6 · Expand</button><button type="button" data-immune-stage="6" aria-pressed="false">7 · Effector</button><button type="button" data-immune-stage="7" aria-pressed="false">8 · Memory</button>
+              </div>
+              <div class="immune-stage-scene" id="immuneStageScene" data-stage="0"><div class="immune-stage-orbit"></div><span id="immuneStageTime">Before entry</span><b id="immuneStageTitle">Barrier defence</b></div>
+              <div class="cell-experiment-result"><p id="immuneStageDetail">Skin, mucosal epithelia and normal microbiota help prevent infection.</p></div>
+            </div>
+          </div>
+          <small class="cell-model-note">This dimensionless educational model is not a diagnosis, infection-risk calculator, vaccine-effect estimate or treatment predictor. Immune responses vary with pathogen, tissue and host context.</small>
+        </div>
       </div>
     </section>
     <section class="pathways-section" id="learning-pathways">
@@ -648,5 +670,6 @@
   <script type="module" src="cell-deep-dive.js?v=11.0.0"></script>
   <script type="module" src="cell-cycle.js?v=12.0.0"></script>
   <script type="module" src="microbiology-lab.js?v=1.0.0"></script>
+  <script type="module" src="microbiology-immune-lab.js?v=2.0.0"></script>
 </body>
 </html>
