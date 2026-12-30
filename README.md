@@ -292,3 +292,10 @@ The stage explanations distinguish innate pattern recognition from antigen-speci
 The Microbiology Lab now includes an interactive comparison of three horizontal gene-transfer routes: conjugation (contact-dependent plasmid transfer), transformation (uptake of extracellular DNA by competent cells) and transduction (bacteriophage-mediated DNA movement). Learners can vary abstract donor prevalence, environmental-DNA availability, phage-mediated transfer opportunity and recipient-population size, then compare the route-specific and combined illustrative indices.
 
 The experiment reinforces that horizontal gene transfer is distinct from vertical inheritance and can contribute to microbial adaptation. Acquisition does not guarantee gene expression, stable inheritance or a beneficial phenotype. The route weights are invented dimensionless teaching parameters, not observed transfer frequencies or biological rate constants. The experiment does not model DNA sequences, transfer machinery, laboratory conditions, gene-expression regulation, plasmid compatibility or clinical antimicrobial-resistance outcomes. It is an educational model, not a laboratory protocol.
+
+
+## BioVerse Ecology 1.0 — Predator–prey dynamics
+
+The platform now includes an Ecology Lab with a parameter-driven predator–prey teaching experiment. Learners can vary initial prey and predator populations, the prey resource-capacity limit and predation pressure, then inspect a sampled population trajectory and final population ranges.
+
+The deterministic model combines logistic prey growth with predator-dependent consumption and a simple predator conversion/death relationship. Both populations share the same chart scale. It is not calibrated to any real species or ecosystem and omits age structure, seasonality, spatial refuges, disease, alternative prey, stochasticity and species-specific parameters. Values are model units, not field measurements or ecological forecasts.
