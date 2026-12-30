@@ -53,7 +53,7 @@ if (!fs.existsSync(path.join(root, "microbiology-hgt-lab.js"))) errors.push("Mis
 if (!fs.existsSync(path.join(root, "tests/microbiology-hgt.test.mjs"))) errors.push("Missing horizontal gene transfer tests.");
 if (!fs.existsSync(path.join(root, "microbiology-immune-lab.js"))) errors.push("Missing immune response renderer.");
 if (!html.includes("script.js?v=12.2.0")) errors.push("Main JavaScript asset cache version is stale.");
-if (!html.includes("styles.css?v=15.0.0")) errors.push("Main stylesheet cache version is stale.");
+if (!html.includes("styles.css?v=15.1.0")) errors.push("Main stylesheet cache version is stale.");
 const evolutionModule = fs.readFileSync(path.join(root, "evolution-lab.js"), "utf8");
 const physiologyModule = fs.readFileSync(path.join(root, "physiology-lab.js"), "utf8");
 const neuroscienceModule = fs.readFileSync(path.join(root, "neuroscience-lab.js"), "utf8");
@@ -85,6 +85,11 @@ if (!fs.existsSync(path.join(root, "evolution-advanced-lab.js"))) errors.push("M
 if (!fs.existsSync(path.join(root, "evolution-advanced-engine.js"))) errors.push("Missing advanced population genetics engine.");
 if (!fs.existsSync(path.join(root, "tests/evolution-advanced.test.mjs"))) errors.push("Missing advanced Evolution tests.");
 if (!html.includes("neuroscience-lab.js?v=5.8.0")) errors.push("Neuroscience renderer cache version is stale.");
+if (!html.includes("physiology-cardiorespiratory-lab.js?v=7.0.0")) errors.push("Cardiorespiratory physiology renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "physiology-cardiorespiratory-engine.js"))) errors.push("Missing cardiorespiratory calculation engine.");
+if (!fs.existsSync(path.join(root, "physiology-cardiorespiratory-lab.js"))) errors.push("Missing cardiorespiratory renderer.");
+if (!fs.existsSync(path.join(root, "tests/physiology-cardiorespiratory.test.mjs"))) errors.push("Missing cardiorespiratory tests.");
+if (!idSet.has("cvHR") || !idSet.has("cvEDV") || !idSet.has("cvCO") || !idSet.has("cvEF") || !idSet.has("respTV") || !idSet.has("respRate") || !idSet.has("respPaCO2") || !idSet.has("respDelivery")) errors.push("Missing cardiovascular or respiratory experiment controls/outputs.");
 if (!idSet.has("abSodium") || !idSet.has("abChloride") || !idSet.has("abBicarbonate") || !idSet.has("abCO2") || !idSet.has("abPH") || !idSet.has("abPrimary")) errors.push("Missing acid-base experiment controls or outputs.");
 if (!html.includes("physiology-acidbase-lab.js?v=6.5.0")) errors.push("Acid-base physiology renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "physiology-acidbase-engine.js"))) errors.push("Missing acid-base calculation engine.");
