@@ -1,0 +1,64 @@
+# BioVerse quality assurance
+
+## Purpose
+
+This checklist distinguishes automated repository checks from tests that require a real browser and device. A passing GitHub Actions workflow does not prove that every 3D scene, scientific explanation or mobile interaction has been visually and functionally verified.
+
+## Automated checks
+
+The GitHub Actions workflow currently checks:
+
+- JavaScript syntax for the core page and laboratory modules.
+- Unique HTML element IDs.
+- All in-page links resolve to an element ID.
+- Local JavaScript files referenced by the page exist.
+- Core laboratory and platform sections are present.
+- A mobile CSS breakpoint and touch-interaction styling are present.
+
+These are static checks. They do not execute WebGL scenes or validate scientific outcomes.
+
+## Manual browser acceptance
+
+Run these checks on a desktop browser and on a real Android phone:
+
+### Navigation and platform
+- Open the deployed GitHub Pages site and reload it.
+- Open and close the mobile navigation.
+- Visit every laboratory from the navigation and from the Explore cards.
+- Open each guided learning pathway, advance and go back through its steps.
+- Search for osmosis, synapse, DNA replication and Kepler; each result should lead to the relevant lab.
+
+### 3D scenes
+- Confirm that each 3D scene renders rather than showing an empty region.
+- Rotate with one finger or mouse drag.
+- Zoom with pinch or wheel where supported.
+- Use each reset-view control.
+- Select organelles, neurons/planet profiles and confirm the relevant explanatory content changes.
+- Confirm that the page remains usable if WebGL is unavailable; fallback content should appear where implemented.
+
+### Experiments
+- Cell Lab: change membrane transport modes and concentrations; test active transport with ATP both enabled and disabled.
+- Cell Lab: vary glucose and oxygen in the respiration experiment; compare aerobic and no-oxygen teaching branches.
+- Plant cell: select wall, membrane, vacuole, chloroplast, nucleus and mitochondrion; vary light, CO2 and water and identify the limiting factor.
+- Genetics: test replication, transcription, translation, mutation and inheritance controls.
+- Evolution: compare selection and drift, change selection pressure and advance generations.
+- Neuroscience: advance each action-potential stage and test synaptic receptor blocking.
+- Physiology: change activity, hydration, heat and glucose and inspect cross-system responses.
+- Cosmos: select each planet, advance time and compare orbital periods.
+
+### Accessibility and usability
+- Check text contrast and readability at phone width.
+- Confirm controls have understandable labels and can be reached by keyboard on desktop.
+- Confirm that buttons do not overlap, clip or become too small to tap.
+- Check that page scrolling remains smooth and the 3D canvas does not trap touch scrolling outside its own interaction area.
+
+## Scientific review boundaries
+
+- Schematic 3D geometry is not a molecular reconstruction or scale model unless explicitly stated.
+- Teaching simulations use simplified assumptions and must label relative indices or estimated values as such.
+- Do not present model outputs as clinical predictions, exact biological rates or precision astronomical ephemerides.
+- Distinguish established mechanisms from simplifications and identify important omitted variables.
+
+## Release status
+
+A milestone is not fully accepted until automated checks pass, manual desktop and Android checks are performed, scientific explanations are reviewed, and the deployed website is inspected. Record any failures and the commit that resolves them before marking a milestone complete.
