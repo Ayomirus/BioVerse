@@ -203,7 +203,7 @@ function bindReplicationSimulator(){
       if(width<10||height<10){report("● 3D STAGE HAS NO SIZE — refresh the page",true);return;}
       try{
         const lab=createGeneticsLab(THREE,mount);
-        if(lab){geneticsLabInstance=lab;report("● INTERACTIVE 3D READY");window.addEventListener("pagehide",()=>lab.dispose(),{once:true});}
+        if(lab){geneticsLabInstance=lab;window.bioVerseGeneticsLab=lab;report("● INTERACTIVE 3D READY");window.addEventListener("pagehide",()=>lab.dispose(),{once:true});}
         else report("● WEBGL UNAVAILABLE ON THIS DEVICE",true);
       }catch(error){console.error("Genetics model initialization failed:",error);report("● GENETICS MODEL ERROR — "+(error?.message||"initialization failed"),true);}
     };
@@ -217,14 +217,22 @@ function bindReplicationSimulator(){
   const $=s=>document.querySelector(s);
   const transcriptionInput=$("#transcriptionDNA"),transcribe=$("#runTranscription"),rnaOut=$("#transcriptionRNA"),transDetail=$("#transcriptionDetail");
   const translationInput=$("#translationRNA"),translate=$("#runTranslation"),codonOut=$("#translationCodons"),proteinOut=$("#translationProtein"),translationDetail=$("#translationDetail");
+  const translationPrevious=$("#translationPrevious"),translationNext=$("#translationNext"),translationComplete=$("#translationComplete"),translationReset=$("#translationReset"),translationStage=$("#translationStage");
+  let translationResult=null,translationCursor=0;
+  const renderTranslation=()=>{if(!translationResult)return;const codons=translationResult.codons;const shown=codons.slice(0,translationCursor);codonOut.textContent=shown.length?shown.map(c=>c.triplet+" → "+c.amino+(c.anticodon?" [tRNA "+c.anticodon+"; "+c.site+"]":" ["+c.site+"]")).join(" · "):"No codons decoded yet. Initiator tRNA is positioned at the P site.";proteinOut.textContent=formatProtein(shown.filter(c=>c.amino!=="STOP").map(c=>c.amino));if(translationStage){const current=codons[translationCursor-1];translationStage.textContent=translationCursor===0?"Initiation: the small ribosomal subunit positions the mRNA; initiator tRNA pairs with AUG in the P site.":current?("Codon "+current.index+" ("+current.triplet+"): "+current.event):translationResult.message;}translationPrevious.disabled=translationCursor===0;translationNext.disabled=translationCursor>=codons.length;translationComplete.disabled=translationCursor>=codons.length;window.bioVerseGeneticsLab?.setProgress(codons.length?translationCursor/codons.length:0);};
+
   const mutationInput=$("#mutationDNA"),mutationRun=$("#runMutation");
   const formatProtein=p=>p.length?p.join("–"):"No peptide produced";
-  const transcribeNow=()=>{try{const result=transcribeCodingDNA(transcriptionInput.value);geneticsLabInstance?.setMode("transcription");geneticsLabInstance?.setProgress(1);transcriptionInput.setAttribute("aria-invalid","false");rnaOut.textContent=result.mRNA;transDetail.textContent="Template strand (3′→5′): "+result.templateDNA+". "+result.steps[2].detail;$("#transcriptionSteps").innerHTML=result.steps.map(s=>"<li>"+s.name+": "+s.detail+"</li>").join("");translationInput.value=result.mRNA;}catch(e){transcriptionInput.setAttribute("aria-invalid","true");transDetail.textContent=e.message;}};
-  const translateNow=()=>{try{const result=translateRNA(translationInput.value);geneticsLabInstance?.setMode("translation");geneticsLabInstance?.setProgress(1);translationInput.setAttribute("aria-invalid","false");codonOut.textContent=result.codons.length?result.codons.map(c=>c.triplet+" → "+c.amino).join(" · "):result.message;proteinOut.textContent=formatProtein(result.protein);translationDetail.textContent=result.message+" Ribosomal A, P and E sites and tRNA movement are represented conceptually in the 3D teaching model.";}catch(e){translationInput.setAttribute("aria-invalid","true");translationDetail.textContent=e.message;}};
+  const transcribeNow=()=>{try{const result=transcribeCodingDNA(transcriptionInput.value);window.bioVerseGeneticsLab?.setMode("transcription");window.bioVerseGeneticsLab?.setProgress(1);transcriptionInput.setAttribute("aria-invalid","false");rnaOut.textContent=result.mRNA;transDetail.textContent="Template strand (3′→5′): "+result.templateDNA+". "+result.steps[2].detail;$("#transcriptionSteps").innerHTML=result.steps.map(s=>"<li>"+s.name+": "+s.detail+"</li>").join("");translationInput.value=result.mRNA;}catch(e){transcriptionInput.setAttribute("aria-invalid","true");transDetail.textContent=e.message;}};
+  const translateNow=()=>{try{translationResult=translateRNA(translationInput.value);translationCursor=0;window.bioVerseGeneticsLab?.setMode("translation");translationInput.setAttribute("aria-invalid","false");translationDetail.textContent=translationResult.message+" tRNA anticodons are shown antiparallel to codons; the model summarises A-site entry, P-site peptide transfer and E-site exit.";renderTranslation();}catch(e){translationResult=null;translationInput.setAttribute("aria-invalid","true");translationDetail.textContent=e.message;}};
   const mutateNow=()=>{try{const result=compareMutation(mutationInput.value,{kind:$("#mutationKind").value,position:Number($("#mutationPosition").value),base:$("#mutationBase").value});mutationInput.setAttribute("aria-invalid","false");$("#mutationOutput").textContent=result.mutated;$("#mutationBefore").textContent=formatProtein(result.before.protein);$("#mutationAfter").textContent=formatProtein(result.after.protein);$("#mutationEffect").textContent=result.effect;}catch(e){mutationInput.setAttribute("aria-invalid","true");$("#mutationEffect").textContent=e.message;}};
   transcribe?.addEventListener("click",transcribeNow);
   translate?.addEventListener("click",translateNow);
-  mutationRun?.addEventListener("click",()=>{geneticsLabInstance?.setMode("translation");geneticsLabInstance?.setProgress(1);mutateNow();});
+  translationPrevious?.addEventListener("click",()=>{translationCursor=Math.max(0,translationCursor-1);renderTranslation();});
+  translationNext?.addEventListener("click",()=>{translationCursor=Math.min(translationResult?.codons.length||0,translationCursor+1);renderTranslation();});
+  translationComplete?.addEventListener("click",()=>{translationCursor=translationResult?.codons.length||0;renderTranslation();});
+  translationReset?.addEventListener("click",()=>{translationCursor=0;renderTranslation();});
+  mutationRun?.addEventListener("click",()=>{window.bioVerseGeneticsLab?.setMode("translation");window.bioVerseGeneticsLab?.setProgress(1);mutateNow();});
   transcriptionInput?.addEventListener("keydown",e=>{if(e.key==="Enter")transcribeNow();});
   translationInput?.addEventListener("keydown",e=>{if(e.key==="Enter")translateNow();});
   transcribeNow();translateNow();mutateNow();

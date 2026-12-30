@@ -186,3 +186,9 @@
 .molecular-card input[aria-invalid="true"]{border-color:#f27c9a}
 @media(max-width:900px){.molecular-grid{grid-template-columns:1fr 1fr}.mutation-card{grid-column:1/-1}}
 @media(max-width:600px){.molecular-suite{padding:42px 0 55px}.molecular-grid{grid-template-columns:1fr}.mutation-card{grid-column:auto}.molecular-card{padding:15px}.molecular-card>p{min-height:0}.molecular-suite-heading{text-align:left}.molecular-suite-heading h3{font-size:29px}}
+
+/* Translation stepper controls */
+.translation-step-controls{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.translation-step-controls .lab-tool-button{flex:1 1 auto;padding:8px 9px;font-size:8px}
+.translation-step-controls .lab-tool-button:disabled{opacity:.35;cursor:not-allowed}
+.translation-stage{padding:9px;border-left:2px solid var(--cyan);background:rgba(84,230,237,.06);color:#a8c6d8!important}

@@ -19,7 +19,7 @@ export function translateRNA(input){
  const codons=[];let start=-1;
  for(let i=0;i+2<rna.length;i+=1){if(rna.slice(i,i+3)==="AUG"){start=i;break;}}
  if(start<0)return {rna,startFound:false,codons:[],protein:[],message:"No AUG start codon was found in this reading frame."};
- for(let i=start;i+2<rna.length;i+=3){const triplet=rna.slice(i,i+3),amino=CODONS[triplet];codons.push({index:(i-start)/3+1,triplet,amino});if(amino==="STOP")break;}
+ for(let i=start;i+2<rna.length;i+=3){const triplet=rna.slice(i,i+3),amino=CODONS[triplet];codons.push({index:(i-start)/3+1,triplet,amino,anticodon:amino==="STOP"?null:[...triplet].map(b=>({A:"U",U:"A",C:"G",G:"C"})[b]).join(""),site:amino==="STOP"?"Stop-codon recognition":"A site → P site",event:amino==="STOP"?"A release factor recognises the stop codon; no tRNA carries a stop-codon amino acid.":"A charged tRNA pairs its anticodon antiparallel to the mRNA codon; peptide transfer and ribosome translocation follow."});if(amino==="STOP")break;}
  const protein=codons.filter(c=>c.amino!=="STOP").map(c=>c.amino);
  return {rna,startFound:true,codons,protein,stopped:codons.some(c=>c.amino==="STOP"),message:codons.some(c=>c.amino==="STOP")?"A stop codon ended translation.":"No in-frame stop codon occurs before the supplied RNA ends."};
 }
