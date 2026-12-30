@@ -386,3 +386,12 @@ This is not a pharmacokinetic simulation, clinical predictor or treatment recomm
 The Physiology Lab adds a nephron handling experiment with controls for glomerular filtration rate, plasma solute concentration, tubular solute reabsorption, baseline water reabsorption and ADH effect. It calculates a modelled filtered load, excretion, fractional excretion and urine volume, while showing the distinction between filtration and selective tubular reabsorption.
 
 This is a simplified teaching calculator, not a kidney-function test or clinical estimate. It does not reproduce segment-specific transport, secretion, countercurrent multiplication, medullary gradients or renal autoregulation.
+
+
+## BioVerse 6.4 — renal handling and tubular secretion
+
+The renal experiment now distinguishes filtered solute load, tubular reabsorption, tubular secretion and final excretion. Learners can vary GFR, plasma concentration, reabsorption, secretion and ADH effect, then inspect filtered/reabsorbed/secreted loads, fractional excretion and an illustrative urine-volume estimate.
+
+The solute balance is represented as **excretion = filtered load − reabsorbed load + secreted load**. Fractional excretion can exceed 100% when tubular secretion adds more solute than was filtered. The water-balance calculation remains deliberately simplified and independent of solute transport; it does not model nephron segments, transporters, medullary countercurrent multiplication, plasma osmolality or clinical kidney function.
+
+The 6.4 update also removes a duplicate Ecology script include and improves the renal output labels and small-screen layout.
