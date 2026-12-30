@@ -27,6 +27,7 @@
       <a class="nav-link" href="#neuroscience-lab">Neuroscience</a>
       <a class="nav-link" href="#physiology-lab">Physiology</a>
       <a class="nav-link" href="#microbiology-lab">Microbiology</a>
+      <a class="nav-link" href="#ecology-lab">Ecology</a>
       <a class="nav-link" href="#cosmos-explorer">Cosmos</a>
       <a class="nav-link" href="#learning-pathways">Pathways</a>
       <a class="nav-link" href="#quiz">Knowledge check</a>
@@ -68,7 +69,7 @@
     </section>
 
     <section class="stats-strip section-wrap">
-      <div><span class="stat-number">07</span><span class="stat-label">Learning domains</span></div>
+      <div><span class="stat-number">08</span><span class="stat-label">Learning domains</span></div>
       <div><span class="stat-number">01</span><span class="stat-label">Curiosity-driven mission</span></div>
       <div><span class="stat-number">∞</span><span class="stat-label">Questions worth asking</span></div>
       <div class="stats-note">SCIENCE IS A JOURNEY,<br>NOT A FINISH LINE.</div>
@@ -636,6 +637,31 @@
         </div>
       </div>
     </section>
+    <section class="ecology-section" id="ecology-lab">
+      <div class="section-wrap">
+        <div class="microbiology-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 010</div><h2>Explore the <span class="gradient-text">living ecosystem.</span></h2><p>Investigate how resource limits and predator–prey interactions shape population dynamics over time.</p></div><div class="microbiology-principle"><b>Ecology connects organisms and environment.</b><span>Populations interact with one another and with the physical resources that support life.</span></div></div>
+        <div class="eco-experiment-card">
+          <div class="immune-panel-heading"><div><span class="molecular-kicker">EXPERIMENT 001 · POPULATION ECOLOGY</span><h3>Predator–prey dynamics</h3><p>Change prey abundance, predator abundance, resource capacity and predation pressure. Observe how the two populations respond through time.</p></div><div class="immune-panel-tag">TROPHIC INTERACTION</div></div>
+          <div class="eco-layout">
+            <div class="immune-controls">
+              <div class="cell-range-row"><label for="ecoPrey">Initial prey population <output id="ecoPreyValue">80</output></label><input id="ecoPrey" type="range" min="1" max="200" value="80"></div>
+              <div class="cell-range-row"><label for="ecoPredators">Initial predator population <output id="ecoPredatorsValue">18</output></label><input id="ecoPredators" type="range" min="0" max="80" value="18"></div>
+              <div class="cell-range-row"><label for="ecoCapacity">Prey resource capacity <output id="ecoCapacityValue">140</output></label><input id="ecoCapacity" type="range" min="30" max="250" value="140"></div>
+              <div class="cell-range-row"><label for="ecoPredation">Predation pressure <output id="ecoPredationValue">55%</output></label><input id="ecoPredation" type="range" min="0" max="100" value="55"></div>
+              <div class="microbiology-readouts immune-readouts"><div><span>FINAL PREY</span><b id="ecoPreyFinal">—</b></div><div><span>FINAL PREDATORS</span><b id="ecoPredatorsFinal">—</b></div><div><span>PREY RANGE</span><b id="ecoPreyRange">—</b></div><div><span>PREDATOR RANGE</span><b id="ecoPredatorRange">—</b></div></div>
+              <div class="cell-experiment-result" aria-live="polite"><b id="ecoStatus">Population response</b><p id="ecoNote">Adjust the parameters to explore the model.</p></div>
+            </div>
+            <div class="eco-chart-panel">
+              <div class="eco-chart-heading"><b>POPULATION THROUGH TIME</b><span>MODEL UNITS</span></div>
+              <div class="eco-chart" id="ecoChart" role="img" aria-label="Paired bar chart showing prey and predator populations at sampled time points"></div>
+              <div class="eco-chart-legend"><span><i class="eco-legend-prey"></i> Prey</span><span><i class="eco-legend-predator"></i> Predators</span></div>
+              <p class="eco-chart-caption">Each paired column is a sampled point in the simulation. Both populations use the same vertical scale.</p>
+            </div>
+          </div>
+          <small class="cell-model-note">Simplified deterministic model with logistic prey growth and predator-dependent consumption. It is not calibrated to a real ecosystem and omits seasonality, spatial refuges, disease, alternative prey, stochasticity and species-specific parameters.</small>
+        </div>
+      </div>
+    </section>
     <section class="pathways-section" id="learning-pathways">
       <div class="section-wrap">
         <div class="pathways-heading"><div><div class="eyebrow"><span class="pulse"></span> CONNECTED LEARNING / PLATFORM 008</div><h2>Follow the <span class="gradient-text">connections.</span></h2><p>Science becomes more powerful when ideas connect. Follow guided routes between the laboratories, then look up concepts across biology and astronomy.</p></div><div class="pathways-principle"><b>One scientific world.</b><span>Genetic information shapes cells. Cells form tissues. Tissues build organs. Organisms interact, populations evolve and planets orbit stars.</span></div></div>
@@ -692,5 +718,6 @@
   <script type="module" src="microbiology-lab.js?v=1.0.0"></script>
   <script type="module" src="microbiology-immune-lab.js?v=2.0.0"></script>
   <script type="module" src="microbiology-hgt-lab.js?v=3.0.0"></script>
+  <script type="module" src="ecology-lab.js?v=1.0.0"></script>
 </body>
 </html>
