@@ -44,7 +44,7 @@ if (!fs.existsSync(path.join(root, "microbiology-hgt-lab.js"))) errors.push("Mis
 if (!fs.existsSync(path.join(root, "tests/microbiology-hgt.test.mjs"))) errors.push("Missing horizontal gene transfer tests.");
 if (!fs.existsSync(path.join(root, "microbiology-immune-lab.js"))) errors.push("Missing immune response renderer.");
 if (!html.includes("script.js?v=12.2.0")) errors.push("Main JavaScript asset cache version is stale.");
-if (!html.includes("styles.css?v=14.3.0")) errors.push("Main stylesheet cache version is stale.");
+if (!html.includes("styles.css?v=14.4.0")) errors.push("Main stylesheet cache version is stale.");
 const evolutionModule = fs.readFileSync(path.join(root, "evolution-lab.js"), "utf8");
 const physiologyModule = fs.readFileSync(path.join(root, "physiology-lab.js"), "utf8");
 const neuroscienceModule = fs.readFileSync(path.join(root, "neuroscience-lab.js"), "utf8");
