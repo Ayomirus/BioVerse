@@ -518,6 +518,19 @@
             <div class="cell-experiment-result" aria-live="polite"><b id="axonMode">Saltatory conduction</b><p id="axonDetail">Change the controls to investigate axonal excitability.</p></div>
             <small class="cell-model-note">All-or-none firing means stimulus strength changes whether threshold is reached, not the amplitude of a successfully generated action potential. Myelinated axons regenerate the signal at nodes of Ranvier; unmyelinated axons regenerate it continuously.</small>
           </article>
+
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 016 · SYNAPTIC INTEGRATION</span><h3>When do inputs make a neuron fire?</h3>
+            <p>Combine excitatory and inhibitory synaptic inputs. Increase the number of active synapses to explore spatial summation, or raise input frequency to explore temporal summation.</p>
+            <div class="cell-range-row"><label for="integrationExc">Simultaneous excitatory inputs <output id="integrationExcValue">3</output></label><input id="integrationExc" type="range" min="0" max="8" value="3"></div>
+            <div class="cell-range-row"><label for="integrationInh">Simultaneous inhibitory inputs <output id="integrationInhValue">1</output></label><input id="integrationInh" type="range" min="0" max="8" value="1"></div>
+            <div class="cell-range-row"><label for="integrationFrequency">Excitatory input frequency <output id="integrationFrequencyValue">50%</output></label><input id="integrationFrequency" type="range" min="0" max="100" value="50"></div>
+            <div class="neuro-motor-units"><div><b id="integrationSpatial">+7.5 mV</b><span>Spatial EPSPs</span></div><div><b id="integrationTemporal">+2.6 mV</b><span>Temporal summation</span></div><div><b id="integrationInhibitory">−3.0 mV</b><span>IPSP influence</span></div></div>
+            <div class="neuro-plasticity-meter"><span>MODELLED MEMBRANE POTENTIAL</span><b id="integrationVoltage">−62.9 mV</b><i><em id="integrationVoltageBar" style="width:15.5%"></em></i></div>
+            <div class="neuro-reflex-path"><b>REST −70 mV</b><i>→</i><b>THRESHOLD −55 mV</b><i>→</i><b id="integrationThreshold">BELOW THRESHOLD</b></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="integrationResult">Postsynaptic integration</b><p id="integrationDetail">Adjust excitatory and inhibitory input to explore summation.</p></div>
+            <small class="cell-model-note">EPSPs depolarise; IPSPs oppose depolarisation or can shunt excitatory current. Real neurons integrate graded synaptic conductances across dendrites and the soma; this linear teaching model is not a compartmental simulation.</small>
+          </article>
         </div>
       </div>
     </section>
@@ -601,7 +614,7 @@
   <script src="script.js?v=12.2.0"></script>
   <script src="cell-processes.js?v=3.3.0"></script>
   <script type="module" src="evolution-lab.js?v=4.1.0"></script>
-  <script type="module" src="neuroscience-lab.js?v=5.7.0"></script>
+  <script type="module" src="neuroscience-lab.js?v=5.8.0"></script>
   <script type="module" src="physiology-lab.js?v=6.2.0"></script>
   <script type="module" src="cosmos-explorer.js?v=7.1.0"></script>
   <script type="module" src="learning-pathways.js?v=8.0.0"></script>
