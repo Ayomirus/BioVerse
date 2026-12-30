@@ -29,5 +29,6 @@ jobs:
           node --check cosmos-explorer.js
           node --check learning-pathways.js
           node --check plant-cell.js
+          node --check cell-deep-dive.js
       - name: Validate website structure
         run: node .github/scripts/validate-structure.mjs
