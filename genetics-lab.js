@@ -60,7 +60,7 @@ export function createGeneticsLab(THREE, mount) {
   const upper=new THREE.Mesh(new THREE.SphereGeometry(.52,28,20),mat(0x55c9d0,0x174e5c));upper.scale.set(1.2,.55,.8);upper.position.set(.15,-.5,.35);ribosome.add(upper);
   const lower=new THREE.Mesh(new THREE.SphereGeometry(.38,24,18),mat(0x9a83ef,0x39296c));lower.scale.set(1.15,.55,.8);lower.position.set(.12,-.95,.35);ribosome.add(lower);
   const peptide= new THREE.Group();root.add(peptide);
-  for(let i=0;i<8;i++){const aa=bead(new THREE.Vector3(.35+i*.12,.1+i*.15,.45+Math.sin(i)*.08),[aMat,tMat,gMat,cMat][i%4],.075);aa.parent.remove(aa);peptide.add(aa);}
+  for(let i=0;i<8;i++){const aa=new THREE.Mesh(new THREE.SphereGeometry(.075,14,10),[aMat,tMat,gMat,cMat][i%4]);aa.position.set(.35+i*.12,.1+i*.15,.45+Math.sin(i)*.08);peptide.add(aa);}
   const modes={
     dna:{title:"DNA structure",caption:"DNA is a double helix made from two antiparallel nucleotide strands. A pairs with T; G pairs with C.",show:"The paired strands store genetic information in the sequence of their bases.",focus:7.2},
     replication:{title:"DNA replication",caption:"The double helix is unwound and each original strand acts as a template. Each daughter DNA molecule contains one old and one newly made strand.",show:"Replication is semiconservative and uses complementary base pairing.",focus:7.2},
@@ -75,14 +75,11 @@ export function createGeneticsLab(THREE, mount) {
   buttons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.geneticsMode)));
   play?.addEventListener("click",()=>{playing=!playing;play.textContent=playing?"Ⅱ Pause animation":"▶ Play animation";play.setAttribute("aria-pressed",String(playing));});
   const canvas=renderer.domElement;
-  canvas.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture?.(e.pointerId);});
-  canvas.addEventListener("pointermove",e=>{if(!drag)return;rotY+=(e.clientX-lastX)*.008;rotX=Math.max(-1.1,Math.min(1.1,rotX+(e.clientY-lastY)*.008));lastX=e.clientX;lastY=e.clientY;});
-  canvas.addEventListener("pointerup",()=>drag=false);canvas.addEventListener("pointercancel",()=>drag=false);
+  const pointers=new Map();let pinchDistance=0,pinchZoom=zoom;
+  canvas.addEventListener("pointerdown",e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture?.(e.pointerId);if(pointers.size===1){drag=true;lastX=e.clientX;lastY=e.clientY;}if(pointers.size===2){drag=false;const p=[...pointers.values()];pinchDistance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);pinchZoom=zoom;}});
+  canvas.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const p=[...pointers.values()];zoom=Math.max(5,Math.min(10,pinchZoom-(Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)-pinchDistance)*.018);}else if(drag){rotY+=(e.clientX-lastX)*.008;rotX=Math.max(-1.1,Math.min(1.1,rotX+(e.clientY-lastY)*.008));lastX=e.clientX;lastY=e.clientY;}});
+  const release=e=>{pointers.delete(e.pointerId);drag=false;if(pointers.size===1){const p=[...pointers.values()][0];lastX=p.x;lastY=p.y;drag=true;}};canvas.addEventListener("pointerup",release);canvas.addEventListener("pointercancel",release);
   canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(5,Math.min(10,zoom+e.deltaY*.006));},{passive:false});
-  let pinchDistance=0,pinchZoom=zoom;const pointers=new Map();
-  canvas.addEventListener("pointerdown",e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const p=[...pointers.values()];pinchDistance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);pinchZoom=zoom;}});
-  canvas.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const p=[...pointers.values()];zoom=Math.max(5,Math.min(10,pinchZoom-(Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)-pinchDistance)*.018));}});
-  canvas.addEventListener("pointerup",e=>pointers.delete(e.pointerId));canvas.addEventListener("pointercancel",e=>pointers.delete(e.pointerId));
   const resize=new ResizeObserver(()=>{const w=mount.clientWidth,h=mount.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});resize.observe(mount);
   function animate(){frame=requestAnimationFrame(animate);if(playing){if(mode==="dna")root.rotation.y+=.008;if(mode==="replication")replication.rotation.y=Math.sin(frame*.035)*.3;if(mode==="transcription")rna.position.x=Math.sin(frame*.025)*.2;if(mode==="translation")peptide.position.y=Math.sin(frame*.03)*.12;}root.rotation.x+=(rotX-root.rotation.x)*.08;root.rotation.y+=(rotY-root.rotation.y)*.08;camera.position.z+=(zoom-camera.position.z)*.08;camera.lookAt(0,0,0);renderer.render(scene,camera);}
   setMode("dna");animate();
