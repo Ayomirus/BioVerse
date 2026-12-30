@@ -344,3 +344,10 @@ The model is intentionally transparent: its values are user-controlled teaching 
 A molecular-evolution experiment generates two descendant nucleotide sequences from a shared ancestor under the Jukes–Cantor 1969 (JC69) substitution model. Learners can vary sequence length, substitution rate, elapsed time and random seed, then compare observed pairwise differences with the JC69 corrected distance. The display also separates transitions from transversions and shows a short sample of each sequence.
 
 JC69 assumes equal nucleotide frequencies, equal substitution rates among all nucleotide pairs, independent sites and a constant rate. The simulation is reproducible for a fixed seed, but it is not based on empirical sequences and cannot estimate a real species' divergence time. At or beyond the 75% mismatch saturation boundary, the corrected distance is reported as not estimable rather than returning an invalid logarithm. The model omits selection, codon structure, rate variation among sites, insertions/deletions and recombination.
+
+
+## BioVerse Ecology 2.1 — Four-level food-web dynamics
+
+The Ecology Lab now includes a dynamic four-level trophic cascade experiment: producers, herbivores, mesopredators and apex predators. Learners can vary starting population sizes, producer resource capacity and added apex-predator removal pressure, then compare the resulting population trajectories.
+
+The deterministic model combines logistic producer growth, simplified consumer intake, trophic conversion and mortality. It illustrates how changing pressure at the top of a food chain can propagate through other levels, but a cascade is not guaranteed in real ecosystems. The model omits spatial structure, seasonality, omnivory, alternative prey, disease, nutrient feedback and species-specific calibration. It is not a wildlife-management forecast.
