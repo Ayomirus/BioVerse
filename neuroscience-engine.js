@@ -101,3 +101,26 @@ export function simulateSensoryAdaptation({stimulus=70,elapsed=5,adaptationRate=
  const s=clamp(stimulus,0,100),t=clamp(elapsed,0,60),rate=clamp(adaptationRate,0,1),response=s*Math.exp(-rate*t);
  return {stimulus:s,elapsed:t,adaptationRate:rate,response:Number(response.toFixed(1)),fraction:Number((s?response/s:0).toFixed(3)),state:response>=s*.75?"Strong response":response>=s*.3?"Adapting response":"Reduced sustained response",note:"Illustrative exponential adaptation. Different sensory receptors adapt at different rates; some encode change while others continue signalling stimulus intensity."};
 }
+
+
+/** Stretch-reflex teaching model: spindle afferent, spinal integration and reciprocal inhibition. */
+export function simulateStretchReflex({stretch=65,descendingDrive=0,spinalInhibition=15,threshold=35}={}) {
+ const clamp=(v,min,max,fallback=min)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):fallback));
+ const s=clamp(stretch,0,100),drive=clamp(descendingDrive,0,100),inh=clamp(spinalInhibition,0,100),limit=clamp(threshold,1,100,35);
+ const afferent=s>=limit,afferentDrive=afferent?(s-limit)/(100-limit)*100+20:0;
+ const alphaDrive=Math.max(0,afferentDrive*.78+drive*.35-inh*.55);
+ const motor=afferent&&alphaDrive>=22,force=motor?Math.min(100,Math.round((alphaDrive-12)*1.18)):0;
+ const antagonistInhibited=afferent&&s>=limit;
+ return {stretch:s,descendingDrive:drive,spinalInhibition:inh,threshold:limit,afferentFires:afferent,afferentDrive:Number(afferentDrive.toFixed(1)),alphaMotorFires:motor,alphaMotorDrive:Number(alphaDrive.toFixed(1)),muscleForce:force,antagonistInhibited,stages:[{name:"Muscle spindle",state:afferent?"Afferent active":"Below threshold"},{name:"Spinal integration",state:afferent?"Excitatory input reaches spinal cord":"No substantial afferent volley"},{name:"Alpha motor neuron",state:motor?"Motor output":"No motor discharge"},{name:"Effector muscle",state:force?"Contraction":"No modelled contraction"}],interpretation:motor?"Stretch-sensitive afferents recruit the homonymous motor pool; the antagonist pathway is inhibited in this simplified reciprocal-inhibition circuit.":"The afferent or spinal motor drive is insufficient to recruit the muscle in this model.",note:"Teaching-level stretch-reflex model. Real reflex gain depends on spindle dynamics, Ia afferent firing, synaptic circuitry, motoneuron excitability, muscle mechanics and descending control; this is not a clinical reflex test."};
+}
+
+/** Ordered motor-unit recruitment teaching model (size principle, not EMG). */
+export function simulateMotorRecruitment({command=55,fatigue=0}={}) {
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):min));
+ const c=clamp(command,0,100),f=clamp(fatigue,0,100);
+ const units=[{name:"Small · slow",threshold:15,capacity:22},{name:"Medium · fast fatigue-resistant",threshold:38,capacity:33},{name:"Large · fast fatigable",threshold:68,capacity:45}];
+ const recruited=units.filter(u=>c>=u.threshold);
+ const rawForce=recruited.reduce((sum,u)=>sum+u.capacity,0);
+ const force=Math.round(rawForce*(1-f*.006));
+ return {command:c,fatigue:f,recruited:recruited.length,totalUnits:units.length,units:units.map(u=>({name:u.name,threshold:u.threshold,recruited:c>=u.threshold,capacity:u.capacity})),forcePercent:Math.max(0,Math.min(100,force)),interpretation:recruited.length===0?"Drive is below the recruitment threshold of the first motor unit.":recruited.length===1?"Low-threshold small motor units are active; force is graded by recruitment and firing rate.":recruited.length===2?"Additional medium-threshold motor units are recruited as neural drive rises.":"High drive recruits the full illustrative pool, including large, high-threshold units.",note:"Illustrates orderly recruitment broadly associated with the size principle. Motor-unit thresholds and force capacities are invented teaching values; real force also depends strongly on discharge rate, muscle length, contraction velocity and fatigue."};
+}
