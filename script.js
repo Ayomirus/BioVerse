@@ -13,12 +13,15 @@ const questions=[
 {q:"Which process allows plants to convert light energy into chemical energy?",a:["Cellular respiration","Fermentation","Photosynthesis","Diffusion"],correct:2,why:"Photosynthesis uses light energy to build energy-rich organic molecules from carbon dioxide and water."},
 {q:"What is the basic unit of heredity?",a:["Tissue","Gene","Organelle","Antibody"],correct:1,why:"A gene is a DNA sequence that contributes to a functional product, such as an RNA molecule or protein."},
 {q:"Natural selection acts directly on differences in...",a:["Inherited traits that affect reproductive success","An individual's wishes","The age of the planet","Traits acquired only through practice"],correct:0,why:"When heritable variation affects survival or reproduction, variants can become more or less common across generations."},
-{q:"Which part of a neuron usually receives signals from other cells?",a:["Axon terminal","Myelin sheath","Dendrites","Node of Ranvier"],correct:2,why:"Dendrites are branched neuronal extensions that commonly receive synaptic input and carry signals toward the cell body."}
+{q:"Which part of a neuron usually receives signals from other cells?",a:["Axon terminal","Myelin sheath","Dendrites","Node of Ranvier"],correct:2,why:"Dendrites are branched neuronal extensions that commonly receive synaptic input and carry signals toward the cell body."},
+{q:"What is the main role of the Golgi apparatus?",a:["Store DNA","Modify, sort and package cell products","Make ATP directly","Copy chromosomes"],correct:1,why:"The Golgi modifies and sorts proteins and lipids received largely from the endoplasmic reticulum, then packages them for transport."},
+{q:"Which organelle contains enzymes that digest and recycle cell material?",a:["Lysosome","Nucleolus","Centriole","Ribosome"],correct:0,why:"Lysosomes contain digestive enzymes that break down material and help recycle worn-out cell components."},
+{q:"Where are proteins assembled from amino acids?",a:["Cell membrane","Ribosome","Golgi cisterna","Lysosome"],correct:1,why:"Ribosomes read messenger RNA and link amino acids into polypeptide chains."}
 ];
 let qi=0,score=0,answered=false;const questionText=$("#questionText"),answerList=$("#answerList"),feedback=$("#quizFeedback"),next=$("#quizNext");
-function renderQuestion(){const q=questions[qi];answered=false;if(questionText)questionText.textContent=q.q;if(answerList){answerList.replaceChildren();q.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="answer-option";b.textContent=answer;b.addEventListener("click",()=>chooseAnswer(i));answerList.append(b);});}if(feedback)feedback.textContent="";if(next){next.disabled=true;next.textContent=qi===questions.length-1?"See results →":"Next question →";}const count=$("#quizCount");if(count)count.textContent="QUESTION "+String(qi+1).padStart(2,"0")+" / 05";const progress=$("#quizProgress");if(progress)progress.style.width=((qi+1)/5*100)+"%";}
+function renderQuestion(){const q=questions[qi];answered=false;if(questionText)questionText.textContent=q.q;if(answerList){answerList.replaceChildren();q.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="answer-option";b.textContent=answer;b.addEventListener("click",()=>chooseAnswer(i));answerList.append(b);});}if(feedback)feedback.textContent="";if(next){next.disabled=true;next.textContent=qi===questions.length-1?"See results →":"Next question →";}const count=$("#quizCount");if(count)count.textContent="QUESTION "+String(qi+1).padStart(2,"0")+" / 08";const progress=$("#quizProgress");if(progress)progress.style.width=((qi+1)/8*100)+"%";}
 function chooseAnswer(i){if(answered)return;answered=true;const q=questions[qi];$$(".answer-option",answerList).forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add("correct");else if(j===i)b.classList.add("incorrect");});const ok=i===q.correct;if(ok)score++;if(feedback)feedback.textContent=(ok?"Correct. ":"Not quite. ")+q.why;if(next)next.disabled=false;}
-next?.addEventListener("click",()=>{if(!answered)return;if(qi<4){qi++;renderQuestion();}else{if(questionText)questionText.textContent="You scored "+score+" out of 5.";if(answerList)answerList.replaceChildren();if(feedback)feedback.textContent=score===5?"Excellent work — your curiosity is paying off.":"Keep exploring BioVerse and try again to strengthen your understanding.";next.textContent="Restart quiz →";next.disabled=false;next.onclick=()=>{qi=0;score=0;next.onclick=null;renderQuestion();};}});renderQuestion();
+next?.addEventListener("click",()=>{if(!answered)return;if(qi<7){qi++;renderQuestion();}else{if(questionText)questionText.textContent="You scored "+score+" out of "+questions.length+".";if(answerList)answerList.replaceChildren();if(feedback)feedback.textContent=score===questions.length?"Excellent work — your curiosity is paying off.":"Keep exploring BioVerse and try again to strengthen your understanding.";next.textContent="Restart quiz →";next.disabled=false;next.onclick=()=>{qi=0;score=0;next.onclick=null;renderQuestion();};}});renderQuestion();
 const year=$("#year");if(year)year.textContent=new Date().getFullYear();
 const stage=$("#interactiveCell"),status=$("#modelStatus"),hint=$("#modelHint"),title=$("#organelleTitle"),description=$("#organelleDescription"),controls=$$(".organelle-button");
 const info={
@@ -26,7 +29,10 @@ nucleus:{title:"Nucleus",description:"The cell's information centre. It contains
 mitochondrion:{title:"Mitochondrion",description:"Mitochondria carry out key steps in aerobic cellular respiration and help supply ATP, the cell's usable energy currency."},
 membrane:{title:"Cell membrane",description:"A selectively permeable phospholipid bilayer with proteins. It regulates exchange and helps cells sense their surroundings."},
 golgi:{title:"Golgi apparatus",description:"The Golgi modifies, sorts and packages proteins and lipids for delivery to their destinations."},
-ribosome:{title:"Ribosomes",description:"Ribosomes translate messenger RNA to assemble proteins from amino acids."}
+ribosome:{title:"Ribosomes",description:"Ribosomes translate messenger RNA into a chain of amino acids. Some float freely in the cytosol; others attach to the rough endoplasmic reticulum. They are molecular machines made of ribosomal RNA and proteins."},
+golgi:{title:"Golgi apparatus",description:"The Golgi receives proteins and lipids from the endoplasmic reticulum, chemically modifies and sorts them, then packages them into vesicles for delivery to the membrane or other destinations."},
+er:{title:"Endoplasmic reticulum",description:"The rough ER is studded with ribosomes and helps make and fold many proteins destined for membranes or secretion. The smooth ER makes lipids and helps with tasks such as detoxification and calcium storage."},
+lysosome:{title:"Lysosome",description:"Lysosomes are membrane-bound compartments containing digestive enzymes. They break down worn-out cell parts and material taken into the cell, allowing useful building blocks to be recycled."}
 };
 let selectPart=()=>{};
 function selectInfo(key){const item=info[key];if(!item)return;if(title)title.textContent=item.title;if(description)description.textContent=item.description;controls.forEach(b=>{const active=b.dataset.organelle===key;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});}
@@ -53,13 +59,28 @@ function addMito(pos,rot,scale=1){const group=new THREE.Group();group.position.c
 addMito(new THREE.Vector3(-1.1,.8,.55),[.1,.2,.4],1.1);addMito(new THREE.Vector3(1.15,-.72,.45),[.3,-.3,-.55],.95);addMito(new THREE.Vector3(1.25,.82,-.35),[.5,.4,.2],.78);
 const golgi=new THREE.Group();golgi.position.set(-1.05,-.95,.45);golgi.name="golgi";root.add(golgi);const golgiMat=mat(0xb58bff,.36,.08,{emissive:0x402078,emissiveIntensity:.65});
 for(let i=0;i<5;i++){const mesh=new THREE.Mesh(new THREE.TorusGeometry(.28+i*.055,.035,8,40,Math.PI*1.45),golgiMat);mesh.rotation.set(.4+i*.08,.1,i*.08);mesh.position.y=(i-2)*.11;golgi.add(mesh);if(i===2){mesh.userData.part="golgi";selectable.push(mesh);}}
+
+// Rough and smooth endoplasmic reticulum: folded membrane tubules around the nucleus.
+const erGroup=new THREE.Group();erGroup.position.set(.7,.25,-.12);erGroup.name="er";root.add(erGroup);
+const erMat=mat(0x4c9ee8,.38,.08,{emissive:0x123c70,emissiveIntensity:.7});
+for(let i=0;i<6;i++){
+ const points=[];
+ for(let j=0;j<=28;j++){const t=j/28*Math.PI*1.55;points.push(new THREE.Vector3(Math.cos(t)*(.43+i*.055),Math.sin(t)*(.3+i*.045)+(i-2.5)*.08,Math.sin(t*1.8)*.08));}
+ const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),48,.035,7,false),erMat);erGroup.add(tube);
+ if(i===2){tube.userData.part="er";selectable.push(tube);}
+}
+// Lysosomes: small enzyme-filled vesicles distributed through the cytoplasm.
+const lysosomeMat=mat(0xe6a65c,.3,.04,{emissive:0x6d3210,emissiveIntensity:.65});
+for(const p of [[.85,.95,.7],[-.65,-1.15,.3],[.65,-1.25,-.2]]){
+ const lys=new THREE.Mesh(new THREE.SphereGeometry(.14,20,16),lysosomeMat);lys.position.set(...p);lys.userData.part="lysosome";root.add(lys);selectable.push(lys);
+}
 const riboMat=mat(0x69dbe4,.5,.02,{emissive:0x12515a,emissiveIntensity:.7});
 for(let i=0;i<28;i++){const phi=Math.acos(2*(i+.5)/28-1),theta=Math.PI*(1+Math.sqrt(5))*i,p=new THREE.Vector3(Math.cos(theta)*Math.sin(phi),Math.sin(theta)*Math.sin(phi),Math.cos(phi)).multiplyScalar(1.35+(i%3)*.06);const bead=new THREE.Mesh(new THREE.SphereGeometry(.045+(i%3)*.008,12,10),riboMat);bead.position.copy(p);bead.userData.part="ribosome";root.add(bead);if(i%3===0)selectable.push(bead);}
 const vesicleMat=mat(0x8bdde9,.22,.04,{emissive:0x1a6a83,emissiveIntensity:.6});
 for(let i=0;i<9;i++){const phi=Math.acos(2*(i+.5)/9-1),theta=Math.PI*(1+Math.sqrt(5))*i,bead=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),vesicleMat);bead.position.set(Math.cos(theta)*Math.sin(phi)*1.68,Math.sin(theta)*Math.sin(phi)*1.68,Math.cos(phi)*1.68);root.add(bead);}
 const ringMat=new THREE.MeshBasicMaterial({color:0x3d9db9,transparent:true,opacity:.2});for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.25+i*.12,.006,5,120),ringMat);ring.rotation.set(.5+i*.8,.3+i*.55,.2);root.add(ring);}
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let tx=-.12,ty=.25,drag=false,lastX=0,lastY=0,downX=0,downY=0,zoom=8.3,frame=0;const activePointers=new Map();let pinchStart=0,pinchZoom=8.3;
-function setSelected(key){if(!info[key])return;membrane.material.emissiveIntensity=key==="membrane"?.9:.45;nucleus.scale.setScalar(key==="nucleus"?1.08:1);mitoMat.emissiveIntensity=key==="mitochondrion"?1.25:.7;golgiMat.emissiveIntensity=key==="golgi"?1.15:.65;selectInfo(key);}
+function setSelected(key){if(!info[key])return;membrane.material.emissiveIntensity=key==="membrane"?.9:.45;nucleus.scale.setScalar(key==="nucleus"?1.08:1);mitoMat.emissiveIntensity=key==="mitochondrion"?1.25:.7;golgiMat.emissiveIntensity=key==="golgi"?1.15:.65;erMat.emissiveIntensity=key==="er"?1.2:.7;lysosomeMat.emissiveIntensity=key==="lysosome"?1.2:.65;selectInfo(key);}
 selectPart=setSelected;
 const canvas=renderer.domElement;
 canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size===2){const pts=[...activePointers.values()];pinchStart=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);pinchZoom=zoom;drag=false;}else{drag=true;lastX=downX=e.clientX;lastY=downY=e.clientY;}canvas.setPointerCapture?.(e.pointerId);});

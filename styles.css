@@ -20,3 +20,11 @@
 .organelle-button:focus-visible,.filter-tab:focus-visible,.answer-option:focus-visible,.mobile-menu:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .organelle-button[aria-pressed="true"]{border-color:rgba(84,230,237,.55);background:rgba(42,111,139,.15)}
 @media(max-width:600px){.model-hint{font-size:7px;bottom:5px}.cell-3d-canvas{touch-action:pan-y}}
+
+/* BioVerse 2.1 — expanded cell explorer */
+.lab-controls{max-height:390px;overflow-y:auto;padding-right:5px;scrollbar-width:thin;scrollbar-color:rgba(84,230,237,.35) transparent}
+.lab-controls .organelle-button{width:100%;text-align:left}
+.lab-note{margin:13px 0 0;color:#71869d;font-size:10px;line-height:1.65;max-width:390px}
+.organelle-button .control-icon{flex:0 0 24px}
+.organelle-button small{display:block}
+@media(max-width:800px){.lab-controls{max-height:none;overflow:visible}.lab-note{margin-bottom:12px}}
