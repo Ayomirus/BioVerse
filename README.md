@@ -107,3 +107,14 @@ The 2.4 development update extends focused inspection beyond the mitochondrion. 
 These models are educational schematics built from Three.js geometry. They are not atomic-resolution reconstructions, and dimensions are not to scale. The mitochondrial prototype remains available as a separate, more extensively layered model. Biological process animations remain explanatory visualizations rather than molecular simulations.
 
 Android/WebGL runtime testing is still required before this branch can be considered release-ready.
+
+
+## BioVerse 3.0 — Genetics Laboratory
+
+The Genetics Laboratory introduces an interactive Three.js teaching model with selectable views for DNA structure, chromosome packaging, DNA replication, transcription and translation. The model can be rotated by touch or pointer, zoomed with pinch or wheel gestures, and animated with the play control.
+
+A base-pairing check reinforces complementary pairing (A–T and G–C in DNA; A–U in RNA). The inheritance simulator generates a Punnett square for selected single-gene parent genotypes and calculates expected genotype and phenotype proportions under a simple complete-dominance model.
+
+The Genetics Lab is an educational introduction. Its 3D geometry is schematic rather than atomic-resolution, and its Mendelian cross is deliberately simplified. Many real traits are polygenic, influenced by the environment, or inherited through more complex patterns. Probabilities describe expected proportions over many offspring, not guaranteed outcomes for an individual family.
+
+Android/WebGL testing is required before this development branch is considered release-ready.
