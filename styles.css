@@ -526,3 +526,7 @@
 
 /* Physiology 6.3 — nephron filtration and tubular handling */
 .renal-simulation{margin-top:22px}.renal-output-grid{margin-top:18px}.renal-bars{margin-top:18px}.renal-bars>div>span{font-size:9px;letter-spacing:.8px;color:#9db4c6}.renal-bars .phys-homeostasis-track{margin:7px 0 13px}.renal-bars .phys-homeostasis-track i{background:linear-gradient(90deg,#59c9a8,#70a9e8)}.renal-bars p{margin-top:12px}
+
+/* BioVerse 6.4 — renal experiment readability and compact mobile controls. */
+.renal-output-grid .phys-output{min-height:58px}.renal-output-grid .phys-output small{line-height:1.45}.renal-bars>div:first-child,.renal-bars>div:nth-of-type(3),.renal-bars>div:nth-of-type(5){display:flex;justify-content:space-between;align-items:center;gap:10px}.renal-bars>div>b{font-size:10px;color:#b9d4e8;font-weight:500}.renal-simulation .cell-model-note{display:block;line-height:1.65;margin-top:14px;color:#8297ac}
+@media(max-width:600px){.renal-output-grid{grid-template-columns:1fr 1fr}.renal-output-grid .phys-output{min-width:0}.renal-output-grid .phys-output b{overflow-wrap:anywhere}.renal-simulation .phys-control label{align-items:flex-start;gap:8px}}
