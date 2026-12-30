@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.0.0">
+  <link rel="stylesheet" href="styles.css?v=5.0.0">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -24,6 +24,7 @@
       <a class="nav-link" href="#cell-lab">Cell Lab</a>
       <a class="nav-link" href="#genetics-lab">Genetics Lab</a>
       <a class="nav-link" href="#evolution-lab">Evolution Lab</a>
+      <a class="nav-link" href="#neuroscience-lab">Neuroscience</a>
       <a class="nav-link" href="#quiz">Knowledge check</a>
     </nav>
     <a class="github-link" href="https://github.com/Ayomirus/BioVerse" target="_blank" rel="noreferrer"><span class="github-dot">↗</span> GitHub</a>
@@ -98,7 +99,7 @@
         </article>
         <article class="topic-card" data-category="Human body" data-search="brain neurons nervous system human body">
           <div class="topic-visual brain-visual"><div class="brain-shape">◉</div><span class="visual-index">HUM / 001</span></div>
-          <div class="topic-content"><div class="card-kicker">HUMAN BODY <span>• 9 MIN READ</span></div><h3>Your brain's living network</h3><p>Meet neurons, synapses and the electrical signals behind your thoughts.</p><a href="#article-brain" class="card-link">Explore neuroscience <span>↗</span></a></div>
+          <div class="topic-content"><div class="card-kicker">HUMAN BODY <span>• 9 MIN READ</span></div><h3>Your brain's living network</h3><p>Meet neurons, synapses and the electrical signals behind your thoughts.</p><a href="#neuroscience-lab" class="card-link">Enter Neuroscience Lab <span>↗</span></a></div>
         </article>
         <article class="topic-card" data-category="Human body" data-search="heart circulation blood cardiovascular">
           <div class="topic-visual heart-visual"><div class="heart-symbol">♥</div><span class="visual-index">HUM / 002</span></div>
@@ -292,6 +293,29 @@
         </div>
       </div>
     </section>
+    <section class="neuroscience-section" id="neuroscience-lab">
+      <div class="section-wrap">
+        <div class="neuroscience-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 004</div><h2>Explore the <span class="gradient-text">neural signal.</span></h2><p>Meet a neuron, follow an action potential along its membrane and investigate how one cell communicates with another at a synapse.</p></div><div class="neuroscience-principle"><b>The nervous system is electrochemical.</b><span>Ion gradients create electrical signals. Synapses convert those signals into chemical or electrical communication.</span></div></div>
+        <div class="neuron-model-card"><div class="neuron-card-top"><span>SPECIMEN / MULTIPOLAR NEURON</span><span class="live-indicator" id="neuronStatus">● 3D MODEL LOADING</span></div><div class="neuron-model" id="neuronStage" aria-label="Interactive 3D neuron model. Drag to rotate and scroll or pinch to zoom."></div><div class="neuron-model-controls"><button type="button" class="lab-tool-button" id="neuronSignal" aria-pressed="false">▶ Send impulse</button><button type="button" class="lab-tool-button" id="neuronResetView">Reset view</button><span>DRAG TO ROTATE · SCROLL TO ZOOM</span></div><div class="neuron-legend"><span><i class="legend-dendrite"></i>Dendrites</span><span><i class="legend-soma"></i>Cell body</span><span><i class="legend-axon"></i>Axon</span><span><i class="legend-myelin"></i>Myelin sheath</span><span><i class="legend-terminal"></i>Axon terminals</span></div><p class="neuroscience-note">Schematic 3D teaching model. The myelin segments and dimensions are illustrative; real neurons vary widely in shape and branching.</p></div>
+        <div class="neuroscience-experiment-grid">
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 001 · MEMBRANE ELECTROPHYSIOLOGY</span><h3>Step through an action potential</h3><p>Follow the voltage changes and channel states during a typical neuronal action potential.</p>
+            <div class="action-potential-chart"><svg viewBox="0 0 380 150" role="img" aria-label="Schematic action potential curve from resting potential through depolarisation and repolarisation."><path d="M20 118 H360 M20 18 V132" stroke="#31465c" stroke-width="1" fill="none"/><path d="M20 97 L82 97 L110 92 L135 28 L154 15 L184 75 L220 126 L250 110 L285 97 L360 97" stroke="#65d9c0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle id="actionPotentialMarker" cx="24" cy="97" r="6" fill="#f5d17e" stroke="#fff" stroke-width="1.5"/><text x="22" y="12" fill="#8ca1b8" font-size="8">+30 mV</text><text x="22" y="145" fill="#8ca1b8" font-size="8">−90 mV</text></svg></div>
+            <div class="action-potential-readout"><div><span id="actionPotentialStep">PHASE 1 / 6</span><b id="actionPotentialVoltage">−70 mV</b></div><h4 id="actionPotentialPhase">Resting potential</h4><p id="actionPotentialDetail">The neuron is polarised. Ion gradients and leak pathways contribute to its resting membrane potential.</p><small id="actionPotentialChannels">Voltage-gated Na⁺: closed · Voltage-gated K⁺: closed</small></div>
+            <div class="neuroscience-actions"><button class="lab-tool-button" id="actionPotentialPrevious" disabled>← Previous</button><button class="lab-tool-button" id="actionPotentialNext">Next phase →</button><button class="lab-tool-button" id="actionPotentialReset">Reset</button></div>
+          </article>
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 002 · SYNAPTIC TRANSMISSION</span><h3>Investigate a chemical synapse</h3><p>Change the presynaptic stimulus and block postsynaptic receptors to explore the stages of synaptic signalling.</p>
+            <div class="synapse-diagram" aria-label="Schematic chemical synapse"><div class="synapse-terminal"><span class="vesicle-dot"></span><span class="vesicle-dot"></span><span class="vesicle-dot"></span><b>Presynaptic terminal</b></div><div class="synapse-cleft"><i></i><i></i><i></i><i></i><span>Synaptic cleft</span></div><div class="synapse-post"><b>Postsynaptic membrane</b><span class="receptor-shape"></span><span class="receptor-shape"></span><span class="receptor-shape"></span></div></div>
+            <div class="cell-range-row"><label for="synapseStimulus">Presynaptic stimulus <output id="synapseStimulusValue">70%</output></label><input id="synapseStimulus" type="range" min="0" max="100" value="70"></div>
+            <label class="cell-check"><input id="synapseBlocker" type="checkbox"> Postsynaptic receptors are blocked</label>
+            <button class="lab-tool-button" id="runSynapse" type="button">Trigger synaptic event</button>
+            <div class="cell-experiment-result" aria-live="polite"><b id="synapseResult">Ready to investigate</b><p id="synapseDetail">Trigger a presynaptic event to follow calcium entry, vesicle release and postsynaptic receptor activation.</p></div>
+            <small class="cell-model-note">Simplified chemical synapse model. It does not represent a specific neurotransmitter, receptor subtype, reuptake pathway or real release probability.</small>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="article-section section-wrap" id="articles">
       <div class="section-heading"><div><div class="eyebrow">SCIENCE, MADE CLEAR</div><h2>Big ideas. <span class="gradient-text">Clear thinking.</span></h2></div><p>Start with the core idea, then follow the evidence.</p></div>
       <div class="article-list">
@@ -325,5 +349,6 @@
   <script src="script.js?v=3.2.0"></script>
   <script src="cell-processes.js?v=3.3.0"></script>
   <script src="evolution-lab.js?v=4.0.0"></script>
+  <script type="module" src="neuroscience-lab.js?v=5.0.0"></script>
 </body>
 </html>
