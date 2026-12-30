@@ -208,4 +208,24 @@ function bindReplicationSimulator(){
     requestAnimationFrame(start);
   }catch(error){console.error("Genetics module loading failed:",error);report("● GENETICS MODULE FAILED TO LOAD — "+(error?.message||"network or module error"),true);}
 })();
+
+(async()=>{
+ try{
+  const {transcribeCodingDNA,translateRNA,compareMutation}=await import("./molecular-processes.js?v=3.2.0");
+  const $=s=>document.querySelector(s);
+  const transcriptionInput=$("#transcriptionDNA"),transcribe=$("#runTranscription"),rnaOut=$("#transcriptionRNA"),transDetail=$("#transcriptionDetail");
+  const translationInput=$("#translationRNA"),translate=$("#runTranslation"),codonOut=$("#translationCodons"),proteinOut=$("#translationProtein"),translationDetail=$("#translationDetail");
+  const mutationInput=$("#mutationDNA"),mutationRun=$("#runMutation");
+  const formatProtein=p=>p.length?p.join("–"):"No peptide produced";
+  const transcribeNow=()=>{try{const result=transcribeCodingDNA(transcriptionInput.value);transcriptionInput.setAttribute("aria-invalid","false");rnaOut.textContent=result.mRNA;transDetail.textContent="Template strand (3′→5′): "+result.templateDNA+". "+result.steps[2].detail;$("#transcriptionSteps").innerHTML=result.steps.map(s=>"<li>"+s.name+": "+s.detail+"</li>").join("");translationInput.value=result.mRNA;}catch(e){transcriptionInput.setAttribute("aria-invalid","true");transDetail.textContent=e.message;}};
+  const translateNow=()=>{try{const result=translateRNA(translationInput.value);translationInput.setAttribute("aria-invalid","false");codonOut.textContent=result.codons.length?result.codons.map(c=>c.triplet+" → "+c.amino).join(" · "):result.message;proteinOut.textContent=formatProtein(result.protein);translationDetail.textContent=result.message+" Ribosomal A, P and E sites and tRNA movement are represented conceptually in the 3D teaching model.";}catch(e){translationInput.setAttribute("aria-invalid","true");translationDetail.textContent=e.message;}};
+  const mutateNow=()=>{try{const result=compareMutation(mutationInput.value,{kind:$("#mutationKind").value,position:Number($("#mutationPosition").value),base:$("#mutationBase").value});mutationInput.setAttribute("aria-invalid","false");$("#mutationOutput").textContent=result.mutated;$("#mutationBefore").textContent=formatProtein(result.before.protein);$("#mutationAfter").textContent=formatProtein(result.after.protein);$("#mutationEffect").textContent=result.effect;}catch(e){mutationInput.setAttribute("aria-invalid","true");$("#mutationEffect").textContent=e.message;}};
+  transcribe?.addEventListener("click",()=>{transcribeNow();translateNow();});
+  translate?.addEventListener("click",translateNow);
+  mutationRun?.addEventListener("click",mutateNow);
+  transcriptionInput?.addEventListener("keydown",e=>{if(e.key==="Enter")transcribeNow();});
+  translationInput?.addEventListener("keydown",e=>{if(e.key==="Enter")translateNow();});
+  transcribeNow();translateNow();mutateNow();
+ }catch(error){console.error("BioVerse molecular process engine failed:",error);}
+})();
 })();
