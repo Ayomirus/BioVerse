@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8.0.0">
+  <link rel="stylesheet" href="styles.css?v=9.0.0">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -182,6 +182,11 @@
       </div>
     </section>
 
+      <div class="section-wrap plant-cell-upgrade">
+        <div class="plant-cell-heading"><div><span class="molecular-kicker">CELL LAB EXPANSION / PLANT CELL</span><h3>Explore a <span class="gradient-text">plant cell.</span></h3><p>Compare plant and animal cell organisation. Inspect the cell wall, plasma membrane, central vacuole, chloroplasts, nucleus and mitochondria in a separate interactive 3D model.</p></div><div class="plant-cell-note"><b>Plant cells are not just animal cells with chloroplasts.</b><span>Cell walls, large central vacuoles and specialised plastids change their structure, mechanics and metabolism.</span></div></div>
+        <div class="plant-cell-card"><div class="plant-cell-card-top"><span>SPECIMEN / PLANT CELL</span><span class="live-indicator" id="plantCellStatus">● 3D MODEL LOADING</span></div><div class="plant-cell-stage" id="plantCellStage"></div><div class="plant-cell-toolbar"><button class="lab-tool-button" id="plantCellReset" type="button">Reset view</button><span>DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM</span></div><div class="plant-cell-details"><div class="plant-cell-buttons"><button data-plant-part="wall">Cell wall</button><button data-plant-part="membrane">Membrane</button><button data-plant-part="vacuole">Central vacuole</button><button data-plant-part="chloroplast" class="active">Chloroplast</button><button data-plant-part="nucleus">Nucleus</button><button data-plant-part="mitochondrion">Mitochondrion</button></div><div class="plant-cell-description"><span>SELECTED STRUCTURE</span><h4 id="plantPartTitle">Chloroplast</h4><p id="plantPartDescription"></p></div></div><small class="cell-model-note">Schematic 3D plant cell. Organelles are simplified and enlarged for visibility; their proportions and positions are not to scale.</small></div>
+        <article class="cell-experiment-card plant-photosynthesis" id="photosynthesisExperiment"><span class="molecular-kicker">EXPERIMENT 003 · PHOTOSYNTHESIS</span><h4>Investigate photosynthesis</h4><p>Change light, carbon dioxide and water availability to identify the limiting input in a simplified photosynthesis model.</p><div class="plant-photosynthesis-controls"><div class="cell-range-row"><label for="light">Light availability <output id="plant-light-value">75%</output></label><input id="light" type="range" min="0" max="100" value="75"></div><div class="cell-range-row"><label for="co2">Carbon dioxide availability <output id="plant-co2-value">65%</output></label><input id="co2" type="range" min="0" max="100" value="65"></div><div class="cell-range-row"><label for="water">Water availability <output id="plant-water-value">80%</output></label><input id="water" type="range" min="0" max="100" value="80"></div></div><div class="photosynthesis-result"><div><span>RELATIVE PHOTOSYNTHETIC RATE</span><b id="photosynthesisRate">65 / 100</b></div><div class="photosynthesis-track"><i id="photosynthesisBar"></i></div><p>Current limiting input: <b id="photosynthesisLimiter">CO₂ availability</b></p><p id="photosynthesisFeedback" aria-live="polite"></p></div><button class="lab-tool-button" id="photosynthesisReset" type="button">Reset experiment</button><small class="cell-model-note">This is a limiting-factor teaching model, not a measured photosynthesis rate. It omits light saturation, temperature, stomatal regulation, photorespiration and species-specific physiology.</small></article>
+      </div>
     <section class="genetics-section" id="genetics-lab">
       <div class="section-wrap genetics-layout">
         <div class="genetics-intro">
@@ -403,5 +408,6 @@
   <script type="module" src="physiology-lab.js?v=6.0.0"></script>
   <script type="module" src="cosmos-explorer.js?v=7.0.0"></script>
   <script type="module" src="learning-pathways.js?v=8.0.0"></script>
+  <script type="module" src="plant-cell.js?v=9.0.0"></script>
 </body>
 </html>
