@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.0.0">
+  <link rel="stylesheet" href="styles.css?v=6.0.0">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -25,6 +25,7 @@
       <a class="nav-link" href="#genetics-lab">Genetics Lab</a>
       <a class="nav-link" href="#evolution-lab">Evolution Lab</a>
       <a class="nav-link" href="#neuroscience-lab">Neuroscience</a>
+      <a class="nav-link" href="#physiology-lab">Physiology</a>
       <a class="nav-link" href="#quiz">Knowledge check</a>
     </nav>
     <a class="github-link" href="https://github.com/Ayomirus/BioVerse" target="_blank" rel="noreferrer"><span class="github-dot">↗</span> GitHub</a>
@@ -103,7 +104,7 @@
         </article>
         <article class="topic-card" data-category="Human body" data-search="heart circulation blood cardiovascular">
           <div class="topic-visual heart-visual"><div class="heart-symbol">♥</div><span class="visual-index">HUM / 002</span></div>
-          <div class="topic-content"><div class="card-kicker">PHYSIOLOGY <span>• 5 MIN READ</span></div><h3>The engine inside your chest</h3><p>Follow the heart's rhythm and the circulation that delivers oxygen.</p><a href="#article-heart" class="card-link">Explore physiology <span>↗</span></a></div>
+          <div class="topic-content"><div class="card-kicker">PHYSIOLOGY <span>• 5 MIN READ</span></div><h3>The engine inside your chest</h3><p>Follow the heart's rhythm and the circulation that delivers oxygen.</p><a href="#physiology-lab" class="card-link">Enter Physiology Lab <span>↗</span></a></div>
         </article>
         <article class="topic-card" data-category="Space" data-search="astronomy stars galaxies universe planets space">
           <div class="topic-visual space-visual"><div class="planet planet-one"></div><div class="planet planet-two"></div><span class="visual-index">COS / 001</span></div>
@@ -316,6 +317,29 @@
         </div>
       </div>
     </section>
+    <section class="physiology-section" id="physiology-lab">
+      <div class="section-wrap">
+        <div class="physiology-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 006</div><h2>One body. <span class="gradient-text">Many systems.</span></h2><p>Investigate how the cardiovascular, respiratory, renal and endocrine systems cooperate to keep the internal environment within workable limits.</p></div><div class="physiology-principle"><b>Homeostasis is dynamic.</b><span>Cells constantly exchange matter and energy. Organ systems coordinate through neural, hormonal and local feedback to keep conditions within viable ranges.</span></div></div>
+        <div class="physiology-model-card"><div class="physiology-card-top"><span>ANATOMICAL OVERVIEW / CARDIORESPIRATORY + RENAL</span><span class="live-indicator" id="physiologyStatus">● 3D MODEL LOADING</span></div><div class="physiology-stage" id="physiologyStage"></div><div class="physiology-model-controls"><button class="lab-tool-button" id="physiologyResetView" type="button">Reset view</button><span>DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM</span></div><div class="physiology-legend"><span><i class="phys-artery"></i>Arterial vessels</span><span><i class="phys-vein"></i>Venous vessels</span><span><i class="phys-lung"></i>Lungs</span><span><i class="phys-air"></i>Airways</span><span><i class="phys-heart"></i>Heart</span></div><p class="physiology-note">Conceptual 3D overview, not a patient-specific anatomical reconstruction. Organ dimensions, vessel paths and positions are simplified for clarity.</p></div>
+        <div class="physiology-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">INTEGRATED EXPERIMENT / HOMEOSTASIS 001</span><h3>Challenge the body's balance</h3><p>Adjust the conditions and observe predicted responses across multiple systems. These outputs are illustrative teaching estimates, not clinical measurements.</p></div><button class="lab-tool-button" id="physiologyReset" type="button">Reset experiment</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="activity">Physical activity <output id="phys-activity-value">0%</output></label><input id="activity" type="range" min="0" max="100" value="0"><small>Rest → vigorous exertion</small></div>
+            <div class="phys-control"><label for="hydration">Hydration status <output id="phys-hydration-value">80%</output></label><input id="hydration" type="range" min="20" max="100" value="80"><small>Low circulating volume → well hydrated</small></div>
+            <div class="phys-control"><label for="heat">Environmental heat <output id="phys-heat-value">25%</output></label><input id="heat" type="range" min="0" max="100" value="25"><small>Cool → hot conditions</small></div>
+            <div class="phys-control"><label for="glucose">Blood glucose <output id="phys-glucose-value">5.2 mmol/L</output></label><input id="glucose" type="range" min="2.5" max="12" step=".1" value="5.2"><small>Explore insulin and glucagon responses</small></div>
+          </div>
+          <div class="physiology-output-grid">
+            <div class="phys-output-group"><span>CARDIOVASCULAR</span><div class="phys-output"><small>Heart rate</small><b id="phys-heart-rate">68 bpm</b></div><div class="phys-output"><small>Stroke volume</small><b id="phys-stroke">72 mL/beat</b></div><div class="phys-output"><small>Cardiac output</small><b id="phys-cardiac-output">4.9 L/min</b></div></div>
+            <div class="phys-output-group"><span>RESPIRATORY</span><div class="phys-output"><small>Minute ventilation</small><b id="phys-ventilation">7.2 L/min</b></div><div class="phys-output"><small>Estimated O₂ demand</small><b id="phys-oxygen-demand">250 mL O₂/min</b></div></div>
+            <div class="phys-output-group"><span>THERMOREGULATION</span><div class="phys-output"><small>Illustrative core temperature</small><b id="phys-body-temp">37.0 °C</b></div><div class="phys-output"><small>Potential sweat rate</small><b id="phys-sweat">0.08 L/h</b></div></div>
+            <div class="phys-output-group"><span>RENAL + ENDOCRINE</span><div class="phys-output"><small>ADH response</small><b id="phys-adh">Moderate / low</b></div><div class="phys-output"><small>Relative renal perfusion</small><b id="phys-renal">100%</b></div><div class="phys-output"><small>Insulin / glucagon</small><b><span id="phys-insulin">Basal</span> / <span id="phys-glucagon">Basal</span></b></div></div>
+          </div>
+          <div class="phys-homeostasis"><div><span>ILLUSTRATIVE HOMEOSTASIS INDEX</span><b id="phys-homeostasis">100/100</b></div><div class="phys-homeostasis-track"><i id="phys-homeostasis-bar"></i></div><p id="physiologyNarrative" aria-live="polite">At rest, cardiac output and ventilation are near baseline.</p></div>
+        </div>
+        <div class="physiology-concepts"><article><span>01 / CARDIOVASCULAR</span><h3>Move the blood</h3><p>The heart generates pressure to drive blood through pulmonary and systemic circuits. Cardiac output is heart rate multiplied by stroke volume.</p></article><article><span>02 / RESPIRATORY</span><h3>Exchange gases</h3><p>Ventilation moves air; diffusion across the alveolar-capillary membrane exchanges O₂ and CO₂. Blood transports these gases between lungs and tissues.</p></article><article><span>03 / RENAL</span><h3>Regulate the internal fluid</h3><p>Kidneys filter plasma and selectively reabsorb water and solutes. ADH increases collecting-duct water permeability when water conservation is needed.</p></article><article><span>04 / ENDOCRINE</span><h3>Coordinate with hormones</h3><p>Insulin and glucagon help regulate blood glucose. Hormones also coordinate fluid balance, metabolism, stress responses and longer-term adaptation.</p></article></div>
+      </div>
+    </section>
     <section class="article-section section-wrap" id="articles">
       <div class="section-heading"><div><div class="eyebrow">SCIENCE, MADE CLEAR</div><h2>Big ideas. <span class="gradient-text">Clear thinking.</span></h2></div><p>Start with the core idea, then follow the evidence.</p></div>
       <div class="article-list">
@@ -350,5 +374,6 @@
   <script src="cell-processes.js?v=3.3.0"></script>
   <script src="evolution-lab.js?v=4.0.0"></script>
   <script type="module" src="neuroscience-lab.js?v=5.0.0"></script>
+  <script type="module" src="physiology-lab.js?v=6.0.0"></script>
 </body>
 </html>
