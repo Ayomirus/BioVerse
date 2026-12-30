@@ -50,13 +50,19 @@ export function simulateTrophicCascade({initialProducers=100,initialHerbivores=3
  return {initial:{producers:P,herbivores:H,mesopredators:M,apexPredators:A},resourceCapacity:K,apexHarvest:harvest*100,final:{producers:+p.toFixed(2),herbivores:+h.toFixed(2),mesopredators:+m.toFixed(2),apexPredators:+a.toFixed(2)},ranges:{producers:[+min.p.toFixed(2),+max.p.toFixed(2)],herbivores:[+min.h.toFixed(2),+max.h.toFixed(2)],mesopredators:[+min.m.toFixed(2),+max.m.toFixed(2)],apexPredators:[+min.a.toFixed(2),+max.a.toFixed(2)]},series,note:"Four-level deterministic teaching model: logistic producer growth, consumer intake, trophic conversion and mortality. Apex harvest is an added mortality pressure. The model omits spatial structure, seasonality, omnivory, alternative prey, disease, nutrient feedback and species-specific parameters; it is not calibrated to a real ecosystem or a management forecast."};
 }
 
-/** Ecology 2.2: symmetric two-species interaction model.
- * Positive alpha = competition; negative alpha = reciprocal facilitation. */
-export function simulateSpeciesInteractions({speciesA=45,speciesB=45,interaction=40,growth=50,steps=500}={}){
- const clamp=(x,a,b,d=a)=>Math.max(a,Math.min(b,Number.isFinite(Number(x))?Number(x):d));
- const initialA=clamp(speciesA,0,150),initialB=clamp(speciesB,0,150),alpha=clamp(interaction,-80,150)/100,r=clamp(growth,1,100)/100,n=Math.round(clamp(steps,100,1000));
- let a=initialA,b=initialB;const history=[{step:0,a,b}],dt=.04,K=100;
- for(let i=1;i<=n;i++){const da=r*a*(1-(a+alpha*b)/K),db=r*b*(1-(b+alpha*a)/K);a=clamp(a+dt*da,0,500);b=clamp(b+dt*db,0,500);if(i%(n/40)===0)history.push({step:i,a:+a.toFixed(2),b:+b.toFixed(2)});}
- return {initial:{a:initialA,b:initialB},final:{a:+a.toFixed(2),b:+b.toFixed(2)},interaction:alpha,history,note:"Symmetric two-species Lotka–Volterra-style competition/facilitation model with logistic self-limitation. Positive interaction coefficients represent competition; negative values represent reciprocal facilitation. This abstraction omits asymmetric effects, spatial structure, resource identity, environmental variation and species-specific calibration. It is not a field prediction."};
+/** Ecology 2.2: Lotka–Volterra-style competition and mutualism teaching models. */
+const ecoBound=(v,lo,hi,def)=>Math.max(lo,Math.min(hi,Number.isFinite(Number(v))?Number(v):def));
+export function simulateSpeciesInteractions({interaction="competition",speciesA=45,speciesB=35,growthA=.8,growthB=.7,capacityA=100,capacityB=100,interactionStrength=.5,steps=600}={}){
+ const mode=interaction==="mutualism"?"mutualism":"competition";
+ let a=ecoBound(speciesA,0,200,45),b=ecoBound(speciesB,0,200,35);
+ const initial={a,b},ra=ecoBound(growthA,.05,2,.8),rb=ecoBound(growthB,.05,2,.7),ka=ecoBound(capacityA,20,300,100),kb=ecoBound(capacityB,20,300,100),alpha=ecoBound(interactionStrength,0,2,.5),n=Math.round(ecoBound(steps,100,1200,600)),dt=.02;
+ const history=[{step:0,a,b}],ranges={a:[a,a],b:[b,b]};
+ for(let i=1;i<=n;i++){
+  const da=mode==="competition"?ra*a*(1-(a+alpha*b)/ka):ra*a*(1-a/ka)+ra*alpha*a*b/ka;
+  const db=mode==="competition"?rb*b*(1-(b+alpha*a)/kb):rb*b*(1-b/kb)+rb*alpha*a*b/kb;
+  a=ecoBound(a+dt*da,0,100000,0);b=ecoBound(b+dt*db,0,100000,0);
+  ranges.a[0]=Math.min(ranges.a[0],a);ranges.a[1]=Math.max(ranges.a[1],a);ranges.b[0]=Math.min(ranges.b[0],b);ranges.b[1]=Math.max(ranges.b[1],b);
+  if(i%(n/30)===0)history.push({step:i,a:+a.toFixed(2),b:+b.toFixed(2)});
+ }
+ return {interaction:mode,initial,parameters:{growthA:ra,growthB:rb,capacityA:ka,capacityB:kb,interactionStrength:alpha},final:{a:+a.toFixed(2),b:+b.toFixed(2)},ranges:{a:ranges.a.map(x=>+x.toFixed(2)),b:ranges.b.map(x=>+x.toFixed(2))},history,note:mode==="competition"?"Lotka–Volterra competition form with symmetric interaction coefficients. Real competition depends on resource overlap, spatial structure and environmental context; this model is not calibrated to a real community.":"Illustrative density-dependent mutualism extension. Reciprocal benefits are constrained by logistic self-limitation, but real mutualisms can saturate, become costly or turn exploitative. This is not a universal mutualism law or a field prediction."};
 }
-
