@@ -140,7 +140,7 @@ window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);resize.disco
 (async()=>{
   const mount=document.querySelector("#geneticsStage"),status=document.querySelector("#geneticsStatus");
   if(!mount)return;
-  const report=(message,failed=false)=>{if(status){status.textContent=message;status.classList.toggle("fallback",failed);}};
+  const report=(message,failed=false)=>{if(status){status.textContent=message;status.classList.toggle("fallback",failed);status.classList.toggle("genetics-status-error",failed);}};
   report("● STARTING GENETICS ENGINE");
   let geneticsLabInstance=null;
   try{
@@ -193,6 +193,7 @@ function bindReplicationSimulator(){
     load();
   }
     bindReplicationSimulator();
+    report("● LOADING THREE.JS RENDERER");
     const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
     const {createGeneticsLab}=await import("./genetics-lab.js?v=12.1.0");
     let attempts=0;
