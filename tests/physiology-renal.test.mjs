@@ -1,0 +1,6 @@
+import test from "node:test";import assert from "node:assert/strict";import {calculateRenalHandling} from "../physiology-engine.js";
+test("filtered load equals GFR times plasma concentration divided by 100",()=>{const r=calculateRenalHandling({gfr:120,plasmaConcentration:100});assert.equal(r.filteredLoad,120);});
+test("complete solute reabsorption yields zero excretion",()=>{const r=calculateRenalHandling({soluteReabsorption:100});assert.equal(r.excretion,0);assert.equal(r.fractionalExcretion,0);});
+test("greater ADH effect increases water conservation and lowers urine flow",()=>{const low=calculateRenalHandling({adhEffect:0}),high=calculateRenalHandling({adhEffect:100});assert.ok(high.waterReabsorption>low.waterReabsorption);assert.ok(high.urineFlow<low.urineFlow);});
+test("outputs remain finite and bounded for extreme inputs",()=>{const r=calculateRenalHandling({gfr:999,plasmaConcentration:-10,soluteReabsorption:999,waterReabsorption:-20,adhEffect:999});for(const k of ["filteredLoad","excretion","fractionalExcretion","urineFlow"])assert.ok(Number.isFinite(r[k])&&r[k]>=0);});
+test("zero plasma concentration gives zero filtered load",()=>{assert.equal(calculateRenalHandling({plasmaConcentration:0}).filteredLoad,0);});
