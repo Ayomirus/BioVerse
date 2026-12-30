@@ -660,6 +660,26 @@
           </div>
           <small class="cell-model-note">Simplified deterministic model with logistic prey growth and predator-dependent consumption. It is not calibrated to a real ecosystem and omits seasonality, spatial refuges, disease, alternative prey, stochasticity and species-specific parameters.</small>
         </div>
+        <div class="eco-experiment-card eco-trophic-card">
+          <div class="immune-panel-heading"><div><span class="molecular-kicker">EXPERIMENT 002 · FOOD WEBS & BIOGEOCHEMISTRY</span><h3>Energy flow and nutrient recycling</h3><p>Follow energy from producers to consumers, then explore how decomposers return nutrients from organic matter to the available pool.</p></div><div class="immune-panel-tag">TROPHIC PYRAMID</div></div>
+          <div class="eco-layout">
+            <div class="immune-controls">
+              <div class="cell-range-row"><label for="ecoEnergy">Producer energy input <output id="ecoEnergyValue">10,000</output></label><input id="ecoEnergy" type="range" min="100" max="50000" step="100" value="10000"></div>
+              <div class="cell-range-row"><label for="ecoHerbivore">Producer → herbivore transfer <output id="ecoHerbivoreValue">10%</output></label><input id="ecoHerbivore" type="range" min="1" max="30" value="10"></div>
+              <div class="cell-range-row"><label for="ecoCarnivore">Herbivore → carnivore transfer <output id="ecoCarnivoreValue">10%</output></label><input id="ecoCarnivore" type="range" min="1" max="30" value="10"></div>
+              <div class="cell-range-row"><label for="ecoDecompose">Organic matter decomposition <output id="ecoDecomposeValue">60%</output></label><input id="ecoDecompose" type="range" min="0" max="100" value="60"></div>
+              <div class="eco-trophic-readouts"><div><span>PRODUCERS</span><b id="ecoProducerEnergy">—</b></div><div><span>HERBIVORES</span><b id="ecoHerbivoreEnergy">—</b></div><div><span>CARNIVORES</span><b id="ecoCarnivoreEnergy">—</b></div><div><span>NUTRIENTS RETURNED</span><b id="ecoNutrientsReturned">—</b></div><div><span>ORGANIC MATTER NOT RECYCLED</span><b id="ecoOrganicWaste">—</b></div></div>
+              <div class="cell-experiment-result"><b>Why the pyramid narrows</b><p id="ecoTrophicNote">The often-taught ~10% transfer is a rough ecological generalisation, not a fixed law.</p></div>
+            </div>
+            <div class="eco-chart-panel">
+              <div class="eco-chart-heading"><b>ENERGY AVAILABLE BY TROPHIC LEVEL</b><span>MODEL UNITS</span></div>
+              <div class="eco-trophic-bars"><div><span>Producers</span><i><em id="ecoTrophicBar0" role="progressbar" aria-label="Producer energy"></em></i></div><div><span>Primary consumers</span><i><em id="ecoTrophicBar1" role="progressbar" aria-label="Primary consumer energy"></em></i></div><div><span>Secondary consumers</span><i><em id="ecoTrophicBar2" role="progressbar" aria-label="Secondary consumer energy"></em></i></div></div>
+              <div class="eco-nutrient-loop"><span class="eco-loop-organic">Dead biomass & waste</span><span class="eco-loop-arrow">↓</span><span class="eco-loop-decomposer">Decomposers</span><span class="eco-loop-arrow">↓</span><span class="eco-loop-return">Mineral nutrients → producers</span></div>
+              <p class="eco-chart-caption" id="ecoCycleNote">Energy flows and dissipates; matter can be recycled.</p>
+            </div>
+          </div>
+          <small class="cell-model-note">Energy is not recycled: it flows through trophic levels and is ultimately dissipated as heat. Decomposers recycle matter and nutrients. This is a simplified energy budget, not a measured food web or a universal ecological efficiency rule.</small>
+        </div>
       </div>
     </section>
     <section class="pathways-section" id="learning-pathways">
@@ -719,5 +739,6 @@
   <script type="module" src="microbiology-immune-lab.js?v=2.0.0"></script>
   <script type="module" src="microbiology-hgt-lab.js?v=3.0.0"></script>
   <script type="module" src="ecology-lab.js?v=1.0.0"></script>
+  <script type="module" src="ecology-trophic-lab.js?v=2.0.0"></script>
 </body>
 </html>
