@@ -82,3 +82,12 @@ The 3D renderer is loaded from the Three.js CDN when the lab is opened, so an in
 ### Cell Lab learning scope
 
 The cell explorer covers the nucleus, mitochondria, cell membrane, Golgi apparatus, ribosomes, endoplasmic reticulum and lysosomes. The model is intentionally simplified: it is designed to support orientation and concept learning, not to represent exact organelle dimensions or positions. The knowledge check includes eight questions spanning cell biology, genetics, evolution, neuroscience and organelle function.
+
+
+## BioVerse 2.2 — Advanced Cell Laboratory
+
+The Cell Lab now adds individual organelle focus, a one-tap return to the complete-cell view, and guided schematic process animations for mitochondrial ATP-related activity, Golgi cargo packaging and ER-to-Golgi transport. The process descriptions explicitly distinguish these educational visualisations from molecular-scale simulations.
+
+On touch devices, use one finger to rotate and pinch to zoom. Select an organelle from the list to bring it into focus. Use **Whole cell** to reset the camera and return to the overview. The process controls start or pause the selected guided animation.
+
+The 3D geometry remains procedural Three.js geometry, with internal features such as mitochondrial cristae and nuclear chromatin represented as simplified teaching models. It is not a molecularly exact reconstruction. Rendering is capped to reduce GPU load on mobile devices, and the existing non-WebGL fallback is retained.
