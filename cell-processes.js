@@ -47,7 +47,7 @@
     };
     glucose.addEventListener("input",sync);
     $("#runRespiration")?.addEventListener("click",run);
-    $("#resetRespiration")?.addEventListener("click",()=>{glucose.value="1";oxygen.value="available";sync();$("#respirationResult").textContent="Ready to investigate";$("#respirationDetail").textContent="Set glucose availability and oxygen conditions, then run cellular respiration.";$ ("#respirationStages").innerHTML="<li><b>Glycolysis</b><span>Occurs in the cytosol.</span></li><li><b>Pyruvate oxidation</b><span>Links glycolysis to the citric acid cycle when aerobic metabolism proceeds.</span></li><li><b>Citric acid cycle</b><span>Occurs in the mitochondrial matrix in eukaryotic cells.</span></li><li><b>Oxidative phosphorylation</b><span>Uses the inner mitochondrial membrane and ATP synthase.</span></li>";});
+    $("#resetRespiration")?.addEventListener("click",()=>{glucose.value="1";oxygen.value="available";sync();$("#respirationResult").textContent="Ready to investigate";$("#respirationDetail").textContent="Set glucose availability and oxygen conditions, then run cellular respiration.";$("#respirationStages").innerHTML="<li><b>Glycolysis</b><span>Occurs in the cytosol.</span></li><li><b>Pyruvate oxidation</b><span>Links glycolysis to the citric acid cycle when aerobic metabolism proceeds.</span></li><li><b>Citric acid cycle</b><span>Occurs in the mitochondrial matrix in eukaryotic cells.</span></li><li><b>Oxidative phosphorylation</b><span>Uses the inner mitochondrial membrane and ATP synthase.</span></li>";});
     sync();
   }
 })();
