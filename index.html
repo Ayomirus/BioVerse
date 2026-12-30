@@ -808,6 +808,21 @@
           </div><div class="eco-chart-panel"><div class="eco-chart-heading"><b>POPULATION TRAJECTORIES</b><span>MODEL UNITS</span></div><svg id="ecoInteractChart" viewBox="0 0 520 120" role="img" aria-label="Line chart of two interacting species populations through time"><path d="M8 110 H512 M8 10 V110" class="evolution-history-grid"/></svg><div class="eco-chart-legend"><span><i class="eco-interact-key-a"></i> Species A</span><span><i class="eco-interact-key-b"></i> Species B</span></div></div></div>
           <small class="cell-model-note">Positive coefficients represent competition; negative coefficients represent reciprocal facilitation. This symmetric two-species Lotka–Volterra-style model is intentionally simplified. Real mutualisms may be asymmetric, conditional or costly, and this model is not calibrated to a real community.</small>
         </div>
+        <div class="eco-experiment-card eco-interactions-card">
+          <div class="immune-panel-heading"><div><span class="molecular-kicker">EXPERIMENT 004 · INTERSPECIFIC INTERACTIONS</span><h3>Competition or mutual facilitation?</h3><p>Explore how two populations affect one another's growth. Positive interaction strength represents competition; negative values represent reciprocal facilitation.</p></div><div class="immune-panel-tag">COMMUNITY ECOLOGY</div></div>
+          <div class="eco-layout">
+            <div class="immune-controls">
+              <div class="cell-range-row"><label for="ecoInteractA">Initial population A <output id="ecoInteractAValue">45</output></label><input id="ecoInteractA" type="range" min="0" max="150" value="45"></div>
+              <div class="cell-range-row"><label for="ecoInteractB">Initial population B <output id="ecoInteractBValue">45</output></label><input id="ecoInteractB" type="range" min="0" max="150" value="45"></div>
+              <div class="cell-range-row"><label for="ecoInteractStrength">Interaction coefficient <output id="ecoInteractStrengthValue">40%</output></label><input id="ecoInteractStrength" type="range" min="-80" max="150" value="40"></div>
+              <div class="cell-range-row"><label for="ecoInteractGrowth">Intrinsic growth scale <output id="ecoInteractGrowthValue">50%</output></label><input id="ecoInteractGrowth" type="range" min="1" max="100" value="50"></div>
+              <div class="eco-trophic-readouts"><div><span>FINAL POPULATION A</span><b id="ecoInteractAFinal">—</b></div><div><span>FINAL POPULATION B</span><b id="ecoInteractBFinal">—</b></div><div><span>INTERACTION TYPE</span><b id="ecoInteractType">—</b></div></div>
+              <div class="cell-experiment-result"><b>Interpret the interaction</b><p id="ecoInteractInsight">Adjust the interaction coefficient to compare competition and facilitation.</p></div>
+            </div>
+            <div class="eco-chart-panel"><div class="eco-chart-heading"><b>TWO POPULATIONS THROUGH TIME</b><span>MODEL UNITS</span></div><svg id="ecoInteractChart" viewBox="0 0 520 130" role="img" aria-label="Line chart showing two interacting populations through time"><path d="M8 10 V112 H512" class="evolution-history-grid"/></svg><div class="eco-chart-legend"><span><i class="eco-legend-prey"></i> Species A</span><span><i class="eco-legend-predator"></i> Species B</span></div></div>
+          </div>
+          <small class="cell-model-note">Symmetric two-species Lotka–Volterra-style competition/facilitation model with logistic self-limitation. Positive coefficients represent competition; negative coefficients represent reciprocal facilitation. This abstraction omits asymmetric effects, spatial structure, resource identity, environmental variation and species-specific calibration. It is not a field prediction.</small>
+        </div>
       </div>
     </section>
     <section class="pathways-section" id="learning-pathways">
@@ -874,6 +889,7 @@
   <script type="module" src="evolution-sequence-lab.js?v=4.6.0"></script>
   <script type="module" src="evolution-coevolution-lab.js?v=4.7.0"></script>
   <script type="module" src="ecology-cascade-lab.js?v=2.1.0"></script>
+  <script type="module" src="ecology-interactions-lab.js?v=2.2.0"></script>
   <script type="module" src="ecology-interactions-lab.js?v=2.2.0"></script>
 </body>
 </html>
