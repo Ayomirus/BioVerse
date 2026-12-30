@@ -296,3 +296,37 @@
 
 .neuron-fallback{height:100%;min-height:220px;display:grid;align-content:center;justify-items:center;gap:16px;padding:25px;text-align:center;color:#b9d4e5}
 .neuron-fallback b{font:500 18px var(--display);color:#d8e8f5}.neuron-fallback span{color:#74ddd0;font:500 12px/1.8 var(--display)}.neuron-fallback small{color:#8194aa;font-size:10px;line-height:1.6}
+
+/* BioVerse 6.0 — integrated Physiology Laboratory */
+.physiology-section{padding:94px 0;background:radial-gradient(ellipse at 82% 22%,rgba(178,91,120,.12),transparent 45%),#090f1c;border-block:1px solid var(--line)}
+.physiology-heading{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:end;margin-bottom:27px}
+.physiology-heading h2{font:600 clamp(36px,4.5vw,54px)/1.08 var(--display);letter-spacing:-2px;margin:18px 0}
+.physiology-heading>div:first-child>p{max-width:650px;color:#9aabbd;font-size:13px;line-height:1.8}
+.physiology-principle{padding:18px;border-left:2px solid #e18498;background:rgba(177,83,111,.09);display:grid;gap:8px}
+.physiology-principle b{font:500 14px var(--display);color:#f0d5dc}.physiology-principle span{font-size:11px;line-height:1.7;color:#c0aab3}
+.physiology-model-card,.physiology-simulation{padding:18px;border:1px solid rgba(110,172,213,.2);border-radius:8px;background:linear-gradient(145deg,rgba(17,31,51,.92),rgba(8,15,27,.97))}
+.physiology-card-top{display:flex;justify-content:space-between;gap:10px;color:#8198ad;font:9px var(--display);letter-spacing:1px}
+.physiology-stage{height:370px;position:relative;overflow:hidden;margin-top:12px;border-radius:6px;background:radial-gradient(ellipse at center,rgba(117,65,96,.2),rgba(5,11,21,.35) 70%);touch-action:none}
+.physiology-canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}.physiology-canvas:active{cursor:grabbing}
+.physiology-model-controls{display:flex;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid var(--line)}.physiology-model-controls>span{margin-left:auto;color:#71869c;font:8px var(--display);letter-spacing:.6px}
+.physiology-legend{display:flex;gap:14px;flex-wrap:wrap;padding:13px 2px 0;color:#9aafc2;font-size:9px}.physiology-legend span{display:flex;align-items:center;gap:6px}.physiology-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.phys-artery{background:#e16d77}.phys-vein{background:#668bd5}.phys-lung{background:#c66b83}.phys-air{background:#78c9c4}.phys-heart{background:#b64c5e}
+.physiology-note{margin:12px 0 0;color:#71869c;font-size:9px;line-height:1.6}
+.physiology-simulation{margin-top:17px}.physiology-sim-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.physiology-sim-heading h3{font:500 22px var(--display);margin:9px 0}.physiology-sim-heading p{max-width:700px;color:#91a4b8;font-size:11px;line-height:1.7}
+.physiology-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;padding:16px;border:1px solid rgba(110,172,213,.13);border-radius:6px;background:#091525}
+.phys-control label{display:flex;justify-content:space-between;gap:8px;color:#a5b9cc;font:10px var(--display);letter-spacing:.3px}.phys-control output{color:#74ded1;font-weight:600}
+.phys-control input{width:100%;margin:13px 0 6px;accent-color:#67d8cb;min-height:24px}.phys-control small{display:block;color:#71869c;font-size:9px}
+.physiology-output-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.phys-output-group{padding:13px;border:1px solid rgba(110,172,213,.14);border-radius:5px;background:rgba(5,13,25,.55)}
+.phys-output-group>span{display:block;margin-bottom:10px;color:#79d6cc;font:8px var(--display);letter-spacing:.8px}
+.phys-output{display:grid;gap:4px;padding:8px 0;border-top:1px solid rgba(110,172,213,.1)}.phys-output small{color:#8298ad;font-size:9px}.phys-output b{color:#dce9f3;font:500 14px var(--display)}
+.phys-homeostasis{margin-top:14px;padding:15px;border-left:2px solid #70d6c6;background:rgba(56,145,130,.08)}
+.phys-homeostasis>div:first-child{display:flex;justify-content:space-between;gap:10px;color:#88a9aa;font:8px var(--display);letter-spacing:.7px}.phys-homeostasis>div:first-child b{color:#b8f0e4;font-size:14px}
+.phys-homeostasis-track{height:5px;margin:10px 0;background:#1b2d3c;border-radius:5px;overflow:hidden}.phys-homeostasis-track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e0b56f,#6ed8c8);transition:width .2s}
+.phys-homeostasis p{margin:9px 0 0;color:#a0b4c7;font-size:11px;line-height:1.7}
+.physiology-concepts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.physiology-concepts article{padding:17px;border:1px solid rgba(110,172,213,.16);background:rgba(13,25,42,.72);border-radius:6px}
+.physiology-concepts article>span{color:#7bd7cc;font:8px var(--display);letter-spacing:.8px}.physiology-concepts h3{font:500 15px var(--display);margin:11px 0 7px;color:#dce9f3}.physiology-concepts p{margin:0;color:#91a4b8;font-size:10px;line-height:1.7}
+.physiology-fallback{height:100%;min-height:240px;display:grid;align-content:center;justify-items:center;gap:15px;padding:24px;text-align:center;color:#b9d4e5}.physiology-fallback b{font:500 18px var(--display);color:#e3cbd3}.physiology-fallback span{color:#d88b9b;font:500 12px/1.8 var(--display)}.physiology-fallback small{color:#8194aa;font-size:10px}
+@media(max-width:850px){.physiology-heading{grid-template-columns:1fr;gap:14px}.physiology-output-grid{grid-template-columns:1fr 1fr}.physiology-concepts{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.physiology-section{padding:64px 0}.physiology-heading h2{font-size:38px}.physiology-model-card,.physiology-simulation{padding:12px}.physiology-stage{height:290px}.physiology-model-controls>span{width:100%;margin:3px 0}.physiology-sim-heading{display:block}.physiology-controls{grid-template-columns:1fr;padding:12px}.physiology-output-grid{grid-template-columns:1fr 1fr;gap:7px}.phys-output-group{padding:10px}.phys-output b{font-size:12px}.physiology-concepts{grid-template-columns:1fr}.physiology-concepts p{font-size:11px}}
