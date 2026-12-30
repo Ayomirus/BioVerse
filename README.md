@@ -192,3 +192,12 @@ These values are deliberately labelled as illustrative and are not clinical pred
 The Cosmos Explorer adds a procedural 3D Solar System teaching model with the Sun and eight planets, selectable planet profiles, and a time-advance experiment. Learners can rotate and zoom the scene, choose a planet, and advance elapsed Earth days to compare approximate orbital progress.
 
 Planetary orbital periods are based on approximate sidereal values. The visual model deliberately compresses orbital distances and exaggerates planetary sizes; it uses circular paths and simplified orbital geometry. It is not a precision ephemeris or a scale model. Planet facts are concise educational summaries, and the "known moons" field intentionally avoids a fixed count for giant planets because discoveries and classifications change.
+
+
+## BioVerse 8.0 — Connected Learning
+
+BioVerse now includes four guided cross-disciplinary learning pathways: DNA to living cells; neural signals to body systems; our planet to the cosmos; and how populations change. Each pathway is broken into navigable steps linking directly to relevant laboratories and learning articles.
+
+A searchable concept library provides concise definitions and links each concept to the relevant laboratory. The library currently covers 20 foundational concepts across cell biology, genetics, evolution, neuroscience, physiology and astronomy.
+
+The GitHub Actions validation workflow also runs a structural check for duplicate HTML IDs, broken in-page links, missing local JavaScript files and missing core laboratory sections. This supplements JavaScript syntax checks; it does not replace interactive browser, scientific-content or mobile-device testing.
