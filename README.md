@@ -264,3 +264,10 @@ Two further Neuroscience experiments connect motor-neuron output to skeletal-mus
 The excitation–contraction model follows a muscle impulse to sarcoplasmic-reticulum calcium release, troponin activation and actin–myosin cross-bridge capacity. It includes an ATP availability control to teach ATP's roles in cross-bridge cycling and calcium reuptake.
 
 Both are dimensionless conceptual models, not pharmacology, electrophysiology, measured muscle-force predictions or clinical tools. They omit detailed channel kinetics, end-plate currents, calcium transients, sarcomere mechanics and fibre-specific physiology.
+
+
+## BioVerse 5.7 — Neural excitability and axon propagation
+
+The Neuroscience Lab adds an interactive axonal-excitability experiment. Learners can vary stimulus strength and the interval after a previous impulse to distinguish threshold, all-or-none action-potential firing, absolute refractoriness and relative refractoriness. A myelination control compares an illustrative saltatory-conduction estimate with continuous conduction and reports a relative travel-time estimate.
+
+The model explicitly does not claim to implement the Hodgkin–Huxley equations: it does not solve voltage-dependent sodium and potassium gating kinetics or the cable equation. Threshold shifts, refractory windows, conduction speeds and geometry are simplified teaching values, not measured physiology. The experiment is intended to explain qualitative relationships, not predict nerve conduction in a person.
