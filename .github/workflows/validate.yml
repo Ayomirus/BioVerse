@@ -25,3 +25,4 @@ jobs:
           node --check cell-processes.js
           node --check evolution-lab.js
           node --check neuroscience-lab.js
+          node --check physiology-lab.js
