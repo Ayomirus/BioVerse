@@ -29,6 +29,8 @@ jobs:
           node --check evolution-lab.js
           node --check evolution-advanced-engine.js
           node --check evolution-advanced-lab.js
+          node --check evolution-cladistics-engine.js
+          node --check evolution-cladistics-lab.js
           node --check neuroscience-engine.js
           node --check neuroscience-lab.js
           node --check physiology-engine.js
