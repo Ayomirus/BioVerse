@@ -51,6 +51,7 @@ jobs:
           node --check ecology-engine.js
           node --check ecology-lab.js
           node --check ecology-trophic-lab.js
+          node --check ecology-cascade-lab.js
       - name: Test molecular process engine
         run: node --experimental-default-type=module --test tests/*.test.mjs
       - name: Validate website structure
