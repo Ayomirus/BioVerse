@@ -26,7 +26,10 @@ nucleus:{title:"Nucleus",description:"The cell's information centre. It contains
 mitochondrion:{title:"Mitochondrion",description:"Mitochondria carry out key steps in aerobic cellular respiration and help supply ATP, the cell's usable energy currency."},
 membrane:{title:"Cell membrane",description:"A selectively permeable phospholipid bilayer with proteins. It regulates exchange and helps cells sense their surroundings."},
 golgi:{title:"Golgi apparatus",description:"The Golgi modifies, sorts and packages proteins and lipids for delivery to their destinations."},
-ribosome:{title:"Ribosomes",description:"Ribosomes translate messenger RNA to assemble proteins from amino acids."}
+ribosome:{title:"Ribosomes",description:"Ribosomes translate messenger RNA into a chain of amino acids. Some float freely in the cytosol; others attach to the rough endoplasmic reticulum. They are molecular machines made of ribosomal RNA and proteins."},
+golgi:{title:"Golgi apparatus",description:"The Golgi receives proteins and lipids from the endoplasmic reticulum, chemically modifies and sorts them, then packages them into vesicles for delivery to the membrane or other destinations."},
+er:{title:"Endoplasmic reticulum",description:"The rough ER is studded with ribosomes and helps make and fold many proteins destined for membranes or secretion. The smooth ER makes lipids and helps with tasks such as detoxification and calcium storage."},
+lysosome:{title:"Lysosome",description:"Lysosomes are membrane-bound compartments containing digestive enzymes. They break down worn-out cell parts and material taken into the cell, allowing useful building blocks to be recycled."}
 };
 let selectPart=()=>{};
 function selectInfo(key){const item=info[key];if(!item)return;if(title)title.textContent=item.title;if(description)description.textContent=item.description;controls.forEach(b=>{const active=b.dataset.organelle===key;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});}
@@ -53,6 +56,21 @@ function addMito(pos,rot,scale=1){const group=new THREE.Group();group.position.c
 addMito(new THREE.Vector3(-1.1,.8,.55),[.1,.2,.4],1.1);addMito(new THREE.Vector3(1.15,-.72,.45),[.3,-.3,-.55],.95);addMito(new THREE.Vector3(1.25,.82,-.35),[.5,.4,.2],.78);
 const golgi=new THREE.Group();golgi.position.set(-1.05,-.95,.45);golgi.name="golgi";root.add(golgi);const golgiMat=mat(0xb58bff,.36,.08,{emissive:0x402078,emissiveIntensity:.65});
 for(let i=0;i<5;i++){const mesh=new THREE.Mesh(new THREE.TorusGeometry(.28+i*.055,.035,8,40,Math.PI*1.45),golgiMat);mesh.rotation.set(.4+i*.08,.1,i*.08);mesh.position.y=(i-2)*.11;golgi.add(mesh);if(i===2){mesh.userData.part="golgi";selectable.push(mesh);}}
+
+// Rough and smooth endoplasmic reticulum: folded membrane tubules around the nucleus.
+const erGroup=new THREE.Group();erGroup.position.set(.7,.25,-.12);erGroup.name="er";root.add(erGroup);
+const erMat=mat(0x4c9ee8,.38,.08,{emissive:0x123c70,emissiveIntensity:.7});
+for(let i=0;i<6;i++){
+ const points=[];
+ for(let j=0;j<=28;j++){const t=j/28*Math.PI*1.55;points.push(new THREE.Vector3(Math.cos(t)*(.43+i*.055),Math.sin(t)*(.3+i*.045)+(i-2.5)*.08,Math.sin(t*1.8)*.08));}
+ const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),48,.035,7,false),erMat);erGroup.add(tube);
+ if(i===2){tube.userData.part="er";selectable.push(tube);}
+}
+// Lysosomes: small enzyme-filled vesicles distributed through the cytoplasm.
+const lysosomeMat=mat(0xe6a65c,.3,.04,{emissive:0x6d3210,emissiveIntensity:.65});
+for(const p of [[.85,.95,.7],[-.65,-1.15,.3],[.65,-1.25,-.2]]){
+ const lys=new THREE.Mesh(new THREE.SphereGeometry(.14,20,16),lysosomeMat);lys.position.set(...p);lys.userData.part="lysosome";root.add(lys);selectable.push(lys);
+}
 const riboMat=mat(0x69dbe4,.5,.02,{emissive:0x12515a,emissiveIntensity:.7});
 for(let i=0;i<28;i++){const phi=Math.acos(2*(i+.5)/28-1),theta=Math.PI*(1+Math.sqrt(5))*i,p=new THREE.Vector3(Math.cos(theta)*Math.sin(phi),Math.sin(theta)*Math.sin(phi),Math.cos(phi)).multiplyScalar(1.35+(i%3)*.06);const bead=new THREE.Mesh(new THREE.SphereGeometry(.045+(i%3)*.008,12,10),riboMat);bead.position.copy(p);bead.userData.part="ribosome";root.add(bead);if(i%3===0)selectable.push(bead);}
 const vesicleMat=mat(0x8bdde9,.22,.04,{emissive:0x1a6a83,emissiveIntensity:.6});
