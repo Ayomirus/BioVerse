@@ -41,12 +41,32 @@ export function calculatePhysiology(input={}) {
   });
 }
 
-/** Physiology 6.3 — simplified renal filtration and tubular handling calculator. */
-export function calculateRenalHandling({gfr=120,plasmaConcentration=100,soluteReabsorption=99,waterReabsorption=99,adhEffect=70}={}){
+/** Physiology 6.4 — renal filtration, tubular handling and water-balance teaching model.
+ * Secretion is represented as an added solute flux. Water handling is deliberately
+ * decoupled from solute handling; this is not a nephron segment or clinical model.
+ */
+export function calculateRenalHandling({gfr=120,plasmaConcentration=100,soluteReabsorption=99,tubularSecretion=0,waterReabsorption=99,adhEffect=70}={}){
  const clamp=(v,a,b,d)=>Math.max(a,Math.min(b,Number.isFinite(Number(v))?Number(v):d));
- const filtration=clamp(gfr,10,180,120),concentration=clamp(plasmaConcentration,0,500,100),soluteFraction=clamp(soluteReabsorption,0,100,99)/100,waterFraction=clamp(waterReabsorption,0,100,99)/100,adh=clamp(adhEffect,0,100,70)/100;
- const filteredLoad=filtration*concentration/100,excretion=filteredLoad*(1-soluteFraction),fractionalExcretion=filteredLoad>0?excretion/filteredLoad*100:0;
- const baselineWaterFlow=filtration*1440/1000,adjustedWaterFraction=clamp(waterFraction+adh*.009,0,.999,waterFraction),urineFlow=baselineWaterFlow*(1-adjustedWaterFraction);
- const plasmaWaterVolume=filtration*1440/1000;
- return {gfr:filtration,plasmaConcentration:concentration,soluteReabsorption:soluteFraction*100,waterReabsorption:adjustedWaterFraction*100,adhEffect:adh*100,filteredLoad:+filteredLoad.toFixed(2),excretion:+excretion.toFixed(2),fractionalExcretion:+fractionalExcretion.toFixed(2),urineFlow:+urineFlow.toFixed(2),filteredWaterVolume:+plasmaWaterVolume.toFixed(1),note:"Simplified renal handling model. Filtered load equals GFR × plasma concentration; excretion is filtered load minus modelled tubular reabsorption. Water handling is an illustrative independent fraction with an ADH-associated adjustment. Real nephron physiology includes segment-specific transport, secretion, countercurrent multiplication, medullary gradients, hormonal interactions and autoregulation. This is not a kidney-function test or clinical estimate."};
+ const filtration=clamp(gfr,10,180,120),concentration=clamp(plasmaConcentration,0,500,100);
+ const soluteFraction=clamp(soluteReabsorption,0,100,99)/100;
+ const secretion=clamp(tubularSecretion,0,500,0);
+ const waterFraction=clamp(waterReabsorption,0,99.9,99)/100,adh=clamp(adhEffect,0,100,70)/100;
+ const filteredLoad=filtration*concentration/100;
+ const reabsorbedLoad=filteredLoad*soluteFraction;
+ const secretedLoad=secretion;
+ const excretion=Math.max(0,filteredLoad-reabsorbedLoad+secretedLoad);
+ const fractionalExcretion=filteredLoad>0?excretion/filteredLoad*100:0;
+ const filteredWaterVolume=filtration*1440/1000;
+ const adjustedWaterFraction=clamp(waterFraction+adh*.009,0,.999,waterFraction);
+ const urineFlow=filteredWaterVolume*(1-adjustedWaterFraction);
+ return Object.freeze({
+  gfr:filtration,plasmaConcentration:concentration,
+  soluteReabsorption:soluteFraction*100,tubularSecretion:secretion,
+  waterReabsorption:adjustedWaterFraction*100,adhEffect:adh*100,
+  filteredLoad:+filteredLoad.toFixed(2),reabsorbedLoad:+reabsorbedLoad.toFixed(2),
+  secretedLoad:+secretedLoad.toFixed(2),excretion:+excretion.toFixed(2),
+  fractionalExcretion:+fractionalExcretion.toFixed(2),
+  urineFlow:+urineFlow.toFixed(2),filteredWaterVolume:+filteredWaterVolume.toFixed(1),
+  note:"Illustrative renal handling model. Filtered load = GFR × plasma concentration; excretion = filtered load − reabsorbed load + secreted load. ADH adjusts a simplified water-reabsorption fraction. Real nephron handling is segment-specific and depends on transporters, electrochemical gradients, peritubular forces, medullary countercurrent mechanisms, hormones and autoregulation. Not a kidney-function test or clinical estimate."
+ });
 }
