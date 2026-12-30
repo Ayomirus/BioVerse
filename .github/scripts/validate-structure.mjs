@@ -28,7 +28,7 @@ for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "evolutionH
 if (!css.includes("@media(max-width:600px)") && !css.includes("@media (max-width: 600px)")) errors.push("Missing mobile CSS breakpoint at 600px.");
 if (!css.includes("touch-action")) errors.push("Missing touch interaction styling.");
 if (!html.includes("script.js?v=12.2.0")) errors.push("Main JavaScript asset cache version is stale.");
-if (!html.includes("styles.css?v=12.4.0")) errors.push("Main stylesheet cache version is stale.");
+if (!html.includes("styles.css?v=12.5.0")) errors.push("Main stylesheet cache version is stale.");
 const evolutionModule = fs.readFileSync(path.join(root, "evolution-lab.js"), "utf8");
 const physiologyModule = fs.readFileSync(path.join(root, "physiology-lab.js"), "utf8");
 const neuroscienceModule = fs.readFileSync(path.join(root, "neuroscience-lab.js"), "utf8");
