@@ -33,5 +33,7 @@ jobs:
           node --check plant-cell.js
           node --check cell-deep-dive.js
           node --check cell-cycle.js
+      - name: Test molecular process engine
+        run: node --experimental-default-type=module --test tests/molecular-processes.test.mjs
       - name: Validate website structure
         run: node .github/scripts/validate-structure.mjs
