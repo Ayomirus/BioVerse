@@ -116,11 +116,16 @@
           <div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 001</div>
           <h2>Step inside<br>the <span class="gradient-text">cell.</span></h2>
           <p>Explore a living cell in 3D. Rotate the model, zoom in, and select an organelle to discover how its structure supports life.</p>
-          <div class="lab-controls">
-            <button class="organelle-button active" data-organelle="nucleus"><span class="control-icon nucleus-icon"></span><span><b>Nucleus</b><small>Stores genetic information</small></span><span class="control-arrow">↗</span></button>
-            <button class="organelle-button" data-organelle="mitochondrion"><span class="control-icon mito-icon"></span><span><b>Mitochondrion</b><small>Releases usable energy</small></span><span class="control-arrow">↗</span></button>
-            <button class="organelle-button" data-organelle="membrane"><span class="control-icon membrane-icon"></span><span><b>Cell membrane</b><small>Controls what enters and leaves</small></span><span class="control-arrow">↗</span></button>
+          <div class="lab-controls" aria-label="Select a cell structure">
+            <button class="organelle-button active" data-organelle="nucleus" aria-pressed="true"><span class="control-icon nucleus-icon"></span><span><b>Nucleus</b><small>Stores genetic information</small></span><span class="control-arrow">↗</span></button>
+            <button class="organelle-button" data-organelle="mitochondrion" aria-pressed="false"><span class="control-icon mito-icon"></span><span><b>Mitochondria</b><small>Make most cellular ATP</small></span><span class="control-arrow">↗</span></button>
+            <button class="organelle-button" data-organelle="membrane" aria-pressed="false"><span class="control-icon membrane-icon"></span><span><b>Cell membrane</b><small>Selective boundary</small></span><span class="control-arrow">↗</span></button>
+            <button class="organelle-button" data-organelle="golgi" aria-pressed="false"><span class="control-icon golgi-icon"></span><span><b>Golgi apparatus</b><small>Sorts and ships cell products</small></span><span class="control-arrow">↗</span></button>
+            <button class="organelle-button" data-organelle="ribosome" aria-pressed="false"><span class="control-icon ribosome-icon"></span><span><b>Ribosomes</b><small>Build proteins</small></span><span class="control-arrow">↗</span></button>
+            <button class="organelle-button" data-organelle="er" aria-pressed="false"><span class="control-icon er-icon"></span><span><b>Endoplasmic reticulum</b><small>Builds and processes molecules</small></span><span class="control-arrow">↗</span></button>
+            <button class="organelle-button" data-organelle="lysosome" aria-pressed="false"><span class="control-icon lysosome-icon"></span><span><b>Lysosome</b><small>Recycles cell material</small></span><span class="control-arrow">↗</span></button>
           </div>
+          <p class="lab-note">Explore seven structures. The model is a simplified teaching illustration; organelle sizes and positions are not to scale.</p>
         </div>
         <div class="cell-stage">
           <div class="stage-top"><span>SPECIMEN / ANIMAL CELL</span><span class="live-indicator" id="modelStatus">● 3D MODEL LOADING</span></div>
