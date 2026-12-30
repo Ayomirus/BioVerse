@@ -21,10 +21,11 @@ export function createGeneticsLab(THREE, mount) {
   const key=new THREE.PointLight(0x55e8ed,70,16);key.position.set(3,4,5);scene.add(key);
   const fill=new THREE.PointLight(0xa67bff,55,14);fill.position.set(-4,-2,3);scene.add(fill);
   const root=new THREE.Group();scene.add(root);
+  const dnaModel=new THREE.Group();root.add(dnaModel);
   const mat=(color,emissive=0)=>new THREE.MeshStandardMaterial({color,roughness:.34,metalness:.05,emissive,emissiveIntensity:emissive?0.35:0});
   const blue=mat(0x55c9ed,0x0b4259),violet=mat(0xb28aff,0x3c1d6c),aMat=mat(0x5ee4c1,0x124d3e),tMat=mat(0xf3c36d,0x69451a),gMat=mat(0x78a8ff,0x203e79),cMat=mat(0xf18cbd,0x642344),rnaMat=mat(0xffc36f,0x75420e);
   const spheres=[];
-  function strand(points,material,r=.035){const curve=new THREE.CatmullRomCurve3(points);const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(40,points.length*3),r,8,false),material);root.add(mesh);return mesh;}
+  function strand(points,material,r=.035){const curve=new THREE.CatmullRomCurve3(points);const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(40,points.length*3),r,8,false),material);dnaModel.add(mesh);return mesh;}
   function bead(pos,material,r=.055){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);m.position.copy(pos);root.add(m);spheres.push(m);return m;}
   const basePairs=[];
   for(let i=0;i<=64;i++){
@@ -40,11 +41,11 @@ export function createGeneticsLab(THREE, mount) {
     const m=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,p1.distanceTo(p2),8),pair[0]);
     m.position.copy(p1).add(p2).multiplyScalar(.5);
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),p2.clone().sub(p1).normalize());
-    root.add(m);
+    dnaModel.add(m);
     bead(p1,pair[0],.055);bead(p2,pair[1],.055);
   });
   const haloMat=new THREE.MeshBasicMaterial({color:0x5bdce9,transparent:true,opacity:.12});
-  const halo=new THREE.Mesh(new THREE.TorusGeometry(1.25,.012,6,100),haloMat);halo.rotation.x=Math.PI/2;root.add(halo);
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(1.25,.012,6,100),haloMat);halo.rotation.x=Math.PI/2;dnaModel.add(halo);
   const replication=new THREE.Group();root.add(replication);
   const forkMat=mat(0xffd47a,0x704515);
   for(let i=0;i<9;i++){
@@ -80,7 +81,7 @@ export function createGeneticsLab(THREE, mount) {
   const buttons=[...document.querySelectorAll(".genetics-mode")];
   const title=document.querySelector("#geneticsModeTitle"),caption=document.querySelector("#geneticsCaption"),detail=document.querySelector("#geneticsDetail");
   const play=document.querySelector("#geneticsPlay");
-  function setMode(next){if(!modes[next])return;mode=next;buttons.forEach(b=>{const active=b.dataset.geneticsMode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});if(title)title.textContent=modes[mode].title;if(caption)caption.textContent=modes[mode].caption;if(detail)detail.textContent=modes[mode].show;replication.visible=mode==="replication";rna.visible=mode==="transcription";ribosome.visible=mode==="translation";peptide.visible=mode==="translation";chromosome.visible=mode==="chromosome";root.rotation.set(.08,.2,0);rotX=.08;rotY=.2;}
+  function setMode(next){if(!modes[next])return;mode=next;buttons.forEach(b=>{const active=b.dataset.geneticsMode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});if(title)title.textContent=modes[mode].title;if(caption)caption.textContent=modes[mode].caption;if(detail)detail.textContent=modes[mode].show;dnaModel.visible=mode!=="chromosome"&&mode!=="translation";replication.visible=mode==="replication";rna.visible=mode==="transcription";ribosome.visible=mode==="translation";peptide.visible=mode==="translation";chromosome.visible=mode==="chromosome";root.rotation.set(.08,.2,0);rotX=.08;rotY=.2;}
   buttons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.geneticsMode)));
   play?.addEventListener("click",()=>{playing=!playing;play.textContent=playing?"Ⅱ Pause animation":"▶ Play animation";play.setAttribute("aria-pressed",String(playing));});
   const canvas=renderer.domElement;
