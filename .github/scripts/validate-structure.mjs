@@ -55,6 +55,10 @@ if (!fs.existsSync(path.join(root, "physiology-engine.js"))) errors.push("Missin
 if (!evolutionModule.includes('from "./evolution-engine.js"')) errors.push("Evolution Lab is not connected to its simulation engine.");
 if (!fs.existsSync(path.join(root, "evolution-engine.js"))) errors.push("Missing Evolution simulation engine.");
 if (!html.includes("evolution-lab.js?v=4.1.0")) errors.push("Evolution lab cache version is stale.");
+if (!html.includes("evolution-coevolution-lab.js?v=4.7.0")) errors.push("Coevolution renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "evolution-coevolution-engine.js"))) errors.push("Missing coevolution engine.");
+if (!fs.existsSync(path.join(root, "evolution-coevolution-lab.js"))) errors.push("Missing coevolution renderer.");
+if (!fs.existsSync(path.join(root, "tests/evolution-coevolution.test.mjs"))) errors.push("Missing coevolution tests.");
 if (!html.includes("evolution-sequence-lab.js?v=4.6.0")) errors.push("Molecular evolution renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "evolution-sequence-lab.js"))) errors.push("Missing molecular evolution renderer.");
 if (!fs.existsSync(path.join(root, "evolution-sequence-engine.js"))) errors.push("Missing molecular evolution engine.");
