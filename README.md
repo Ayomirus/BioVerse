@@ -144,3 +144,15 @@ The Genetics Laboratory includes a deterministic DNA replication walkthrough plu
 The sequence engines are educational abstractions. They do not model full promoter/regulatory architecture, intron annotation, real molecular kinetics, all translation initiation/elongation factors, or every organism-specific pathway. A mutation's biological effect cannot be inferred from sequence alone without gene, transcript, organism and cellular context.
 
 Use the controls in the Genetics Laboratory to run each experiment. Sequence inputs are validated and the tools are designed to remain usable independently of WebGL availability.
+
+
+## BioVerse 3.3 — Cell Process Laboratory
+
+The Cell Lab adds two interactive, parameter-driven teaching experiments alongside the existing 3D cell and organelle inspection tools:
+
+- **Membrane transport:** compare simple diffusion, facilitated diffusion, osmosis and ATP-dependent active transport. Change inside/outside solute concentrations and ATP availability to inspect direction and a conceptual relative-flux result.
+- **Cellular respiration:** vary the number of glucose molecules and oxygen availability. Follow glycolysis, pyruvate oxidation, the citric acid cycle and oxidative phosphorylation, or the no-oxygen human-cell example of lactate fermentation.
+
+The transport experiment is a conceptual model, not a measured kinetic simulation: it does not model specific transporter structures, membrane voltage, ion stoichiometry or detailed saturation curves. Osmosis is described in terms of water movement toward the higher solute concentration. The respiration experiment uses an approximate 30–32 ATP per glucose for typical eukaryotic aerobic respiration; actual yields vary with cell type and metabolic conditions. In the human-cell no-oxygen branch, fermentation regenerates NAD⁺ and does not add ATP beyond glycolysis.
+
+These experiments are implemented in the standalone cell-processes.js module and do not replace or modify the existing 3D cell, organelle models or Genetics Lab.
