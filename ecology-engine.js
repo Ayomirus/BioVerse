@@ -30,3 +30,22 @@ export function simulateTrophicFlow({producerEnergy=10000,herbivoreEfficiency=10
  for(let i=0;i<n;i++){const uptake=available*(.18);const returnFlow=uptake*de;cycle.push({step:i+1,available:Number(available.toFixed(1)),uptake:Number(uptake.toFixed(1)),returned:Number(returnFlow.toFixed(1))});available=available-uptake+returnFlow;}
  return {producerEnergy:input,herbivoreEfficiency:he*100,carnivoreEfficiency:ce*100,decompositionEfficiency:de*100,steps:n,levels,energyTransferredToHerbivores:Number(herbivore.toFixed(1)),energyTransferredToCarnivores:Number(carnivore.toFixed(1)),organicMatterAvailable:Number(organicRemainder.toFixed(1)),nutrientsReturnedToAvailablePool:Number(recycled.toFixed(1)),organicMatterNotRecycled:Number(unrecycled.toFixed(1)),cycle,tenPercentContext:"The often-taught ~10% transfer is a rough ecological generalisation, not a fixed law. Actual trophic transfer efficiency varies widely among ecosystems, organisms and food-web pathways.",note:"Energy flows through ecosystems and is ultimately dissipated as heat; decomposers recycle matter and nutrients, not energy. This static teaching budget does not model a real ecosystem, species, nutrient limitation, food-web complexity, respiration pathways or measured field efficiencies."};
 }
+
+/** BioVerse Ecology 2.1 — four-level trophic cascade teaching model. */
+export function simulateTrophicCascade({initialProducers=100,initialHerbivores=30,initialMesopredators=8,initialApexPredators=3,resourceCapacity=180,apexHarvest=0,steps=600}={}){
+ const clamp=(v,a,b,d=a)=>Math.max(a,Math.min(b,Number.isFinite(Number(v))?Number(v):d));
+ const P=clamp(initialProducers,5,300,100),H=clamp(initialHerbivores,0,120,30),M=clamp(initialMesopredators,0,60,8),A=clamp(initialApexPredators,0,40,3),K=clamp(resourceCapacity,40,400,180),harvest=clamp(apexHarvest,0,100)/100,n=Math.round(clamp(steps,100,1200,600));
+ let p=P,h=H,m=M,a=A;const dt=.02,series=[{step:0,producers:p,herbivores:h,mesopredators:m,apexPredators:a}];
+ const min={p,h,m,a},max={p,h,m,a};
+ for(let i=1;i<=n;i++){
+  const plantIntake=.012*p*h/(1+.01*p),herbivoreIntake=.018*h*m/(1+.02*h),mesoIntake=.014*m*a/(1+.02*m);
+  const dp=.8*p*(1-p/K)-plantIntake;
+  const dh=.35*plantIntake-herbivoreIntake-.12*h;
+  const dm=.28*herbivoreIntake-mesoIntake-.10*m;
+  const da=.22*mesoIntake-(.08+.35*harvest)*a;
+  p=clamp(p+dt*dp,0,100000,0);h=clamp(h+dt*dh,0,100000,0);m=clamp(m+dt*dm,0,100000,0);a=clamp(a+dt*da,0,100000,0);
+  min.p=Math.min(min.p,p);min.h=Math.min(min.h,h);min.m=Math.min(min.m,m);min.a=Math.min(min.a,a);max.p=Math.max(max.p,p);max.h=Math.max(max.h,h);max.m=Math.max(max.m,m);max.a=Math.max(max.a,a);
+  if(i%(n/24)===0)series.push({step:i,producers:+p.toFixed(2),herbivores:+h.toFixed(2),mesopredators:+m.toFixed(2),apexPredators:+a.toFixed(2)});
+ }
+ return {initial:{producers:P,herbivores:H,mesopredators:M,apexPredators:A},resourceCapacity:K,apexHarvest:harvest*100,final:{producers:+p.toFixed(2),herbivores:+h.toFixed(2),mesopredators:+m.toFixed(2),apexPredators:+a.toFixed(2)},ranges:{producers:[+min.p.toFixed(2),+max.p.toFixed(2)],herbivores:[+min.h.toFixed(2),+max.h.toFixed(2)],mesopredators:[+min.m.toFixed(2),+max.m.toFixed(2)],apexPredators:[+min.a.toFixed(2),+max.a.toFixed(2)]},series,note:"Four-level deterministic teaching model: logistic producer growth, consumer intake, trophic conversion and mortality. Apex harvest is an added mortality pressure. The model omits spatial structure, seasonality, omnivory, alternative prey, disease, nutrient feedback and species-specific parameters; it is not calibrated to a real ecosystem or a management forecast."};
+}
