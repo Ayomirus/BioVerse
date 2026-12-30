@@ -37,7 +37,7 @@ if (!evolutionModule.includes('from "./evolution-engine.js"')) errors.push("Evol
 if (!fs.existsSync(path.join(root, "evolution-engine.js"))) errors.push("Missing Evolution simulation engine.");
 if (!html.includes("evolution-lab.js?v=4.1.0")) errors.push("Evolution lab cache version is stale.");
 if (!html.includes("neuroscience-lab.js?v=5.1.0")) errors.push("Neuroscience renderer cache version is stale.");
-if (!html.includes("physiology-lab.js?v=6.1.0")) errors.push("Physiology renderer cache version is stale.");
+if (!html.includes("physiology-lab.js?v=6.2.0")) errors.push("Physiology renderer cache version is stale.");
 if (!html.includes("cosmos-explorer.js?v=7.1.0")) errors.push("Cosmos renderer cache version is stale.");
 
 if (errors.length) {
