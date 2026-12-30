@@ -441,6 +441,21 @@
               <div class="cell-experiment-result"><b>What does this mean?</b><p id="evoIsolationInsight">Adjust the barriers to explore how reproductive compatibility changes potential gene flow.</p></div>
               <small class="cell-model-note">Each slider is an illustrative conditional pass-through fraction; the engine multiplies them as sequential gates. This is not a biological speciation test, measured mating probability, or prediction for any real species.</small>
             </article>
+            <article class="evolution-advanced-card evolution-sequence-card">
+              <span class="molecular-kicker">EXPERIMENT 007 · MOLECULAR EVOLUTION</span><h3>Watch DNA sequences diverge</h3><p>Generate two descendant DNA sequences from a shared ancestor. Adjust substitution rate and elapsed time, then compare observed differences with a Jukes–Cantor corrected distance.</p>
+              <div class="evolution-advanced-controls">
+                <div class="cell-range-row"><label for="evoSeqSites">Sequence length <output id="evoSeqSitesValue">1,000</output> sites</label><input id="evoSeqSites" type="range" min="100" max="5000" step="100" value="1000"></div>
+                <div class="cell-range-row"><label for="evoSeqRate">Substitution rate <output id="evoSeqRateValue">1.00</output> × 10⁻³/site/time</label><input id="evoSeqRate" type="range" min="0" max="20" value="1"></div>
+                <div class="cell-range-row"><label for="evoSeqTime">Elapsed time <output id="evoSeqTimeValue">10.0</output> arbitrary units</label><input id="evoSeqTime" type="range" min="0" max="100" step="1" value="10"></div>
+                <div class="cell-range-row"><label for="evoSeqSeed">Random seed <output id="evoSeqSeedValue">42</output></label><input id="evoSeqSeed" type="range" min="1" max="999" value="42"></div>
+              </div>
+              <div class="evolution-divergence-readouts"><div><span>OBSERVED DIFFERENCES</span><b id="evoSeqObserved">—</b></div><div><span>JC69 CORRECTED DISTANCE</span><b id="evoSeqCorrected">—</b></div></div>
+              <p class="cell-model-note" id="evoSeqCounts">—</p>
+              <div class="evolution-sequence-display"><div><span>SHARED ANCESTRAL SAMPLE</span><code id="evoSeqAncestor"></code></div><div><span>DESCENDANT A</span><code id="evoSeqOne"></code></div><div><span>DESCENDANT B</span><code id="evoSeqTwo"></code></div></div>
+              <div class="evolution-sequence-chart"><b>EXPECTED DIFFERENCE THROUGH TIME</b><svg id="evoSeqChart" viewBox="0 0 520 120" role="img" aria-label="Bars showing expected sequence divergence as time increases"><path d="M8 112 H512" class="evolution-history-grid"/></svg></div>
+              <div class="cell-experiment-result"><b>Why correct for multiple substitutions?</b><p id="evoSeqInsight">Observed sequence differences can underestimate historical substitutions when the same site changes more than once.</p></div>
+              <small class="cell-model-note">JC69 is a deliberately simple nucleotide-substitution model: equal base frequencies, equal rates among all substitutions, independent sites and a constant rate. This is simulated teaching data, not a real sequence alignment or a species divergence-time estimate. At saturation, corrected distance is not estimable.</small>
+            </article>
           <p class="evolution-model-note">The original natural-selection and drift experiment remains available above. The added experiments are separate teaching models; none captures the full complexity of real evolutionary histories.</p>
         </div>
       </div>
@@ -814,5 +829,6 @@
   <script type="module" src="ecology-trophic-lab.js?v=2.0.0"></script>
   <script type="module" src="evolution-cladistics-lab.js?v=4.4.0"></script>
   <script type="module" src="evolution-isolation-lab.js?v=4.5.0"></script>
+  <script type="module" src="evolution-sequence-lab.js?v=4.6.0"></script>
 </body>
 </html>
