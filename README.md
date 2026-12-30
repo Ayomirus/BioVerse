@@ -99,3 +99,11 @@ The 2.3 prototype adds a separate, procedural Three.js mitochondrion model in `m
 The prototype includes layered outer and inner membrane representations, an intermembrane-space layer, matrix volume, folded cristae, illustrative ATP-synthase complexes, sparse outer-membrane channel markers and a mitochondrial-DNA nucleoid feature. The ATP-process animation pulses cristae activity and rotates the ATP-synthase teaching models instead of sending decorative particles around the cell.
 
 These structures are educational, procedural representations and are not atomic-resolution molecular models. The model is isolated in its own module so later GLB assets or improved geometry can replace it without rewriting the existing Cell Lab.
+
+## BioVerse 2.4 — Detailed organelle inspection
+
+The 2.4 development update extends focused inspection beyond the mitochondrion. Selecting the nucleus, plasma membrane, Golgi apparatus, endoplasmic reticulum, ribosome or lysosome reveals a dedicated procedural 3D teaching model with representative structural features. Selecting another organelle or using Whole Cell returns to the overview-scale cell.
+
+These models are educational schematics built from Three.js geometry. They are not atomic-resolution reconstructions, and dimensions are not to scale. The mitochondrial prototype remains available as a separate, more extensively layered model. Biological process animations remain explanatory visualizations rather than molecular simulations.
+
+Android/WebGL runtime testing is still required before this branch can be considered release-ready.
