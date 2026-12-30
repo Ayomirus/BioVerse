@@ -412,3 +412,11 @@
 .neuro-plasticity-meter i{height:7px;border-radius:8px;background:#1b3041;overflow:hidden}.neuro-plasticity-meter em{display:block;height:100%;width:50%;background:linear-gradient(90deg,#6bc9e6,#8d83ef);transition:width .2s}
 .neuro-refractory{margin-top:12px;padding:12px;border-left:2px solid #a88cff;background:rgba(123,94,177,.09)}.neuro-refractory b{font-size:11px;color:#d2baff}.neuro-refractory p{font-size:10px;line-height:1.5;color:#a9bbca;margin:5px 0 0}
 @media(max-width:760px){.neuroscience-advanced-grid{grid-template-columns:1fr}.neuro-select-row{grid-template-columns:1fr}.neuroscience-advanced-grid .neuroscience-experiment-card{padding:16px}}
+
+/* BioVerse 5.4 — receptor, sensory and neural-circuit experiments */
+.neuro-circuit{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:18px 0;padding:12px 8px;background:#0a1422;border:1px solid var(--line);border-radius:8px}
+.neuro-circuit>div{display:grid;gap:5px;min-width:0;text-align:center;flex:1}
+.neuro-circuit b{font-size:9px;letter-spacing:.5px;color:#72899c;padding:9px 3px;border:1px solid #34475b;border-radius:5px}
+.neuro-circuit b.active{color:#77e4ca;border-color:#54c9ad;background:rgba(84,201,173,.12);box-shadow:0 0 14px rgba(84,201,173,.12)}
+.neuro-circuit span{font-size:8px;color:#9eb1c0}.neuro-circuit>i{font-style:normal;color:#62798d;font-size:13px}
+@media(max-width:420px){.neuro-circuit{gap:2px;padding:9px 4px}.neuro-circuit b{font-size:7px}.neuro-circuit span{font-size:7px}}
