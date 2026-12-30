@@ -517,3 +517,6 @@
 
 /* Ecology 2.2 — competition and mutualism */
 .eco-interactions-card{margin-top:18px}.eco-interactions-card #ecoInteractChart{width:100%;height:auto}.eco-interactions-card #ecoInteractChart polyline{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.eco-interact-a{stroke:#65d9a6}.eco-interact-b{stroke:#d6a1ff}.eco-interact-key-a,.eco-interact-key-b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.eco-interact-key-a{background:#65d9a6}.eco-interact-key-b{background:#d6a1ff}
+
+/* Ecology 2.2 — species interaction trajectories */
+.eco-interactions-card #ecoInteractChart{display:block;width:100%;height:auto;min-height:150px;margin:12px 0}.eco-interactions-card #ecoInteractChart polyline{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.eco-interact-a{stroke:#65d9a6}.eco-interact-b{stroke:#e6a56f}
