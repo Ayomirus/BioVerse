@@ -144,7 +144,7 @@ window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);resize.disco
   report("● STARTING GENETICS ENGINE");
   let geneticsLabInstance=null;
   try{
-    const {createReplicationSimulation}=await import("./replication-engine.js?v=3.1.5");
+    const {createReplicationSimulation}=await import("./replication-engine.js?v=3.2.0");
 function bindReplicationSimulator(){
     const input=document.querySelector("#replicationSequence");
     const start=document.querySelector("#replicationStart");
@@ -194,7 +194,7 @@ function bindReplicationSimulator(){
   }
     bindReplicationSimulator();
     const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-    const {createGeneticsLab}=await import("./genetics-lab.js?v=3.1.5");
+    const {createGeneticsLab}=await import("./genetics-lab.js?v=3.2.0");
     let attempts=0;
     const start=()=>{
       if(!mount.isConnected)return;
