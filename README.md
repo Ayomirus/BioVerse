@@ -358,3 +358,10 @@ The deterministic model combines logistic producer growth, simplified consumer i
 The Evolution Lab adds a reciprocal-trait experiment for prey defence and predator offence. Learners can set initial trait values, selection strength and a simplified trait cost, then inspect how the two traits respond through time. An encounter-success index is included as an illustrative readout, not a measured predation probability.
 
 This is a schematic teaching model with deliberately simplified selection gradients. It is not a population-genetic or ecological prediction and is not calibrated to any real predator–prey pair. Real coevolution can involve many traits, genetic constraints, trade-offs, spatial structure, alternative prey and environmental change; reciprocal escalation is not inevitable.
+
+
+## Ecology 2.2 — Competition and mutualism
+
+The Ecology Lab now includes a two-species interaction experiment. Learners can change the starting abundance of each species, intrinsic growth setting and a symmetric interaction coefficient. Positive values represent competition; negative values represent reciprocal facilitation. Population trajectories and final abundances update as the controls change.
+
+The model is a simplified Lotka–Volterra-style interaction system with logistic self-limitation. It omits asymmetric effects, explicit resource identities, spatial structure, environmental variation and species-specific calibration. Mutualisms in nature can be conditional, asymmetric or costly; the model is not a field prediction.
