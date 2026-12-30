@@ -144,7 +144,7 @@ window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);resize.disco
   report("● STARTING GENETICS ENGINE");
   let geneticsLabInstance=null;
   try{
-    const {createReplicationSimulation}=await import("./replication-engine.js?v=12.1.0");
+    const {createReplicationSimulation}=await import("./replication-engine.js?v=12.2.0");
 function bindReplicationSimulator(){
     const input=document.querySelector("#replicationSequence");
     const start=document.querySelector("#replicationStart");
@@ -194,8 +194,24 @@ function bindReplicationSimulator(){
   }
     bindReplicationSimulator();
     report("● LOADING THREE.JS RENDERER");
-    const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-    const {createGeneticsLab}=await import("./genetics-lab.js?v=12.1.0");
+    let THREE=null;
+    const rendererSources=[
+      "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "https://unpkg.com/three@0.170.0/build/three.module.js"
+    ];
+    let rendererLoadError=null;
+    for(const source of rendererSources){
+      try{
+        report("● CONNECTING TO 3D ENGINE");
+        THREE=await import(source);
+        break;
+      }catch(error){
+        rendererLoadError=error;
+        console.warn("BioVerse: Three.js source unavailable:",source,error);
+      }
+    }
+    if(!THREE)throw new Error("Both 3D engine sources failed. Check the connection and reload. "+(rendererLoadError?.message||""));
+    const {createGeneticsLab}=await import("./genetics-lab.js?v=12.2.0");
     let attempts=0;
     const start=()=>{
       if(!mount.isConnected)return;
@@ -214,7 +230,7 @@ function bindReplicationSimulator(){
 
 (async()=>{
  try{
-  const {transcribeCodingDNA,translateRNA,compareMutation}=await import("./molecular-processes.js?v=12.1.0");
+  const {transcribeCodingDNA,translateRNA,compareMutation}=await import("./molecular-processes.js?v=12.2.0");
   const $=s=>document.querySelector(s);
   const transcriptionInput=$("#transcriptionDNA"),transcribe=$("#runTranscription"),rnaOut=$("#transcriptionRNA"),transDetail=$("#transcriptionDetail");
   const transcriptionPrevious=$("#transcriptionPrevious"),transcriptionNext=$("#transcriptionNext"),transcriptionComplete=$("#transcriptionComplete"),transcriptionReset=$("#transcriptionReset"),transcriptionStage=$("#transcriptionStage");
