@@ -443,3 +443,8 @@
 #axonSignal{transition:color .2s,border-color .2s,background .2s}
 #axonSignal.active{color:#77e4ca;border-color:#54c9ad;background:rgba(84,201,173,.12);box-shadow:0 0 14px rgba(84,201,173,.12)}
 #axonThresholdBar{transition:width .18s ease}
+
+/* BioVerse 5.8 — postsynaptic integration */
+#integrationThreshold{transition:color .2s,border-color .2s,background .2s}
+#integrationThreshold.active{color:#77e4ca;border-color:#54c9ad;background:rgba(84,201,173,.12)}
+#integrationVoltageBar{transition:width .18s ease}
