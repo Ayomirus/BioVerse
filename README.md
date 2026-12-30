@@ -402,3 +402,14 @@ The 6.4 update also removes a duplicate Ecology script include and improves the 
 A new acid–base experiment lets learners adjust sodium, chloride, bicarbonate and arterial carbon dioxide. It calculates pH with the Henderson–Hasselbalch relationship, calculates the anion gap, classifies a simplified primary acidifying/alkalinising pattern and compares selected values with expected compensation rules. Acute versus chronic settings alter the illustrative renal compensation estimate for respiratory disorders.
 
 The compensation rules are teaching approximations, not a substitute for clinical interpretation. The anion gap is not albumin-corrected, laboratory reference intervals vary, and the classifier does not replace assessment of patient context, oxygenation, lactate, renal function or other causes of mixed disorders. This is not a diagnostic or treatment tool.
+
+
+## BioVerse 7.0 — cardiovascular and respiratory physiology
+
+Two linked experiments extend the Physiology Lab.
+
+**Cardiac mechanics and haemodynamics:** vary heart rate, end-diastolic volume (preload), contractility, afterload, systemic vascular resistance and arterial compliance. The model calculates end-systolic volume, stroke volume, ejection fraction, cardiac output, estimated systolic/diastolic pressure, mean arterial pressure, pulse pressure and cardiac-cycle timing.
+
+**Pulmonary gas exchange and oxygen delivery:** vary tidal volume, respiratory rate, dead-space volume, inspired oxygen fraction, A–a gradient, haemoglobin, pH and temperature. The model estimates alveolar ventilation, PaCO₂, alveolar and arterial oxygen, haemoglobin saturation, P50, arterial oxygen content and whole-body oxygen delivery. Cardiac output is linked live from the cardiac experiment, so changing pump performance changes oxygen delivery in the pulmonary experiment.
+
+The models expose their assumptions in the interface and are deterministic teaching abstractions, not validated patient simulators. They simplify ventricular pressure–volume behaviour, vascular compliance, regional ventilation–perfusion matching, shunt, diffusion, haemoglobin affinity and feedback control. Outputs must not be used for diagnosis, treatment, oxygen prescription or individual health decisions.
