@@ -147,3 +147,17 @@ export function simulateExcitationContraction({muscleImpulse=true,calciumRelease
  const relaxationPossible=atp>=10;
  return {muscleImpulse:impulse,calciumRelease:ca,atpAvailability:atp,blocker:block,cytosolicCalciumIndex:Number(cytosolicCa.toFixed(1)),troponinActivationPercent:Number((troponinActivation*100).toFixed(1)),crossBridgeCapacityPercent:Number((crossBridgeCapacity*100).toFixed(1)),forcePercent:force,contraction:force>=10,relaxationPossible,interpretation:!impulse?"Without a muscle action potential, the model does not trigger sarcoplasmic-reticulum Ca²⁺ release.":force<10?"Calcium-dependent activation is too low to produce appreciable modelled force.":"Ca²⁺ binds troponin, shifts tropomyosin and permits actin–myosin cross-bridge cycling; ATP supports cross-bridge cycling and Ca²⁺ reuptake.",note:"Simplified skeletal-muscle excitation–contraction coupling. Real force depends on sarcomere length, calcium transients, myosin kinetics, motor-unit activity, fibre type and metabolic state. ATP is required for cross-bridge cycling and relaxation; this is not a quantitative muscle model."};
 }
+
+
+/** Axonal excitability and propagation teaching model; not a Hodgkin–Huxley simulation. */
+export function simulateAxonExcitability({stimulus=70,intervalMs=10,myelinated=true,diameter=1,lengthCm=10}={}) {
+ const clamp=(v,min,max,fallback=min)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):fallback));
+ const input=clamp(stimulus,0,100),interval=clamp(intervalMs,0,50),diam=clamp(diameter,.1,10,1),length=clamp(lengthCm,1,100,10);
+ const absolute=interval<1,relative=!absolute&&interval<4;
+ const threshold=absolute?100:relative?Math.min(100,55+(4-interval)*11.25):55;
+ const fired=!absolute&&input>=threshold;
+ const velocity=(myelinated?55:1.2)*Math.sqrt(diam);
+ const travelTimeMs=length/100/velocity*1000;
+ const nodes=myelinated?Math.max(2,Math.round(length/1.2)):0;
+ return {stimulus:input,intervalMs:interval,myelinated:Boolean(myelinated),diameter:diam,lengthCm:length,threshold,absoluteRefractory:absolute,relativeRefractory:relative,actionPotential:fired,amplitudeMv:fired?100:0,conductionVelocityMs:Number(velocity.toFixed(2)),travelTimeMs:Number(travelTimeMs.toFixed(2)),conductionMode:myelinated?"Saltatory conduction: regeneration at nodes of Ranvier":"Continuous conduction: neighbouring membrane regions regenerate the signal",nodesOfRanvier:nodes,interpretation:absolute?"Absolute refractory period: Na⁺ channels in the recently active segment have not recovered from inactivation, so a second action potential cannot be initiated there.":relative?"Relative refractory period: some Na⁺ channels have recovered, but elevated K⁺ conductance means a stronger stimulus is needed.":fired?"Threshold is reached. The action potential is all-or-none; its amplitude is not graded by stimulus strength once threshold is crossed.":"The stimulus remains below threshold, so this segment does not generate an action potential.",note:"Teaching estimate only. Refractory windows, threshold shift, axon diameter and conduction speeds are illustrative. This is not a Hodgkin–Huxley ionic-current model or a calibrated cable simulation; actual conduction depends on geometry, temperature and membrane/channel properties."};
+}
