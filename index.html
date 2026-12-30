@@ -662,12 +662,13 @@
             <div class="phys-control"><label for="renalGFR">Glomerular filtration rate <output id="renalGFRValue">120 mL/min</output></label><input id="renalGFR" type="range" min="10" max="180" value="120"><small>Illustrative filtration rate</small></div>
             <div class="phys-control"><label for="renalPlasma">Plasma solute concentration <output id="renalPlasmaValue">100 mg/dL</output></label><input id="renalPlasma" type="range" min="0" max="500" value="100"><small>Example freely filtered solute</small></div>
             <div class="phys-control"><label for="renalSolute">Tubular solute reabsorption <output id="renalSoluteValue">99.0%</output></label><input id="renalSolute" type="range" min="0" max="100" step="0.5" value="99"><small>Fraction reclaimed from filtrate</small></div>
+            <div class="phys-control"><label for="renalSecretion">Tubular solute secretion <output id="renalSecretionValue">0.0 mg/min</output></label><input id="renalSecretion" type="range" min="0" max="100" step="0.5" value="0"><small>Additional solute transferred from blood into tubular fluid</small></div>
             <div class="phys-control"><label for="renalWater">Baseline water reabsorption <output id="renalWaterValue">99.0%</output></label><input id="renalWater" type="range" min="90" max="99.9" step=".1" value="99"><small>Before the modelled ADH adjustment</small></div>
             <div class="phys-control"><label for="renalADH">ADH effect <output id="renalADHValue">70%</output></label><input id="renalADH" type="range" min="0" max="100" value="70"><small>Collecting-duct water permeability effect</small></div>
           </div>
           <div class="physiology-output-grid renal-output-grid">
-            <div class="phys-output-group"><span>GLOMERULAR FILTRATION</span><div class="phys-output"><small>Filtered solute load</small><b id="renalFilteredLoad">—</b></div><div class="phys-output"><small>Filtered water volume</small><b id="renalFilteredWater">—</b></div></div>
-            <div class="phys-output-group"><span>TUBULAR HANDLING</span><div class="phys-output"><small>Solute excretion</small><b id="renalExcretion">—</b></div><div class="phys-output"><small>Fractional excretion</small><b id="renalFractional">—</b></div></div>
+            <div class="phys-output-group"><span>GLOMERULAR FILTRATION</span><div class="phys-output"><small>Filtered solute load</small><b id="renalFilteredLoad">—</b></div><div class="phys-output"><small>Filtered water volume</small><b id="renalFilteredWater">—</b></div><div class="phys-output"><small>Reabsorbed solute</small><b id="renalReabsorbed">—</b></div></div>
+            <div class="phys-output-group"><span>TUBULAR HANDLING</span><div class="phys-output"><small>Solute excretion</small><b id="renalExcretion">—</b></div><div class="phys-output"><small>Fractional excretion</small><b id="renalFractional">—</b></div><div class="phys-output"><small>Secreted solute</small><b id="renalSecreted">—</b></div></div>
             <div class="phys-output-group"><span>WATER BALANCE</span><div class="phys-output"><small>Modelled urine volume</small><b id="renalUrine">—</b></div><div class="phys-output"><small>Water reabsorption</small><b id="renalWaterBarLabel">ADH-adjusted</b></div></div>
           </div>
           <div class="phys-homeostasis renal-bars"><div><span>SOLUTE REABSORPTION</span><b id="renalReabsorbBarLabel"> </b></div><div class="phys-homeostasis-track"><i id="renalReabsorbBar"></i></div><div><span>WATER REABSORPTION</span></div><div class="phys-homeostasis-track"><i id="renalWaterBar"></i></div><div><span>FRACTIONAL EXCRETION</span></div><div class="phys-homeostasis-track"><i id="renalExcretionBar"></i></div><p id="renalInsight">The nephron filters plasma, then selectively reabsorbs water and solutes.</p></div>
@@ -907,8 +908,7 @@
   <script type="module" src="evolution-coevolution-lab.js?v=4.7.0"></script>
   <script type="module" src="ecology-cascade-lab.js?v=2.1.0"></script>
   <script type="module" src="ecology-interactions-lab.js?v=2.2.0"></script>
-  <script type="module" src="ecology-interactions-lab.js?v=2.2.0"></script>
   <script type="module" src="microbiology-biofilm-lab.js?v=4.0.0"></script>
-  <script type="module" src="physiology-renal-lab.js?v=6.3.0"></script>
+  <script type="module" src="physiology-renal-lab.js?v=6.4.0"></script>
 </body>
 </html>
