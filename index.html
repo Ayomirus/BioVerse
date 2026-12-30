@@ -482,6 +482,30 @@
             <div class="cell-experiment-result" aria-live="polite"><b id="motorRecruitmentResult">2 of 3 motor-unit groups recruited</b><p id="motorRecruitmentDetail">Increase neural drive to recruit additional motor units.</p></div>
             <small class="cell-model-note">This is a three-group teaching abstraction of the size principle, not a measured force curve or electromyogram. Real motor control also changes motor-neuron firing rates.</small>
           </article>
+
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 013 · NEUROMUSCULAR JUNCTION</span><h3>Transmit a motor signal to muscle</h3>
+            <p>Explore how a motor-neuron impulse, presynaptic calcium entry and acetylcholine receptor availability determine whether the muscle end plate reaches threshold.</p>
+            <div class="cell-range-row"><label for="nmjNerve">Motor-nerve impulse <output id="nmjNerveValue">80%</output></label><input id="nmjNerve" type="range" min="0" max="100" value="80"></div>
+            <div class="cell-range-row"><label for="nmjCalcium">Presynaptic Ca²⁺ entry <output id="nmjCalciumValue">75%</output></label><input id="nmjCalcium" type="range" min="0" max="100" value="75"></div>
+            <div class="cell-range-row"><label for="nmjBlock">Nicotinic receptor blockade <output id="nmjBlockValue">0%</output></label><input id="nmjBlock" type="range" min="0" max="100" value="0"></div>
+            <div class="cell-range-row"><label for="nmjAche">ACh breakdown influence <output id="nmjAcheValue">65%</output></label><input id="nmjAche" type="range" min="0" max="100" value="65"></div>
+            <div class="neuro-reflex-path" aria-label="Motor axon to acetylcholine to nicotinic receptor to muscle membrane"><b id="nmjAxon">MOTOR AXON</b><i>→</i><b id="nmjACh">ACh RELEASE</b><i>→</i><b id="nmjReceptor">nAChR</b><i>→</i><b id="nmjEndplate">END PLATE</b></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="nmjResult">End-plate response</b><p id="nmjDetail">Adjust transmission conditions to explore neuromuscular signalling.</p></div>
+            <small class="cell-model-note">At the skeletal neuromuscular junction, ACh activates nicotinic receptors; acetylcholinesterase hydrolyses ACh in the synaptic cleft. Controls are teaching indices, not pharmacological doses.</small>
+          </article>
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 014 · EXCITATION–CONTRACTION</span><h3>From calcium to muscle force</h3>
+            <p>Follow a muscle action potential to sarcoplasmic-reticulum calcium release, troponin activation and actin–myosin cross-bridge cycling.</p>
+            <label class="cell-check"><input id="ecMuscleImpulse" type="checkbox" checked> Muscle action potential arrives</label>
+            <div class="cell-range-row"><label for="ecCalcium">Ca²⁺ release index <output id="ecCalciumValue">70%</output></label><input id="ecCalcium" type="range" min="0" max="100" value="70"></div>
+            <div class="cell-range-row"><label for="ecATP">ATP availability <output id="ecATPValue">80%</output></label><input id="ecATP" type="range" min="0" max="100" value="80"></div>
+            <div class="cell-range-row"><label for="ecBlock">Calcium-release inhibition <output id="ecBlockValue">0%</output></label><input id="ecBlock" type="range" min="0" max="100" value="0"></div>
+            <div class="neuro-motor-units"><div><b id="ecCalmodulin">Ca²⁺</b><span>Sarcoplasmic Ca²⁺</span></div><div><b id="ecTroponin">TROPONIN</b><span>Regulatory binding</span></div><div><b id="ecCrossbridge">CROSS-BRIDGE</b><span>Actin–myosin cycling</span></div></div>
+            <div class="neuro-plasticity-meter"><span>ILLUSTRATIVE MUSCLE FORCE</span><b id="ecForce">55%</b><i><em id="ecForceBar" style="width:55%"></em></i></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="ecResult">Contraction response</b><p id="ecDetail">Adjust calcium and ATP to explore excitation–contraction coupling.</p></div>
+            <small class="cell-model-note">ATP supports myosin cross-bridge cycling and active Ca²⁺ reuptake during relaxation. Force is a conceptual index, not a measured physiological value.</small>
+          </article>
         </div>
       </div>
     </section>
@@ -565,7 +589,7 @@
   <script src="script.js?v=12.2.0"></script>
   <script src="cell-processes.js?v=3.3.0"></script>
   <script type="module" src="evolution-lab.js?v=4.1.0"></script>
-  <script type="module" src="neuroscience-lab.js?v=5.5.0"></script>
+  <script type="module" src="neuroscience-lab.js?v=5.6.0"></script>
   <script type="module" src="physiology-lab.js?v=6.2.0"></script>
   <script type="module" src="cosmos-explorer.js?v=7.1.0"></script>
   <script type="module" src="learning-pathways.js?v=8.0.0"></script>
