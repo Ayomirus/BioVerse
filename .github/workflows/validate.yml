@@ -22,3 +22,4 @@ jobs:
           node --check mitochondrion.js
           node --check organelle-models.js
           node --check genetics-lab.js
+          node --check cell-processes.js
