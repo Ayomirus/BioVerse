@@ -1,5 +1,5 @@
 /* BioVerse 5.3 — interactive neuron, action potential and synapse models */
-import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynapse, describeTransmitter, calculateSummation, simulatePlasticity, estimateConduction, getRefractoryState } from "./neuroscience-engine.js";
+import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynapse, describeTransmitter, calculateSummation, simulatePlasticity, estimateConduction, getRefractoryState, modelTransmitterClearance } from "./neuroscience-engine.js";
 (async () => {
   "use strict";
   const $=selector=>document.querySelector(selector);
@@ -114,6 +114,10 @@ import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynap
   $("#neuroAxonDiameter")?.addEventListener("input",updateConduction);$("#neuroMyelinated")?.addEventListener("change",updateConduction);updateConduction();
   const updateRefractory=()=>{const r=getRefractoryState(phase);$("#neuroRefractoryState").textContent=r.state;$("#neuroRefractoryDetail").textContent=r.explanation;};
   ["#actionPotentialNext","#actionPotentialPrevious","#actionPotentialReset"].forEach(id=>$(id)?.addEventListener("click",updateRefractory));updateRefractory();
+
+
+  const updateClearance=()=>{const reuptake=Number($("#neuroReuptake").value),breakdown=Number($("#neuroBreakdown").value),diffusion=Number($("#neuroDiffusion").value);const r=modelTransmitterClearance({released:10,reuptake,enzymaticBreakdown:breakdown,diffusion});$("#neuroReuptakeValue").textContent=r.reuptake+"%";$("#neuroBreakdownValue").textContent=r.enzymaticBreakdown+"%";$("#neuroDiffusionValue").textContent=r.diffusion+"%";$("#neuroRemaining").textContent=r.remaining.toFixed(1)+" / 10 units";$("#neuroRemainingBar").style.width=(r.remaining*10)+"%";$("#neuroClearanceSummary").textContent=r.clearancePercent.toFixed(1)+"% cleared";$("#neuroClearanceDetail").textContent=r.note;};
+  ["#neuroReuptake","#neuroBreakdown","#neuroDiffusion"].forEach(id=>$(id)?.addEventListener("input",updateClearance));updateClearance();
 
   $("#synapseStimulus")?.addEventListener("input",event=>{$("#synapseStimulusValue").textContent=event.target.value+"%";});
   $("#runSynapse")?.addEventListener("click",()=>{
