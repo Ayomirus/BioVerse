@@ -1,5 +1,5 @@
 /* BioVerse 5.3 — interactive neuron, action potential and synapse models */
-import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynapse, describeTransmitter, calculateSummation, simulatePlasticity, estimateConduction, getRefractoryState, modelTransmitterClearance, simulateReceptorActivation, simulateNeuralCircuit, simulateSensoryAdaptation, simulateStretchReflex, simulateMotorRecruitment, simulateNeuromuscularJunction, simulateExcitationContraction, simulateAxonExcitability } from "./neuroscience-engine.js";
+import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynapse, describeTransmitter, calculateSummation, simulatePlasticity, estimateConduction, getRefractoryState, modelTransmitterClearance, simulateReceptorActivation, simulateNeuralCircuit, simulateSensoryAdaptation, simulateStretchReflex, simulateMotorRecruitment, simulateNeuromuscularJunction, simulateExcitationContraction, simulateAxonExcitability, simulateSynapticIntegration } from "./neuroscience-engine.js";
 (async () => {
   "use strict";
   const $=selector=>document.querySelector(selector);
@@ -142,6 +142,10 @@ import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynap
 
   const updateAxon=()=>{const r=simulateAxonExcitability({stimulus:Number($("#axonStimulus").value),intervalMs:Number($("#axonInterval").value),myelinated:$("#axonMyelinated").checked});$("#axonStimulusValue").textContent=r.stimulus+"%";$("#axonIntervalValue").textContent=r.intervalMs.toFixed(1)+" ms";$("#axonThreshold").textContent=r.threshold.toFixed(0)+"%";$("#axonThresholdBar").style.width=r.threshold+"%";$("#axonSignal").textContent=r.actionPotential?"ACTION POTENTIAL":"NO ACTION POTENTIAL";$("#axonSignal").classList.toggle("active",r.actionPotential);$("#axonTravel").textContent=r.conductionVelocityMs+" m/s · "+r.travelTimeMs+" ms";$("#axonMode").textContent=r.conductionMode;$("#axonDetail").textContent=r.interpretation+" "+r.note;};
   ["#axonStimulus","#axonInterval","#axonMyelinated"].forEach(id=>$(id)?.addEventListener("input",updateAxon));updateAxon();
+
+
+  const updateIntegration=()=>{const r=simulateSynapticIntegration({excitatoryInputs:Number($("#integrationExc").value),inhibitoryInputs:Number($("#integrationInh").value),temporalFrequency:Number($("#integrationFrequency").value)});$("#integrationExcValue").textContent=r.excitatoryInputs;$("#integrationInhValue").textContent=r.inhibitoryInputs;$("#integrationFrequencyValue").textContent=r.temporalFrequency+"%";$("#integrationSpatial").textContent="+"+r.spatialEPSPMv.toFixed(1)+" mV";$("#integrationTemporal").textContent="+"+r.temporalSummationMv.toFixed(1)+" mV";$("#integrationInhibitory").textContent="−"+r.inhibitorySummationMv.toFixed(1)+" mV";$("#integrationVoltage").textContent=r.membranePotentialMv.toFixed(1)+" mV";$("#integrationVoltageBar").style.width=Math.max(0,Math.min(100,(r.membranePotentialMv+80)/110*100))+"%";$("#integrationThreshold").textContent=r.thresholdReached?"THRESHOLD REACHED":"BELOW THRESHOLD";$("#integrationThreshold").classList.toggle("active",r.thresholdReached);$("#integrationDetail").textContent=r.interpretation+" "+r.note;};
+  ["#integrationExc","#integrationInh","#integrationFrequency"].forEach(id=>$(id)?.addEventListener("input",updateIntegration));updateIntegration();
 
   $("#synapseStimulus")?.addEventListener("input",event=>{$("#synapseStimulusValue").textContent=event.target.value+"%";});
   $("#runSynapse")?.addEventListener("click",()=>{
