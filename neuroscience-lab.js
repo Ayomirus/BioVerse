@@ -1,4 +1,5 @@
-/* BioVerse 5.0 — interactive neuron, action potential and synapse models */
+/* BioVerse 5.2 — interactive neuron, action potential and synapse models */
+import { ACTION_POTENTIAL_PHASES, getActionPotentialPhase, simulateChemicalSynapse } from "./neuroscience-engine.js";
 (async () => {
   "use strict";
   const $=selector=>document.querySelector(selector);
@@ -87,17 +88,10 @@
     }
   }
 
-  const phases=[
-    {name:"Resting potential",voltage:-70,detail:"The neuron is polarised. K⁺ leak pathways and ion gradients contribute to the resting membrane potential; the Na⁺/K⁺ ATPase maintains these gradients over time.",channels:"Voltage-gated Na⁺: closed · Voltage-gated K⁺: closed"},
-    {name:"Threshold",voltage:-55,detail:"A sufficiently strong depolarising input brings the membrane to threshold. Voltage-gated Na⁺ channels begin opening, initiating positive feedback.",channels:"Voltage-gated Na⁺: opening · Voltage-gated K⁺: mostly closed"},
-    {name:"Depolarisation",voltage:30,detail:"Na⁺ enters through open voltage-gated channels, driving the membrane potential rapidly upward. Na⁺ channels then inactivate near the peak.",channels:"Voltage-gated Na⁺: open then inactivating · K⁺: opening"},
-    {name:"Repolarisation",voltage:-10,detail:"Na⁺ channels are inactivated while voltage-gated K⁺ channels are open. K⁺ efflux drives the membrane potential back toward negative values.",channels:"Voltage-gated Na⁺: inactivated · Voltage-gated K⁺: open"},
-    {name:"After-hyperpolarisation",voltage:-80,detail:"Some voltage-gated K⁺ channels close slowly, so continued K⁺ efflux briefly makes the membrane more negative than its resting level.",channels:"Voltage-gated Na⁺: recovering · Voltage-gated K⁺: closing slowly"},
-    {name:"Return to rest",voltage:-70,detail:"K⁺ channels close and the membrane returns toward its resting potential. The Na⁺/K⁺ ATPase maintains ion gradients; it does not by itself create the rapid repolarising phase.",channels:"Voltage-gated Na⁺: closed/reset · Voltage-gated K⁺: closed"}
-  ];
+  const phases=ACTION_POTENTIAL_PHASES;
   let phase=0;
   const renderPhase=()=>{
-    const current=phases[phase];
+    const current=getActionPotentialPhase(phase);
     $("#actionPotentialPhase").textContent=current.name;$("#actionPotentialVoltage").textContent=current.voltage+" mV";
     $("#actionPotentialDetail").textContent=current.detail;$("#actionPotentialChannels").textContent=current.channels;
     const x=24+phase*62,y=118-(current.voltage+90)*1.05;
@@ -112,9 +106,8 @@
 
   $("#synapseStimulus")?.addEventListener("input",event=>{$("#synapseStimulusValue").textContent=event.target.value+"%";});
   $("#runSynapse")?.addEventListener("click",()=>{
-    const stimulus=Number($("#synapseStimulus").value),blocked=$("#synapseBlocker").checked;
-    if(stimulus<35){$("#synapseResult").textContent="No substantial transmitter release";$("#synapseDetail").textContent="The stimulus is below the illustrative threshold for triggering a presynaptic action potential and calcium-dependent vesicle release in this simplified model.";}
-    else if(blocked){$("#synapseResult").textContent="Transmitter released — receptors blocked";$("#synapseDetail").textContent="An arriving action potential opens presynaptic voltage-gated Ca²⁺ channels. Ca²⁺ entry promotes vesicle fusion and neurotransmitter release, but the postsynaptic receptor blocker prevents the modelled response.";}
-    else{$("#synapseResult").textContent="Postsynaptic response generated";$("#synapseDetail").textContent="An action potential reaches the terminal, Ca²⁺ enters, synaptic vesicles fuse and release neurotransmitter. Transmitter binds postsynaptic receptors, changing ion conductance and producing a postsynaptic potential.";}
+    const result=simulateChemicalSynapse({stimulus:Number($("#synapseStimulus").value),receptorBlocked:$("#synapseBlocker").checked});
+    $("#synapseResult").textContent=result.result;
+    $("#synapseDetail").textContent=result.detail;
   });
 })();
