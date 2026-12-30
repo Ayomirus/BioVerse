@@ -185,3 +185,10 @@ The Physiology Lab introduces an interactive, schematic 3D cardiorespiratory and
 The model calculates teaching estimates for heart rate, stroke volume, cardiac output, minute ventilation, oxygen demand, sweat rate, ADH response, relative renal perfusion, and insulin/glucagon response. The accompanying explanation connects exercise demand, fluid balance, thermoregulation and glucose regulation.
 
 These values are deliberately labelled as illustrative and are not clinical predictions or patient-specific measurements. The 3D anatomy is schematic rather than a precise anatomical reconstruction. The simulation is a conceptual model, not a validated physiological or pharmacokinetic simulator.
+
+
+## BioVerse 7.0 — Cosmos Explorer
+
+The Cosmos Explorer adds a procedural 3D Solar System teaching model with the Sun and eight planets, selectable planet profiles, and a time-advance experiment. Learners can rotate and zoom the scene, choose a planet, and advance elapsed Earth days to compare approximate orbital progress.
+
+Planetary orbital periods are based on approximate sidereal values. The visual model deliberately compresses orbital distances and exaggerates planetary sizes; it uses circular paths and simplified orbital geometry. It is not a precision ephemeris or a scale model. Planet facts are concise educational summaries, and the "known moons" field intentionally avoids a fixed count for giant planets because discoveries and classifications change.
