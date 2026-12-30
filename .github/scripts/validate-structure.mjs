@@ -29,6 +29,9 @@ if (!css.includes("@media(max-width:600px)") && !css.includes("@media (max-width
 if (!css.includes("touch-action")) errors.push("Missing touch interaction styling.");
 if (!html.includes("script.js?v=12.2.0")) errors.push("Main JavaScript asset cache version is stale.");
 if (!html.includes("styles.css?v=12.2.0")) errors.push("Main stylesheet cache version is stale.");
+if (!html.includes("neuroscience-lab.js?v=5.1.0")) errors.push("Neuroscience renderer cache version is stale.");
+if (!html.includes("physiology-lab.js?v=6.1.0")) errors.push("Physiology renderer cache version is stale.");
+if (!html.includes("cosmos-explorer.js?v=7.1.0")) errors.push("Cosmos renderer cache version is stale.");
 
 if (errors.length) {
   console.error(errors.join("\n"));
