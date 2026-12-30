@@ -21,7 +21,7 @@ for (const src of localScripts) {
   if (!fs.existsSync(file)) errors.push("Missing local script: " + src);
 }
 
-for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways"]) {
+for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways", "plantCellStage", "photosynthesisExperiment"]) {
   if (!idSet.has(required)) errors.push("Missing core learning section: " + required);
 }
 if (errors.length) {
