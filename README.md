@@ -69,3 +69,11 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
 ## License
 
 This project is released under the MIT License. See [LICENSE](LICENSE).
+
+
+## Interactive 3D cell lab
+
+The Cell Lab includes a browser-based 3D animal-cell model. Drag to rotate, pinch or scroll to zoom, and select visible structures to read about their roles. The model includes a cell membrane, nucleus, nucleolus, mitochondria with cristae, Golgi apparatus, ribosomes and vesicles.
+
+The 3D renderer is loaded from the Three.js CDN when the lab is opened, so an internet connection is required for the full 3D experience. If WebGL or the CDN is unavailable, the original illustrated cell remains available as a fallback. The rest of the site does not require a build step.
+

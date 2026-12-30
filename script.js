@@ -1,0 +1,75 @@
+(() => {
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const menu=$("#mobileMenu"),nav=$(".desktop-nav");
+menu?.addEventListener("click",()=>{const open=nav?.classList.toggle("open")??false;menu.setAttribute("aria-expanded",String(open));});
+$$(".nav-link").forEach(a=>a.addEventListener("click",()=>nav?.classList.remove("open")));
+const search=$("#topicSearch"),cards=$$(".topic-card"),tabs=$$(".filter-tab");let activeFilter="All";
+function filterTopics(){const term=(search?.value||"").trim().toLowerCase();let visible=0;cards.forEach(card=>{const show=(activeFilter==="All"||card.dataset.category===activeFilter)&&(!term||(card.dataset.search+" "+card.textContent).toLowerCase().includes(term));card.hidden=!show;if(show)visible++;});const empty=$("#emptyState");if(empty)empty.hidden=visible!==0;}
+search?.addEventListener("input",filterTopics);tabs.forEach(tab=>tab.addEventListener("click",()=>{activeFilter=tab.dataset.filter||"All";tabs.forEach(t=>t.classList.toggle("selected",t===tab));filterTopics();}));
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();search?.focus();}if(e.key==="Escape"){search?.blur();nav?.classList.remove("open");}});
+const questions=[
+{q:"Which organelle contains most of a eukaryotic cell's DNA?",a:["Ribosome","Nucleus","Golgi apparatus","Lysosome"],correct:1,why:"The nucleus houses most of a eukaryotic cell's genome. A small amount of DNA is also found in mitochondria (and in chloroplasts in plants)."},
+{q:"Which process allows plants to convert light energy into chemical energy?",a:["Cellular respiration","Fermentation","Photosynthesis","Diffusion"],correct:2,why:"Photosynthesis uses light energy to build energy-rich organic molecules from carbon dioxide and water."},
+{q:"What is the basic unit of heredity?",a:["Tissue","Gene","Organelle","Antibody"],correct:1,why:"A gene is a DNA sequence that contributes to a functional product, such as an RNA molecule or protein."},
+{q:"Natural selection acts directly on differences in...",a:["Inherited traits that affect reproductive success","An individual's wishes","The age of the planet","Traits acquired only through practice"],correct:0,why:"When heritable variation affects survival or reproduction, variants can become more or less common across generations."},
+{q:"Which part of a neuron usually receives signals from other cells?",a:["Axon terminal","Myelin sheath","Dendrites","Node of Ranvier"],correct:2,why:"Dendrites are branched neuronal extensions that commonly receive synaptic input and carry signals toward the cell body."}
+];
+let qi=0,score=0,answered=false;const questionText=$("#questionText"),answerList=$("#answerList"),feedback=$("#quizFeedback"),next=$("#quizNext");
+function renderQuestion(){const q=questions[qi];answered=false;if(questionText)questionText.textContent=q.q;if(answerList){answerList.replaceChildren();q.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="answer-option";b.textContent=answer;b.addEventListener("click",()=>chooseAnswer(i));answerList.append(b);});}if(feedback)feedback.textContent="";if(next){next.disabled=true;next.textContent=qi===questions.length-1?"See results →":"Next question →";}const count=$("#quizCount");if(count)count.textContent="QUESTION "+String(qi+1).padStart(2,"0")+" / 05";const progress=$("#quizProgress");if(progress)progress.style.width=((qi+1)/5*100)+"%";}
+function chooseAnswer(i){if(answered)return;answered=true;const q=questions[qi];$$(".answer-option",answerList).forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add("correct");else if(j===i)b.classList.add("incorrect");});const ok=i===q.correct;if(ok)score++;if(feedback)feedback.textContent=(ok?"Correct. ":"Not quite. ")+q.why;if(next)next.disabled=false;}
+next?.addEventListener("click",()=>{if(!answered)return;if(qi<4){qi++;renderQuestion();}else{if(questionText)questionText.textContent="You scored "+score+" out of 5.";if(answerList)answerList.replaceChildren();if(feedback)feedback.textContent=score===5?"Excellent work — your curiosity is paying off.":"Keep exploring BioVerse and try again to strengthen your understanding.";next.textContent="Restart quiz →";next.disabled=false;next.onclick=()=>{qi=0;score=0;next.onclick=null;renderQuestion();};}});renderQuestion();
+const year=$("#year");if(year)year.textContent=new Date().getFullYear();
+const stage=$("#interactiveCell"),status=$("#modelStatus"),hint=$("#modelHint"),title=$("#organelleTitle"),description=$("#organelleDescription"),controls=$$(".organelle-button");
+const info={
+nucleus:{title:"Nucleus",description:"The cell's information centre. It contains most of the cell's DNA, packaged with proteins into chromatin."},
+mitochondrion:{title:"Mitochondrion",description:"Mitochondria carry out key steps in aerobic cellular respiration and help supply ATP, the cell's usable energy currency."},
+membrane:{title:"Cell membrane",description:"A selectively permeable phospholipid bilayer with proteins. It regulates exchange and helps cells sense their surroundings."},
+golgi:{title:"Golgi apparatus",description:"The Golgi modifies, sorts and packages proteins and lipids for delivery to their destinations."},
+ribosome:{title:"Ribosomes",description:"Ribosomes translate messenger RNA to assemble proteins from amino acids."}
+};
+let selectPart=()=>{};
+function selectInfo(key){const item=info[key];if(!item)return;if(title)title.textContent=item.title;if(description)description.textContent=item.description;controls.forEach(b=>{const active=b.dataset.organelle===key;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});}
+controls.forEach(b=>b.addEventListener("click",()=>selectPart(b.dataset.organelle)));selectInfo("nucleus");
+function fallback(){if(status){status.textContent="● 2D MODEL";status.classList.add("fallback");}if(hint)hint.textContent="SELECT A STRUCTURE TO EXPLORE ITS FUNCTION";}
+if(!stage)return;
+import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").then(THREE=>{
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"default"});}catch(e){fallback();return;}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;renderer.domElement.className="cell-3d-canvas";renderer.domElement.setAttribute("role","img");renderer.domElement.setAttribute("aria-label","Rotatable three-dimensional animal cell. Drag to rotate, scroll to zoom and select organelles.");stage.append(renderer.domElement);stage.classList.add("webgl-ready");
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,0,8.3);const root=new THREE.Group();scene.add(root);
+scene.add(new THREE.HemisphereLight(0x9bdfff,0x10152f,2));const key=new THREE.PointLight(0x65e9ff,75,15);key.position.set(3,4,5);scene.add(key);const violet=new THREE.PointLight(0xa17aff,55,12);violet.position.set(-4,-2,3);scene.add(violet);
+const selectable=[],mat=(color,roughness=.38,metalness=.08,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
+const shellMat=new THREE.MeshPhysicalMaterial({color:0x2a9cb1,roughness:.28,metalness:.12,transparent:true,opacity:.22,side:THREE.DoubleSide,transmission:.18,thickness:.3,clearcoat:1,emissive:0x06313d,emissiveIntensity:.45});
+const membrane=new THREE.Mesh(new THREE.SphereGeometry(2.05,64,48),shellMat);membrane.name="membrane";root.add(membrane);selectable.push(membrane);
+root.add(new THREE.Mesh(new THREE.SphereGeometry(1.94,48,32),new THREE.MeshPhysicalMaterial({color:0x25608b,roughness:.5,transparent:true,opacity:.12,side:THREE.BackSide})));
+root.add(new THREE.Mesh(new THREE.SphereGeometry(1.86,48,36),new THREE.MeshPhysicalMaterial({color:0x245a82,roughness:.5,transparent:true,opacity:.15,side:THREE.DoubleSide})));
+const nucleusGroup=new THREE.Group();nucleusGroup.position.set(-.05,.05,.12);nucleusGroup.name="nucleus";root.add(nucleusGroup);
+const nucleus=new THREE.Mesh(new THREE.SphereGeometry(.73,48,36),mat(0x8063cb,.3,.08,{emissive:0x302060,emissiveIntensity:.6}));nucleusGroup.add(nucleus);selectable.push(nucleus);
+const nucleolus=new THREE.Mesh(new THREE.SphereGeometry(.23,32,24),mat(0xe5b7ff,.25,0,{emissive:0x7c43b5,emissiveIntensity:1.2}));nucleolus.position.set(.15,.12,.62);nucleusGroup.add(nucleolus);
+const chromatin=mat(0xc6a6ff,.5,0,{emissive:0x4b2a88,emissiveIntensity:.5});
+for(let i=0;i<7;i++){const curve=new THREE.CatmullRomCurve3(Array.from({length:16},(_,j)=>new THREE.Vector3(Math.sin(j*.72+i*1.9)*(.22+(i%3)*.07),Math.cos(j*.53+i)*(.22+(i%2)*.08),Math.sin(j*.41+i*2)*.32)));const strand=new THREE.Mesh(new THREE.TubeGeometry(curve,32,.018,5,false),chromatin);strand.position.set((i-3)*.035,0,.05);nucleusGroup.add(strand);}
+const mitoMat=mat(0x36c6c6,.32,.12,{emissive:0x075c64,emissiveIntensity:.7});
+function addMito(pos,rot,scale=1){const group=new THREE.Group();group.position.copy(pos);group.rotation.set(...rot);group.scale.setScalar(scale);group.name="mitochondrion";root.add(group);const body=new THREE.Mesh(new THREE.SphereGeometry(1,36,24),mitoMat);body.scale.set(.48,.2,.18);body.userData.part="mitochondrion";group.add(body);selectable.push(body);const crista=mat(0xa4fff0,.3,.1,{emissive:0x167f7c,emissiveIntensity:.7});for(let i=0;i<4;i++){const points=[];for(let j=0;j<=12;j++)points.push(new THREE.Vector3(-.32+j*.053,Math.sin(j*.9+i*.7)*.07,.13));group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),20,.018,5,false),crista));}}
+addMito(new THREE.Vector3(-1.1,.8,.55),[.1,.2,.4],1.1);addMito(new THREE.Vector3(1.15,-.72,.45),[.3,-.3,-.55],.95);addMito(new THREE.Vector3(1.25,.82,-.35),[.5,.4,.2],.78);
+const golgi=new THREE.Group();golgi.position.set(-1.05,-.95,.45);golgi.name="golgi";root.add(golgi);const golgiMat=mat(0xb58bff,.36,.08,{emissive:0x402078,emissiveIntensity:.65});
+for(let i=0;i<5;i++){const mesh=new THREE.Mesh(new THREE.TorusGeometry(.28+i*.055,.035,8,40,Math.PI*1.45),golgiMat);mesh.rotation.set(.4+i*.08,.1,i*.08);mesh.position.y=(i-2)*.11;golgi.add(mesh);if(i===2){mesh.userData.part="golgi";selectable.push(mesh);}}
+const riboMat=mat(0x69dbe4,.5,.02,{emissive:0x12515a,emissiveIntensity:.7});
+for(let i=0;i<28;i++){const phi=Math.acos(2*(i+.5)/28-1),theta=Math.PI*(1+Math.sqrt(5))*i,p=new THREE.Vector3(Math.cos(theta)*Math.sin(phi),Math.sin(theta)*Math.sin(phi),Math.cos(phi)).multiplyScalar(1.35+(i%3)*.06);const bead=new THREE.Mesh(new THREE.SphereGeometry(.045+(i%3)*.008,12,10),riboMat);bead.position.copy(p);bead.userData.part="ribosome";root.add(bead);if(i%3===0)selectable.push(bead);}
+const vesicleMat=mat(0x8bdde9,.22,.04,{emissive:0x1a6a83,emissiveIntensity:.6});
+for(let i=0;i<9;i++){const phi=Math.acos(2*(i+.5)/9-1),theta=Math.PI*(1+Math.sqrt(5))*i,bead=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),vesicleMat);bead.position.set(Math.cos(theta)*Math.sin(phi)*1.68,Math.sin(theta)*Math.sin(phi)*1.68,Math.cos(phi)*1.68);root.add(bead);}
+const ringMat=new THREE.MeshBasicMaterial({color:0x3d9db9,transparent:true,opacity:.2});for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.25+i*.12,.006,5,120),ringMat);ring.rotation.set(.5+i*.8,.3+i*.55,.2);root.add(ring);}
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let tx=-.12,ty=.25,drag=false,lastX=0,lastY=0,downX=0,downY=0,zoom=8.3,frame=0;const activePointers=new Map();let pinchStart=0,pinchZoom=8.3;
+function setSelected(key){if(!info[key])return;membrane.material.emissiveIntensity=key==="membrane"?.9:.45;nucleus.scale.setScalar(key==="nucleus"?1.08:1);mitoMat.emissiveIntensity=key==="mitochondrion"?1.25:.7;golgiMat.emissiveIntensity=key==="golgi"?1.15:.65;selectInfo(key);}
+selectPart=setSelected;
+const canvas=renderer.domElement;
+canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size===2){const pts=[...activePointers.values()];pinchStart=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);pinchZoom=zoom;drag=false;}else{drag=true;lastX=downX=e.clientX;lastY=downY=e.clientY;}canvas.setPointerCapture?.(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{if(activePointers.has(e.pointerId))activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size>=2){const pts=[...activePointers.values()],dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);zoom=Math.max(5.1,Math.min(11,pinchZoom-(dist-pinchStart)*.018));return;}if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;ty+=dx*.008;tx=Math.max(-1.2,Math.min(1.2,tx+dy*.008));});
+canvas.addEventListener("pointerup",e=>{activePointers.delete(e.pointerId);if(activePointers.size){drag=false;return;}if(!drag)return;drag=false;const moved=Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY);if(moved<10){const rect=canvas.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(selectable,false)[0];if(hit){const obj=hit.object;const part=obj===membrane?"membrane":obj.userData.part||(obj===nucleus?"nucleus":obj.parent?.name==="golgi"?"golgi":"mitochondrion");setSelected(part);}}});
+canvas.addEventListener("pointercancel",e=>{activePointers.delete(e.pointerId);drag=false;});canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(5.1,Math.min(11,zoom+e.deltaY*.006));},{passive:false});canvas.addEventListener("dblclick",()=>{zoom=8.3;tx=-.12;ty=.25;});
+canvas.tabIndex=0;canvas.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")ty-=.12;if(e.key==="ArrowRight")ty+=.12;if(e.key==="ArrowUp")tx=Math.max(-1.2,tx-.12);if(e.key==="ArrowDown")tx=Math.min(1.2,tx+.12);if(e.key==="+"||e.key==="=")zoom=Math.max(5.1,zoom-.5);if(e.key==="-")zoom=Math.min(11,zoom+.5);});
+const resize=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});resize.observe(stage);
+function animate(){frame=requestAnimationFrame(animate);if(!drag)ty+=.0015;root.rotation.x+=(tx-root.rotation.x)*.06;root.rotation.y+=(ty-root.rotation.y)*.06;camera.position.z+=(zoom-camera.position.z)*.08;nucleusGroup.rotation.y+=.0018;golgi.rotation.y+=.001;renderer.render(scene,camera);}animate();
+if(status)status.textContent="● INTERACTIVE 3D";if(hint)hint.textContent="DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM · TAP AN ORGANELLE";
+window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();});
+}).catch(fallback);
+})();

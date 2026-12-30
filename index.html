@@ -24,7 +24,7 @@
       <a class="nav-link" href="#cell-lab">3D Lab</a>
       <a class="nav-link" href="#quiz">Knowledge check</a>
     </nav>
-    <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer"><span class="github-dot">↗</span> GitHub</a>
+    <a class="github-link" href="https://github.com/Ayomirus/BioVerse" target="_blank" rel="noreferrer"><span class="github-dot">↗</span> GitHub</a>
     <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
   </header>
 
@@ -115,7 +115,7 @@
         <div class="lab-copy">
           <div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 001</div>
           <h2>Step inside<br>the <span class="gradient-text">cell.</span></h2>
-          <p>A cell is more than a tiny container. It is a coordinated system of structures, each performing specialized tasks that keep the cell alive.</p>
+          <p>Explore a living cell in 3D. Rotate the model, zoom in, and select an organelle to discover how its structure supports life.</p>
           <div class="lab-controls">
             <button class="organelle-button active" data-organelle="nucleus"><span class="control-icon nucleus-icon"></span><span><b>Nucleus</b><small>Stores genetic information</small></span><span class="control-arrow">↗</span></button>
             <button class="organelle-button" data-organelle="mitochondrion"><span class="control-icon mito-icon"></span><span><b>Mitochondrion</b><small>Releases usable energy</small></span><span class="control-arrow">↗</span></button>
@@ -123,12 +123,13 @@
           </div>
         </div>
         <div class="cell-stage">
-          <div class="stage-top"><span>SPECIMEN / ANIMAL CELL</span><span class="live-indicator">● LIVE MODEL</span></div>
-          <div class="interactive-cell" id="interactiveCell">
+          <div class="stage-top"><span>SPECIMEN / ANIMAL CELL</span><span class="live-indicator" id="modelStatus">● 3D MODEL LOADING</span></div>
+          <div class="interactive-cell" id="interactiveCell" aria-label="Interactive three-dimensional animal cell. Drag to rotate and use the mouse wheel or pinch to zoom.">
             <div class="stage-ring ring-one"></div><div class="stage-ring ring-two"></div>
             <div class="cell-body"><div class="cytoplasm"></div><div class="nucleus selected-part" id="nucleusPart"><div class="nucleolus"></div></div><div class="mito mito-a" id="mitoPart"></div><div class="mito mito-b"></div><div class="golgi"></div><div class="vesicle v-one"></div><div class="vesicle v-two"></div></div>
             <span class="callout callout-nucleus">NUCLEUS</span><span class="callout callout-mito">MITOCHONDRION</span><span class="callout callout-membrane">MEMBRANE</span>
           </div>
+          <div class="model-hint" id="modelHint">DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM · TAP A STRUCTURE</div>
           <div class="stage-caption"><span class="caption-number">01 / 03</span><div><b id="organelleTitle">Nucleus</b><p id="organelleDescription">The cell's information centre, containing most of its DNA.</p></div><span class="caption-hint">SELECT A STRUCTURE ↗</span></div>
         </div>
       </div>
@@ -159,7 +160,7 @@
     </section>
 
     <section class="community-section section-wrap">
-      <div class="community-card"><div class="community-orb"></div><div class="eyebrow">THE FUTURE IS COLLABORATIVE</div><h2>Science grows when<br>we <span class="gradient-text">share knowledge.</span></h2><p>BioVerse is an open-source project. Help make science clearer, more accessible and more exciting for everyone.</p><div class="community-actions"><a class="button button-primary" href="https://github.com/" target="_blank" rel="noreferrer">Contribute on GitHub ↗</a><a class="button button-ghost" href="CONTRIBUTING.md">How to contribute</a></div><div class="community-foot">OPEN KNOWLEDGE. OPEN SOURCE. OPEN POSSIBILITIES.</div></div>
+      <div class="community-card"><div class="community-orb"></div><div class="eyebrow">THE FUTURE IS COLLABORATIVE</div><h2>Science grows when<br>we <span class="gradient-text">share knowledge.</span></h2><p>BioVerse is an open-source project. Help make science clearer, more accessible and more exciting for everyone.</p><div class="community-actions"><a class="button button-primary" href="https://github.com/Ayomirus/BioVerse" target="_blank" rel="noreferrer">Contribute on GitHub ↗</a><a class="button button-ghost" href="CONTRIBUTING.md">How to contribute</a></div><div class="community-foot">OPEN KNOWLEDGE. OPEN SOURCE. OPEN POSSIBILITIES.</div></div>
     </section>
   </main>
 
