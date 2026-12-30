@@ -8,7 +8,7 @@ BioVerse is an open-source science learning platform designed to make biology an
 
 - Responsive dark scientific interface
 - Search and category filters for learning topics
-- Interactive cell model with selectable structures
+- Interactive 3D animal-cell explorer with seven selectable structures and expanded explanations
 - Five-question science knowledge check with explanations
 - Starter content covering cell biology, genetics, evolution, neuroscience, physiology and astronomy
 - No build step or framework required
@@ -77,3 +77,8 @@ The Cell Lab includes a browser-based 3D animal-cell model. Drag to rotate, pinc
 
 The 3D renderer is loaded from the Three.js CDN when the lab is opened, so an internet connection is required for the full 3D experience. If WebGL or the CDN is unavailable, the original illustrated cell remains available as a fallback. The rest of the site does not require a build step.
 
+
+
+### Cell Lab learning scope
+
+The cell explorer covers the nucleus, mitochondria, cell membrane, Golgi apparatus, ribosomes, endoplasmic reticulum and lysosomes. The model is intentionally simplified: it is designed to support orientation and concept learning, not to represent exact organelle dimensions or positions. The knowledge check includes eight questions spanning cell biology, genetics, evolution, neuroscience and organelle function.
