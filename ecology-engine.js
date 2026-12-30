@@ -49,3 +49,13 @@ export function simulateTrophicCascade({initialProducers=100,initialHerbivores=3
  }
  return {initial:{producers:P,herbivores:H,mesopredators:M,apexPredators:A},resourceCapacity:K,apexHarvest:harvest*100,final:{producers:+p.toFixed(2),herbivores:+h.toFixed(2),mesopredators:+m.toFixed(2),apexPredators:+a.toFixed(2)},ranges:{producers:[+min.p.toFixed(2),+max.p.toFixed(2)],herbivores:[+min.h.toFixed(2),+max.h.toFixed(2)],mesopredators:[+min.m.toFixed(2),+max.m.toFixed(2)],apexPredators:[+min.a.toFixed(2),+max.a.toFixed(2)]},series,note:"Four-level deterministic teaching model: logistic producer growth, consumer intake, trophic conversion and mortality. Apex harvest is an added mortality pressure. The model omits spatial structure, seasonality, omnivory, alternative prey, disease, nutrient feedback and species-specific parameters; it is not calibrated to a real ecosystem or a management forecast."};
 }
+
+/** Ecology 2.2: symmetric two-species interaction model.
+ * Positive alpha = competition; negative alpha = reciprocal facilitation. */
+export function simulateSpeciesInteractions({speciesA=45,speciesB=45,interaction=40,growth=50,steps=500}={}){
+ const clamp=(x,a,b,d=a)=>Math.max(a,Math.min(b,Number.isFinite(Number(x))?Number(x):d));
+ const initialA=clamp(speciesA,0,150),initialB=clamp(speciesB,0,150),alpha=clamp(interaction,-80,150)/100,r=clamp(growth,1,100)/100,n=Math.round(clamp(steps,100,1000));
+ let a=initialA,b=initialB;const history=[{step:0,a,b}],dt=.04,K=100;
+ for(let i=1;i<=n;i++){const da=r*a*(1-(a+alpha*b)/K),db=r*b*(1-(b+alpha*a)/K);a=clamp(a+dt*da,0,500);b=clamp(b+dt*db,0,500);if(i%(n/40)===0)history.push({step:i,a:+a.toFixed(2),b:+b.toFixed(2)});}
+ return {initial:{a:initialA,b:initialB},final:{a:+a.toFixed(2),b:+b.toFixed(2)},interaction:alpha,history,note:"Symmetric two-species Lotka–Volterra-style competition/facilitation model with logistic self-limitation. Positive interaction coefficients represent competition; negative values represent reciprocal facilitation. This abstraction omits asymmetric effects, spatial structure, resource identity, environmental variation and species-specific calibration. It is not a field prediction."};
+}
