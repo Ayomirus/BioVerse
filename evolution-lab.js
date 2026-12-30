@@ -71,8 +71,8 @@
     const shuffled=population.slice();
     for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
     population=shuffled.slice(0,12);
-    $("#evolutionObservation").textContent="A population bottleneck reduced the breeding population to 12 sampled survivors. The next generation expands from this small gene pool, so allele frequencies may shift sharply by chance.";
     render();
+    $("#evolutionObservation").textContent="A population bottleneck reduced the breeding population to 12 sampled survivors. The next generation expands from this small gene pool, so allele frequencies may shift sharply by chance.";
     $("#evolutionPopulationCount").textContent="12 bottleneck survivors";
   };
   environment.addEventListener("change",render);
