@@ -8,7 +8,7 @@ const search=$("#topicSearch"),cards=$$(".topic-card"),tabs=$$(".filter-tab");le
 function filterTopics(){const term=(search?.value||"").trim().toLowerCase();let visible=0;cards.forEach(card=>{const show=(activeFilter==="All"||card.dataset.category===activeFilter)&&(!term||(card.dataset.search+" "+card.textContent).toLowerCase().includes(term));card.hidden=!show;if(show)visible++;});const empty=$("#emptyState");if(empty)empty.hidden=visible!==0;}
 search?.addEventListener("input",filterTopics);tabs.forEach(tab=>tab.addEventListener("click",()=>{activeFilter=tab.dataset.filter||"All";tabs.forEach(t=>t.classList.toggle("selected",t===tab));filterTopics();}));
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();search?.focus();}if(e.key==="Escape"){search?.blur();nav?.classList.remove("open");}});
-const baseChoices=$(".base-choice"),baseFeedback=$("#basePairFeedback");
+const baseChoices=$$(".base-choice"),baseFeedback=$("#basePairFeedback");
 baseChoices.forEach(button=>button.addEventListener("click",()=>{
   const correct=button.dataset.base==="T";
   baseChoices.forEach(choice=>{choice.classList.toggle("correct",choice===button&&correct);choice.classList.toggle("incorrect",choice===button&&!correct);});
