@@ -1,9 +1,10 @@
 /* BioVerse 4.1 — population evolution experiment */
+import { createEvolutionSimulation } from "./evolution-engine.js";
 (() => {
   "use strict";
   const $=selector=>document.querySelector(selector);
   const panel=$("#evolutionLab");
-  if(!panel||typeof createEvolutionSimulation!=="function")return;
+  if(!panel)return;
   const simulation=createEvolutionSimulation({populationSize:120,seed:417});
   const environment=$("#evolutionEnvironment"),mechanism=$("#evolutionMechanism");
   const pressure=$("#selectionPressure"),mutation=$("#mutationRate");
