@@ -22,16 +22,19 @@ for (const src of localScripts) {
   if (!fs.existsSync(file)) errors.push("Missing local script: " + src);
 }
 
-for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "evolutionHistoryTrace", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways", "plantCellStage", "photosynthesisExperiment", "cell-processes", "divisionExperiment", "proteinTrafficExperiment", "signallingExperiment", "apoptosisExperiment", "cell-cycle-checkpoints", "microbiology-lab", "microbeStart", "microbeDrug", "virusCellScene", "immuneLoad", "immuneBarrier", "immuneMemory", "immuneStageScene", "immuneStageDetail", "geneticsStage", "geneticsStatus", "geneticsProgress", "replicationSequence", "transcriptionDNA", "translationRNA"]) {
+for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "evolutionHistoryTrace", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways", "plantCellStage", "photosynthesisExperiment", "cell-processes", "divisionExperiment", "proteinTrafficExperiment", "signallingExperiment", "apoptosisExperiment", "cell-cycle-checkpoints", "microbiology-lab", "microbeStart", "microbeDrug", "virusCellScene", "immuneLoad", "immuneBarrier", "immuneMemory", "immuneStageScene", "immuneStageDetail", "hgtDonors", "hgtDNA", "hgtPhage", "hgtRecipients", "hgtRouteScene", "hgtRouteDetail", "geneticsStage", "geneticsStatus", "geneticsProgress", "replicationSequence", "transcriptionDNA", "translationRNA"]) {
   if (!idSet.has(required)) errors.push("Missing core learning section: " + required);
 }
 if (!css.includes("@media(max-width:600px)") && !css.includes("@media (max-width: 600px)")) errors.push("Missing mobile CSS breakpoint at 600px.");
 if (!css.includes("touch-action")) errors.push("Missing touch interaction styling.");
 if (!html.includes("microbiology-lab.js?v=1.0.0")) errors.push("Microbiology lab renderer is not loaded.");
 if (!html.includes("microbiology-immune-lab.js?v=2.0.0")) errors.push("Immune response renderer is not loaded.");
+if (!html.includes("microbiology-hgt-lab.js?v=3.0.0")) errors.push("Horizontal gene transfer renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "microbiology-hgt-lab.js"))) errors.push("Missing horizontal gene transfer renderer.");
+if (!fs.existsSync(path.join(root, "tests/microbiology-hgt.test.mjs"))) errors.push("Missing horizontal gene transfer tests.");
 if (!fs.existsSync(path.join(root, "microbiology-immune-lab.js"))) errors.push("Missing immune response renderer.");
 if (!html.includes("script.js?v=12.2.0")) errors.push("Main JavaScript asset cache version is stale.");
-if (!html.includes("styles.css?v=12.7.0")) errors.push("Main stylesheet cache version is stale.");
+if (!html.includes("styles.css?v=12.8.0")) errors.push("Main stylesheet cache version is stale.");
 const evolutionModule = fs.readFileSync(path.join(root, "evolution-lab.js"), "utf8");
 const physiologyModule = fs.readFileSync(path.join(root, "physiology-lab.js"), "utf8");
 const neuroscienceModule = fs.readFileSync(path.join(root, "neuroscience-lab.js"), "utf8");
