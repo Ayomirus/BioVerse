@@ -389,3 +389,10 @@
 /* BioVerse 12.0 — checkpoint simulator */
 .cell-cycle-section{padding-top:48px;padding-bottom:76px}.checkpoint-card{max-width:920px;margin:26px auto 0}.checkpoint-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:18px;border:1px solid var(--line);border-radius:10px;background:rgba(9,19,33,.55)}.checkpoint-controls .cell-check{align-self:center}.checkpoint-readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.checkpoint-gate{display:flex;flex-direction:column;gap:8px;padding:15px;border:1px solid var(--line);border-radius:9px;background:#0a1422;min-width:0}.checkpoint-gate>span{font-size:9px;letter-spacing:1px;color:var(--muted);font-weight:700}.checkpoint-gate>b{font-family:var(--display);font-size:18px;letter-spacing:1px}.checkpoint-gate>small{font-size:10px;line-height:1.5;color:#9aafc1}.checkpoint-pass{color:#69ddb1}.checkpoint-hold{color:#e9b47b}.checkpoint-card .cell-experiment-result{margin:0}
 @media(max-width:760px){.checkpoint-controls,.checkpoint-readout{grid-template-columns:1fr}.checkpoint-card{padding:16px}.checkpoint-controls{padding:12px;gap:12px}.checkpoint-gate{padding:12px}}
+
+/* BioVerse 12.1 — reliable Genetics stage sizing on mobile */
+.genetics-stage-card{min-width:0;}
+.genetics-model{width:100%;min-height:280px;height:clamp(280px,52vw,390px);}
+.genetics-model canvas{max-width:100%;}
+.genetics-status-error{color:#ffb6a6!important;}
+@media(max-width:760px){.genetics-model{height:320px;min-height:280px}.genetics-stage-top{align-items:flex-start;flex-wrap:wrap;font-size:8px}.genetics-mode{min-width:calc(33.333% - 6px);}}
