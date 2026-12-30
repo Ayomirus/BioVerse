@@ -65,3 +65,15 @@ export function simulateHorizontalGeneTransfer({donorPrevalence=25,environmental
  const routeShare=combined?{conjugation:Number((contributions.conjugation/combined*100).toFixed(1)),transformation:Number((contributions.transformation/combined*100).toFixed(1)),transduction:Number((contributions.transduction/combined*100).toFixed(1))}:{conjugation:0,transformation:0,transduction:0};
  return {donorPrevalence:donor,environmentalDNA:dna,phageTransferOpportunity:phage,recipientPopulation:recipients,routeProbabilities:{conjugation:Number((conjugation*100).toFixed(3)),transformation:Number((transformation*100).toFixed(3)),transduction:Number((transduction*100).toFixed(3))},combinedTransferFraction:Number((combined*100).toFixed(3)),illustrativeRecipientsGainingTrait:gained,routeShare,interpretation:gained===0?"No transfer events are represented under these illustrative settings.": "The model combines three distinct horizontal-transfer routes; acquisition does not guarantee gene expression or a stable, beneficial phenotype.",note:"Dimensionless, non-operational teaching model. The route weights are invented for illustration, not observed frequencies or biological rate constants. It does not model DNA sequences, transfer machinery, phage infection protocols, gene expression, plasmid compatibility, fitness costs or clinical antimicrobial resistance."};
 }
+
+/** Microbiology 4.0 — conceptual biofilm matrix and antimicrobial penetration model. */
+export function simulateBiofilm({founderCells=1000,matrixProduction=60,antimicrobialExposure=50,penetration=45,time=24}={}){
+ const clamp=(v,a,b,d)=>Math.max(a,Math.min(b,Number.isFinite(Number(v))?Number(v):d));
+ const founders=clamp(founderCells,100,1000000,1000),matrix=clamp(matrixProduction,0,100,60)/100,exposure=clamp(antimicrobialExposure,0,100,50)/100,penetrationInput=clamp(penetration,0,100,45)/100,hours=clamp(time,0,72,24);
+ const biomass=founders*Math.exp(Math.min(8,.045*hours*(1-.35*matrix)));
+ const effectivePenetration=penetrationInput+(1-penetrationInput)*(1-matrix)*.55;
+ const localExposure=exposure*effectivePenetration;
+ const planktonicSurvival=Math.exp(-2.2*exposure),biofilmSurvival=Math.exp(-2.2*localExposure*(1-.45*matrix));
+ const matrixIndex=matrix*(1-Math.exp(-hours/12));
+ return {founderCells:founders,matrixProduction:matrix*100,antimicrobialExposure:exposure*100,penetration:penetrationInput*100,time:hours,biomass:+biomass.toFixed(0),matrixIndex:+(matrixIndex*100).toFixed(1),effectivePenetration:+(effectivePenetration*100).toFixed(1),localExposure:+(localExposure*100).toFixed(1),planktonicSurvival:+(planktonicSurvival*100).toFixed(1),biofilmSurvival:+(biofilmSurvival*100).toFixed(1),note:"Conceptual biofilm teaching model. Extracellular polymeric substances (EPS) can alter diffusion, bind compounds and create chemical gradients; biofilm tolerance also reflects slow growth, stress responses and persister cells. This simplified index is not a pharmacokinetic model, clinical predictor or treatment recommendation."};
+}
