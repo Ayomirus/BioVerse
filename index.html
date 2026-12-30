@@ -400,8 +400,21 @@
               <div class="cell-experiment-result"><b>Does divergence mean speciation?</b><p id="evoDivergenceNote">Allele-frequency divergence is one possible component of evolutionary divergence, not proof that reproductive isolation has evolved.</p></div>
               <small class="cell-model-note">The populations are modelled as isolated, with opposite selection and finite sampling. The divergence score is not a species boundary or a biological speciation test.</small>
             </article>
+            <article class="evolution-advanced-card">
+              <span class="molecular-kicker">EXPERIMENT 004 · QUANTITATIVE TRAIT EVOLUTION</span><h3>Compare three modes of selection</h3><p>Explore how directional, stabilizing and disruptive selection reshape variation in a continuously varying trait.</p>
+              <div class="evolution-advanced-controls">
+                <label for="evoTraitMode" class="evolution-select-label">SELECTION PATTERN<select id="evoTraitMode"><option value="directional">Directional selection</option><option value="stabilizing">Stabilizing selection</option><option value="disruptive">Disruptive selection</option></select></label>
+                <div class="cell-range-row"><label for="evoTraitStrength">Selection strength <output id="evoTraitStrengthValue">65%</output></label><input id="evoTraitStrength" type="range" min="0" max="100" value="65"></div>
+                <div class="cell-range-row"><label for="evoTraitOptimum">Selected optimum (directional) <output id="evoTraitOptimumValue">1.00</output></label><input id="evoTraitOptimum" type="range" min="-250" max="250" value="100"></div>
+                <div class="cell-range-row"><label for="evoTraitMutation">Inherited variation per generation <output id="evoTraitMutationValue">0.12</output></label><input id="evoTraitMutation" type="range" min="1" max="80" value="12"></div>
+              </div>
+              <div class="evolution-divergence-readouts"><div><span>FINAL TRAIT MEAN</span><b id="evoTraitMean">—</b></div><div><span>TRAIT STANDARD DEVIATION</span><b id="evoTraitSpread">—</b></div></div>
+              <div class="evolution-advanced-chart"><b id="evoTraitModeName">Directional selection</b><svg id="evoTraitHistogram" viewBox="0 0 520 130" role="img" aria-label="Histogram of the final quantitative trait distribution"><path d="M12 112 H508" class="evolution-history-grid"/></svg><div class="evolution-divergence-legend"><span>Lower trait values</span><span>Higher trait values</span></div></div>
+              <div class="cell-experiment-result"><b>How does the distribution change?</b><p id="evoTraitExplanation">Adjust the selection pattern to compare changes in the trait distribution.</p></div>
+              <small class="cell-model-note">A single quantitative trait is represented by continuous values and an illustrative fitness curve. It does not model real genetic architecture or empirical trait distributions.</small>
+            </article>
           </div>
-          <p class="evolution-model-note">The original natural-selection and drift experiment remains available above. The added experiments are separate diploid, single-locus teaching models; neither captures the full complexity of real evolutionary histories.</p>
+          <p class="evolution-model-note">The original natural-selection and drift experiment remains available above. The added experiments are separate teaching models; none captures the full complexity of real evolutionary histories.</p>
         </div>
       </div>
     </section>
@@ -759,7 +772,7 @@
   <script src="script.js?v=12.2.0"></script>
   <script src="cell-processes.js?v=3.3.0"></script>
   <script type="module" src="evolution-lab.js?v=4.1.0"></script>
-  <script type="module" src="evolution-advanced-lab.js?v=4.2.0"></script>
+  <script type="module" src="evolution-advanced-lab.js?v=4.3.0"></script>
   <script type="module" src="neuroscience-lab.js?v=5.8.0"></script>
   <script type="module" src="physiology-lab.js?v=6.2.0"></script>
   <script type="module" src="cosmos-explorer.js?v=7.1.0"></script>
