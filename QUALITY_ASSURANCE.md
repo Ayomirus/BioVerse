@@ -81,3 +81,8 @@ Automated tests cover neurotransmitter/receptor descriptions, excitatory and inh
 ## Neuroscience 5.4 coverage
 
 Tests cover saturating receptor occupancy, efficacy-dependent response, sensory/interneuron/motor circuit state, and declining sensory response during sustained stimulation. Tests validate deterministic teaching-model behaviour and boundaries, not physiological calibration or browser performance.
+
+
+## Neuroscience 5.5 coverage
+
+Automated tests cover stretch-reflex afferent thresholding, spinal inhibitory gating, bounded motor output, safe input clamping, ordered motor-unit recruitment and fatigue-related force reduction. These tests validate deterministic teaching-model behaviour, not clinical reflexes, measured muscle force or rendered browser interactions.
