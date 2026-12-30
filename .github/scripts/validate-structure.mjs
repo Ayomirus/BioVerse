@@ -29,7 +29,9 @@ if (!css.includes("@media(max-width:600px)") && !css.includes("@media (max-width
 if (!css.includes("touch-action")) errors.push("Missing touch interaction styling.");
 if (!html.includes("script.js?v=12.2.0")) errors.push("Main JavaScript asset cache version is stale.");
 if (!html.includes("styles.css?v=12.2.0")) errors.push("Main stylesheet cache version is stale.");
-if (!html.includes("evolution-engine.js?v=4.1.0")) errors.push("Evolution engine cache version is stale.");
+const evolutionModule = fs.readFileSync(path.join(root, "evolution-lab.js"), "utf8");
+if (!evolutionModule.includes('from "./evolution-engine.js"')) errors.push("Evolution Lab is not connected to its simulation engine.");
+if (!fs.existsSync(path.join(root, "evolution-engine.js"))) errors.push("Missing Evolution simulation engine.");
 if (!html.includes("evolution-lab.js?v=4.1.0")) errors.push("Evolution lab cache version is stale.");
 if (!html.includes("neuroscience-lab.js?v=5.1.0")) errors.push("Neuroscience renderer cache version is stale.");
 if (!html.includes("physiology-lab.js?v=6.1.0")) errors.push("Physiology renderer cache version is stale.");
