@@ -86,3 +86,8 @@ Tests cover saturating receptor occupancy, efficacy-dependent response, sensory/
 ## Neuroscience 5.5 coverage
 
 Automated tests cover stretch-reflex afferent thresholding, spinal inhibitory gating, bounded motor output, safe input clamping, ordered motor-unit recruitment and fatigue-related force reduction. These tests validate deterministic teaching-model behaviour, not clinical reflexes, measured muscle force or rendered browser interactions.
+
+
+## Neuroscience 5.6 coverage
+
+Automated tests cover motor-nerve thresholding, calcium-dependent ACh release, receptor blockade, transmitter availability, muscle-impulse dependence, calcium-linked troponin activation and ATP-dependent force capacity. These checks validate bounded teaching-model logic, not measured neuromuscular physiology or clinical predictions.
