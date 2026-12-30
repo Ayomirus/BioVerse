@@ -22,6 +22,8 @@ jobs:
           node --check mitochondrion.js
           node --check organelle-models.js
           node --check genetics-lab.js
+          node --check replication-engine.js
+          node --check molecular-processes.js
           node --check cell-processes.js
           node --check evolution-lab.js
           node --check neuroscience-lab.js
