@@ -1,0 +1,9 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {simulateBacterialGrowth,simulateAntimicrobialSelection,getViralReplicationStage} from "../microbiology-engine.js";
+test("bacterial growth increases with time and remains under carrying capacity",()=>{const a=simulateBacterialGrowth({hours:1}),b=simulateBacterialGrowth({hours:24});assert.ok(b.population>a.population);assert.ok(b.population<=b.carryingCapacity);});
+test("nutrient limitation reduces carrying capacity",()=>{assert.ok(simulateBacterialGrowth({nutrients:100}).carryingCapacity>simulateBacterialGrowth({nutrients:10}).carryingCapacity);});
+test("growth inputs are clamped",()=>{const r=simulateBacterialGrowth({initial:-4,nutrients:500,hours:100});assert.equal(r.initial,1);assert.equal(r.nutrients,100);assert.equal(r.hours,48);});
+test("antimicrobial pressure enriches resistant survivors",()=>{const r=simulateAntimicrobialSelection({pressure:80,resistantFraction:10});assert.ok(r.resistantShare>10);assert.ok(r.susceptible<90000);});
+test("no initial resistance does not spontaneously appear in one-step model",()=>{assert.equal(simulateAntimicrobialSelection({pressure:90,resistantFraction:0}).resistant,0);});
+test("selection inputs are clamped and totals bounded",()=>{const r=simulateAntimicrobialSelection({pressure:300,resistantFraction:-5});assert.equal(r.pressure,100);assert.equal(r.resistantFraction,0);assert.ok(r.totalRemaining<=r.population);});
+test("viral replication stages are ordered and invalid stages return null",()=>{assert.equal(getViralReplicationStage(0).title,"Attachment");assert.equal(getViralReplicationStage(5).title,"Release");assert.equal(getViralReplicationStage(6),null);});
