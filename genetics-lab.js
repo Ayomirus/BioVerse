@@ -48,21 +48,23 @@ export function createGeneticsLab(THREE, mount) {
   const haloMat=new THREE.MeshBasicMaterial({color:0x5bdce9,transparent:true,opacity:.12});
   const halo=new THREE.Mesh(new THREE.TorusGeometry(1.25,.012,6,100),haloMat);halo.rotation.x=Math.PI/2;dnaModel.add(halo);
   const replication=new THREE.Group();root.add(replication);
-  const forkMat=mat(0xffd47a,0x704515);
+  const forkMat=mat(0xffd47a,0x704515),replicationBeads=[];
   for(let i=0;i<9;i++){
     const y=-1.65+i*.19;
-    const left=new THREE.Mesh(new THREE.SphereGeometry(.045,12,8),forkMat);left.position.set(-.85-i*.035,y,.1);replication.add(left);
-    const right=left.clone();right.position.x=-left.position.x;replication.add(right);
+    const left=new THREE.Mesh(new THREE.SphereGeometry(.045,12,8),forkMat);left.position.set(-.85-i*.035,y,.1);replication.add(left);replicationBeads.push(left);
+    const right=left.clone();right.position.x=-left.position.x;replication.add(right);replicationBeads.push(right);
   }
   const rna=new THREE.Group();root.add(rna);
   const rnaPoints=[];for(let i=0;i<28;i++){const t=i/27*Math.PI*2.5;rnaPoints.push(new THREE.Vector3(.9+Math.cos(t)*.22,-1.7+i*.12,.2+Math.sin(t)*.22));}
   const rnaStrand=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rnaPoints),70,.04,8,false),rnaMat);rna.add(rnaStrand);
-  for(let i=0;i<12;i++)bead(new THREE.Vector3(.9+Math.cos(i*.58)*.22,-1.7+i*.19,.2+Math.sin(i*.58)*.22),[aMat,tMat,gMat,cMat][i%4],.05).parent.remove(spheres[spheres.length-1]);
+  const rnaBases=[];
+  for(let i=0;i<12;i++){const base=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),[aMat,tMat,gMat,cMat][i%4]);base.position.set(.9+Math.cos(i*.58)*.22,-1.7+i*.19,.2+Math.sin(i*.58)*.22);rna.add(base);rnaBases.push(base);}
   const ribosome=new THREE.Group();root.add(ribosome);
   const upper=new THREE.Mesh(new THREE.SphereGeometry(.52,28,20),mat(0x55c9d0,0x174e5c));upper.scale.set(1.2,.55,.8);upper.position.set(.15,-.5,.35);ribosome.add(upper);
   const lower=new THREE.Mesh(new THREE.SphereGeometry(.38,24,18),mat(0x9a83ef,0x39296c));lower.scale.set(1.15,.55,.8);lower.position.set(.12,-.95,.35);ribosome.add(lower);
   const peptide= new THREE.Group();root.add(peptide);
-  for(let i=0;i<8;i++){const aa=new THREE.Mesh(new THREE.SphereGeometry(.075,14,10),[aMat,tMat,gMat,cMat][i%4]);aa.position.set(.35+i*.12,.1+i*.15,.45+Math.sin(i)*.08);peptide.add(aa);}
+  const aminoAcids=[];
+  for(let i=0;i<8;i++){const aa=new THREE.Mesh(new THREE.SphereGeometry(.075,14,10),[aMat,tMat,gMat,cMat][i%4]);aa.position.set(.35+i*.12,.1+i*.15,.45+Math.sin(i)*.08);peptide.add(aa);aminoAcids.push(aa);}
   const chromosome=new THREE.Group();root.add(chromosome);
   const chromMat=mat(0xa78cff,0x38236f),centroMat=mat(0x6be4d6,0x15534e);
   for(const side of [-1,1]){
@@ -78,11 +80,11 @@ export function createGeneticsLab(THREE, mount) {
     transcription:{title:"Transcription",caption:"RNA polymerase uses one DNA strand as a template to synthesize an RNA molecule. In RNA, uracil (U) replaces thymine (T).",show:"In eukaryotes, primary transcripts are processed before mature mRNA is exported.",focus:7.2},
     translation:{title:"Translation",caption:"A ribosome reads mRNA codons and links amino acids into a polypeptide. Transfer RNAs help match codons with amino acids.",show:"The genetic code maps mRNA codons to amino acids; a start codon establishes the reading frame.",focus:7.2}
   };
-  let mode="dna",playing=false,frame=0,zoom=7.2,rotX=.08,rotY=.2,drag=false,lastX=0,lastY=0;
+  let mode="dna",playing=false,frame=0,processProgress=0,zoom=7.2,rotX=.08,rotY=.2,drag=false,lastX=0,lastY=0;
   const buttons=[...document.querySelectorAll(".genetics-mode")];
   const title=document.querySelector("#geneticsModeTitle"),caption=document.querySelector("#geneticsCaption"),detail=document.querySelector("#geneticsDetail");
   const play=document.querySelector("#geneticsPlay");
-  function setMode(next){if(!modes[next])return;mode=next;buttons.forEach(b=>{const active=b.dataset.geneticsMode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});if(title)title.textContent=modes[mode].title;if(caption)caption.textContent=modes[mode].caption;if(detail)detail.textContent=modes[mode].show;dnaModel.visible=mode!=="chromosome"&&mode!=="translation";replication.visible=mode==="replication";rna.visible=mode==="transcription";ribosome.visible=mode==="translation";peptide.visible=mode==="translation";chromosome.visible=mode==="chromosome";root.rotation.set(.08,.2,0);rotX=.08;rotY=.2;}
+  function setMode(next){if(!modes[next])return;mode=next;processProgress=0;replicationBeads.forEach(m=>m.scale.setScalar(1));rnaBases.forEach(m=>m.visible=true);aminoAcids.forEach(m=>m.visible=true);buttons.forEach(b=>{const active=b.dataset.geneticsMode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});if(title)title.textContent=modes[mode].title;if(caption)caption.textContent=modes[mode].caption;if(detail)detail.textContent=modes[mode].show;dnaModel.visible=mode!=="chromosome"&&mode!=="translation";replication.visible=mode==="replication";rna.visible=mode==="transcription";ribosome.visible=mode==="translation";peptide.visible=mode==="translation";chromosome.visible=mode==="chromosome";root.rotation.set(.08,.2,0);rotX=.08;rotY=.2;}
   buttons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.geneticsMode)));
   play?.addEventListener("click",()=>{playing=!playing;play.textContent=playing?"Ⅱ Pause animation":"▶ Play animation";play.setAttribute("aria-pressed",String(playing));});
   const canvas=renderer.domElement;
@@ -92,7 +94,7 @@ export function createGeneticsLab(THREE, mount) {
   const release=e=>{pointers.delete(e.pointerId);drag=false;if(pointers.size===1){const p=[...pointers.values()][0];lastX=p.x;lastY=p.y;drag=true;}};canvas.addEventListener("pointerup",release);canvas.addEventListener("pointercancel",release);
   canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(5,Math.min(10,zoom+e.deltaY*.006));},{passive:false});
   const resize=new ResizeObserver(()=>{const w=mount.clientWidth,h=mount.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});resize.observe(mount);
-  function animate(){frame=requestAnimationFrame(animate);if(playing){if(mode==="dna")root.rotation.y+=.008;if(mode==="chromosome")chromosome.rotation.y+=.006;if(mode==="replication")replication.rotation.y=Math.sin(frame*.035)*.3;if(mode==="transcription")rna.position.x=Math.sin(frame*.025)*.2;if(mode==="translation")peptide.position.y=Math.sin(frame*.03)*.12;}root.rotation.x+=(rotX-root.rotation.x)*.08;root.rotation.y+=(rotY-root.rotation.y)*.08;camera.position.z+=(zoom-camera.position.z)*.08;camera.lookAt(0,0,0);renderer.render(scene,camera);}
+  function animate(){frame=requestAnimationFrame(animate);if(playing){processProgress=(processProgress+.0035)%1;if(mode==="dna")root.rotation.y+=.008;if(mode==="chromosome")chromosome.rotation.y+=.006;if(mode==="replication"){replication.rotation.y=Math.sin(frame*.018)*.12;replicationBeads.forEach((m,i)=>{m.scale.setScalar(processProgress>(i/replicationBeads.length)?1:.12);});}if(mode==="transcription"){rna.position.x=Math.sin(frame*.025)*.2;rnaBases.forEach((m,i)=>{m.visible=processProgress>(i/rnaBases.length);});}if(mode==="translation"){peptide.position.y=Math.sin(frame*.03)*.12;aminoAcids.forEach((m,i)=>{m.visible=processProgress>(i/aminoAcids.length);});}}root.rotation.x+=(rotX-root.rotation.x)*.08;root.rotation.y+=(rotY-root.rotation.y)*.08;camera.position.z+=(zoom-camera.position.z)*.08;camera.lookAt(0,0,0);renderer.render(scene,camera);}
   setMode("dna");animate();
   mount.dataset.state="ready";
   return {setMode,dispose(){cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();}};
