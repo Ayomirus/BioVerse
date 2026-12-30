@@ -193,6 +193,12 @@ The model calculates teaching estimates for heart rate, stroke volume, cardiac o
 These values are deliberately labelled as illustrative and are not clinical predictions or patient-specific measurements. The 3D anatomy is schematic rather than a precise anatomical reconstruction. The simulation is a conceptual model, not a validated physiological or pharmacokinetic simulator.
 
 
+## BioVerse 6.1 — Testable physiology engine
+
+The integrated homeostasis experiment now delegates its cardiovascular, respiratory, thermoregulatory, renal and endocrine teaching calculations to `physiology-engine.js`. The browser interface remains responsible for controls and presentation; the calculation engine is independently testable and clamps inputs to the experiment's supported ranges.
+
+Six automated tests cover the resting baseline, exercise responses, hydration/ADH relationships, glucose-related endocrine responses, input bounds and explanatory feedback. These are illustrative equations and are not validated clinical predictions or patient-specific measurements.
+
 ## BioVerse 7.0 — Cosmos Explorer
 
 The Cosmos Explorer adds a procedural 3D Solar System teaching model with the Sun and eight planets, selectable planet profiles, and a time-advance experiment. Learners can rotate and zoom the scene, choose a planet, and advance elapsed Earth days to compare approximate orbital progress.
