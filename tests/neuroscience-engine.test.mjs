@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {ACTION_POTENTIAL_PHASES,getActionPotentialPhase,simulateChemicalSynapse} from "../neuroscience-engine.js";
+import {ACTION_POTENTIAL_PHASES,getActionPotentialPhase,simulateChemicalSynapse,describeTransmitter,calculateSummation,simulatePlasticity,estimateConduction,getRefractoryState,modelTransmitterClearance} from "../neuroscience-engine.js";
 test("action-potential walkthrough contains six representative phases",()=>{assert.equal(ACTION_POTENTIAL_PHASES.length,6);assert.equal(ACTION_POTENTIAL_PHASES[0].voltage,-70);assert.equal(ACTION_POTENTIAL_PHASES[2].voltage,30);assert.match(ACTION_POTENTIAL_PHASES[3].channels,/inactivated/);});
 test("phase lookup returns a copy and rejects invalid indices",()=>{const p=getActionPotentialPhase(0);p.name="changed";assert.equal(getActionPotentialPhase(0).name,"Resting potential");assert.equal(getActionPotentialPhase(-1),null);assert.equal(getActionPotentialPhase(6),null);});
 test("subthreshold stimulus does not trigger vesicle release",()=>{const r=simulateChemicalSynapse({stimulus:34});assert.equal(r.actionPotentialTriggered,false);assert.equal(r.vesicleRelease,0);assert.equal(r.postsynapticResponse,false);});
