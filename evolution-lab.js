@@ -26,6 +26,20 @@ import { createEvolutionSimulation } from "./evolution-engine.js";
       const col=index%12,row=Math.floor(index/12),x=28+col*43,y=28+row*39;
       return "<circle cx='"+x+"' cy='"+y+"' r='10' class='"+trait+"' aria-label='"+trait+" phenotype'></circle>";
     }).join("");
+    const trace=$("#evolutionHistoryTrace");
+    if(trace){
+      const points=state.history.slice(-50);
+      const coords=points.map((point,index)=>{
+        const x=points.length===1?260:12+index/(points.length-1)*496;
+        const y=112-point.darkFrequency*96;
+        return x.toFixed(1)+","+y.toFixed(1);
+      }).join(" ");
+      trace.setAttribute("points",coords);
+      const latest=points[points.length-1];
+      $("#evolutionHistoryMarker").setAttribute("cx",points.length===1?260:508);
+      $("#evolutionHistoryMarker").setAttribute("cy",112-latest.darkFrequency*96);
+      $("#evolutionHistoryLabel").textContent="Dark phenotype frequency · "+Math.round(latest.darkFrequency*100)+"%";
+    }
     const matching=environment.value==="dark"?dark:light,nonmatching=state.populationSize-matching;
     $("#evolutionFitness").textContent=mechanism.value==="selection"
       ?"Illustrative relative fitness — "+(environment.value==="dark"?"dark":"light")+" phenotype: 1.00; alternative: "+(1-Number(pressure.value)/100*.8).toFixed(2)
