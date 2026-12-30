@@ -129,3 +129,18 @@ The simulator derives complementary sequences from the entered template and expo
 The model follows the core principles that DNA polymerases extend a primer in the 5′→3′ direction, the leading strand is synthesised continuously, the lagging strand is synthesised in fragments, RNA primers are replaced, and ligase seals remaining nicks. Background references: [OpenStax, DNA Replication](https://openstax.org/books/concepts-biology/pages/9-2-dna-replication) and [NCBI Bookshelf, DNA Replication Mechanisms](https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/).
 
 The new simulator is isolated from the existing 3D renderer and inheritance calculator. Android browser/WebGL testing remains necessary before treating this development branch as fully release-ready.
+
+
+## Genetics Laboratory — molecular process engines
+
+The Genetics Laboratory includes a deterministic DNA replication walkthrough plus sequence-driven gene-expression experiments:
+
+- **Transcription:** enter a coding DNA strand 5′→3′ and generate the corresponding mRNA. The paired template is shown 3′→5′. Promoter recognition, transcription-bubble formation, elongation, termination and eukaryotic RNA-processing concepts are described.
+- **Translation:** enter mRNA and decode from the first AUG in the standard genetic code, listing codons, amino acids and stop-codon detection.
+- **Mutation explorer:** compare substitution, insertion and deletion variants and inspect the predicted coding-sequence translation consequences.
+- **Inheritance:** the existing Punnett-square tool remains a simplified single-gene, complete-dominance probability model.
+- **3D genetics scene:** schematic enlarged models of DNA, chromosome, replication proteins, RNA polymerase, ribosome, tRNA and peptide are visual teaching aids, not atomic structures.
+
+The sequence engines are educational abstractions. They do not model full promoter/regulatory architecture, intron annotation, real molecular kinetics, all translation initiation/elongation factors, or every organism-specific pathway. A mutation's biological effect cannot be inferred from sequence alone without gene, transcript, organism and cellular context.
+
+Use the controls in the Genetics Laboratory to run each experiment. Sequence inputs are validated and the tools are designed to remain usable independently of WebGL availability.
