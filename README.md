@@ -220,3 +220,8 @@ See [QUALITY_ASSURANCE.md](QUALITY_ASSURANCE.md) for the distinction between aut
 ## Cell Lab: advanced processes
 
 The Cell Lab includes guided teaching experiments for mitosis and meiosis, protein trafficking through the endomembrane system, GPCR and receptor-tyrosine-kinase signalling examples, and intrinsic/extrinsic apoptosis. These are stepwise conceptual models with explicit simplifications, not molecularly exact simulations or quantitative predictors.
+
+
+## Cell-cycle checkpoints
+
+A fifth advanced Cell Lab investigation models the G1/S, G2/M and spindle-assembly checkpoints. Users can vary nutrient and growth-factor conditions, DNA damage, replication completion and chromosome attachment to explore why progression may pause. This is a qualitative teaching model, not a quantitative cell-fate predictor.
