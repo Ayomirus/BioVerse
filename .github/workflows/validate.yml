@@ -38,6 +38,7 @@ jobs:
           node --check cell-cycle.js
           node --check microbiology-engine.js
           node --check microbiology-lab.js
+          node --check microbiology-immune-lab.js
       - name: Test molecular process engine
         run: node --experimental-default-type=module --test tests/*.test.mjs
       - name: Validate website structure
