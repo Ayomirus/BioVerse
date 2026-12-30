@@ -323,3 +323,10 @@ These are reproducible stochastic teaching models, not species-specific forecast
 A third Evolution experiment compares directional, stabilizing and disruptive selection acting on a continuously varying trait. The teaching model creates a finite population with normally distributed inherited trait values, applies an illustrative fitness curve, samples parents according to relative fitness and adds normally distributed inherited variation to offspring. It reports the final mean, standard deviation and trait histogram.
 
 The model is an abstract demonstration of how selection can shift or reshape a trait distribution. It does not infer genetic architecture, heritability, real organism fitness, or the causes of a measured trait distribution. Its fitness curves and variation parameters are illustrative.
+
+
+### Evolution 4.4 — Phylogenetics and cladistics
+
+The Evolution Lab now includes a small character matrix for five vertebrate taxa and three candidate rooted trees. It scores each candidate using Fitch parsimony: for each binary character, the algorithm calculates the minimum number of state changes required by that tree. Learners can inspect the character-by-character score and compare the total number of inferred changes.
+
+The lowest score is only the most parsimonious candidate among the three supplied trees under this simplified matrix. This is not a sequence-based phylogenetic inference, does not establish the true tree of life, and has no statistical branch support. The character matrix is an illustrative teaching dataset, not a curated empirical dataset.
