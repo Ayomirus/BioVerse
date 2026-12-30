@@ -23,3 +23,24 @@ export const VIRAL_REPLICATION_STAGES=Object.freeze([
  {title:"Release",label:"Progeny released",detail:"New particles leave by budding, exocytosis or cell lysis, depending on the virus. Released particles may infect susceptible cells."}
 ].map(Object.freeze));
 export function getViralReplicationStage(index){return Number.isInteger(index)&&index>=0&&index<VIRAL_REPLICATION_STAGES.length?{...VIRAL_REPLICATION_STAGES[index]}:null;}
+
+
+/** BioVerse Microbiology 2.0 — conceptual innate/adaptive immune-response teaching model. */
+export const IMMUNE_RESPONSE_STAGES=Object.freeze([
+ {title:"Barrier defence",time:"Before entry",detail:"Skin, mucosal epithelia, mucus, cilia, antimicrobial molecules and normal microbiota reduce the chance that microbes establish an infection. Barrier integrity changes the illustrative entry pressure in this experiment."},
+ {title:"Innate recognition",time:"Minutes to hours",detail:"Pattern-recognition receptors detect conserved microbial or damage-associated patterns. Cells and soluble mediators initiate local innate responses; recognition is not the same as identifying every pathogen species."},
+ {title:"Inflammation and recruitment",time:"Hours",detail:"Cytokines and chemokines coordinate vascular changes and recruit leukocytes. Neutrophils and monocytes can enter affected tissue; inflammation is protective but can also damage tissue if excessive."},
+ {title:"Phagocytosis and early control",time:"Hours to days",detail:"Neutrophils and macrophages engulf microbes, then use phagolysosomal enzymes and antimicrobial mechanisms to destroy many pathogens. Some microbes evade or survive these defences."},
+ {title:"Antigen presentation",time:"Hours to days",detail:"Dendritic cells process antigen and present peptide fragments on MHC molecules. They provide co-stimulation and cytokine signals that help activate appropriate T cells in secondary lymphoid organs."},
+ {title:"Clonal expansion",time:"Days",detail:"Antigen-specific B and T lymphocytes that receive the required signals proliferate and differentiate. The response is selective: lymphocytes with suitable receptors expand rather than every lymphocyte responding."},
+ {title:"Effector response",time:"Days onward",detail:"Antibodies can neutralise pathogens, promote opsonisation and activate complement. Helper T cells coordinate responses; cytotoxic T cells can kill infected host cells. Which mechanisms dominate depends on the pathogen and tissue."},
+ {title:"Memory",time:"After the response",detail:"Some activated B and T cells persist as memory cells, enabling a faster or stronger response after a later encounter with a related antigen. Memory is antigen-specific and is not guaranteed to prevent reinfection."}
+].map(Object.freeze));
+export function getImmuneResponseStage(index){return Number.isInteger(index)&&index>=0&&index<IMMUNE_RESPONSE_STAGES.length?{...IMMUNE_RESPONSE_STAGES[index]}:null;}
+export function simulateImmuneResponse({pathogenLoad=55,barrierIntegrity=70,priorExposure=0}={}){
+ const clamp=(value,min,max,fallback=min)=>Math.max(min,Math.min(max,Number.isFinite(Number(value))?Number(value):fallback));
+ const load=clamp(pathogenLoad,0,100,55),barrier=clamp(barrierIntegrity,0,100,70),memory=clamp(priorExposure,0,100,0);
+ const entryPressure=load*(1-barrier/100),innateActivation=clamp(entryPressure*.82,0,100),adaptiveActivation=clamp(entryPressure*(.34+memory/155),0,100);
+ const estimatedOnsetHours=Number((72-memory*.48).toFixed(1)),responseBalance=clamp(innateActivation*.42+adaptiveActivation*.58,0,100);
+ return {pathogenLoad:load,barrierIntegrity:barrier,priorExposure:memory,entryPressure:Number(entryPressure.toFixed(1)),innateActivation:Number(innateActivation.toFixed(1)),adaptiveActivation:Number(adaptiveActivation.toFixed(1)),estimatedOnsetHours,responseBalance:Number(responseBalance.toFixed(1)),interpretation:entryPressure<10?"Barrier protection limits the modelled entry pressure.":memory>50?"Prior exposure raises the modelled adaptive response.":"The model shows an early innate response followed by a slower adaptive response.",note:"Dimensionless educational model only. It is not a diagnosis, infection-risk calculator, vaccine-effect estimate or treatment predictor. Real immune responses depend on pathogen biology, host genetics, tissue, age, health, dose, route and many interacting pathways."};
+}
