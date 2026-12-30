@@ -66,3 +66,8 @@ Run these checks on a desktop browser and on a real Android phone:
 ## Release status
 
 A milestone is not fully accepted until automated checks pass, manual desktop and Android checks are performed, scientific explanations are reviewed, and the deployed website is inspected. Record any failures and the commit that resolves them before marking a milestone complete.
+
+
+## Neuroscience engine coverage
+
+The test suite covers the six-stage action-potential walkthrough, safe phase lookup, synaptic threshold behaviour, calcium-dependent vesicle release, postsynaptic receptor blockade and input clamping. The synapse engine is a conceptual teaching model, not a quantitative electrophysiology simulator.
