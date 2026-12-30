@@ -156,3 +156,12 @@ The Cell Lab adds two interactive, parameter-driven teaching experiments alongsi
 The transport experiment is a conceptual model, not a measured kinetic simulation: it does not model specific transporter structures, membrane voltage, ion stoichiometry or detailed saturation curves. Osmosis is described in terms of water movement toward the higher solute concentration. The respiration experiment uses an approximate 30–32 ATP per glucose for typical eukaryotic aerobic respiration; actual yields vary with cell type and metabolic conditions. In the human-cell no-oxygen branch, fermentation regenerates NAD⁺ and does not add ATP beyond glycolysis.
 
 These experiments are implemented in the standalone cell-processes.js module and do not replace or modify the existing 3D cell, organelle models or Genetics Lab.
+
+
+## BioVerse 4.0 — Evolution Laboratory
+
+The Evolution Lab introduces a population-level experiment in which learners can compare natural selection with genetic drift across generations. Users can change the environment, selection strength and mutation rate, advance one or ten generations, and apply a population bottleneck. The interface displays phenotype counts and frequencies as the population changes.
+
+The model is a deliberately simplified haploid, two-phenotype teaching simulation with inherited traits, symmetric mutation and finite-population sampling. Selection changes expected reproductive contribution when a phenotype matches the selected environment; drift uses equal expected fitness and changes frequencies through random sampling. A bottleneck reduces the breeding population to a small random sample before the next expansion.
+
+This is not a complete population-genetics model: it omits sexual reproduction, age structure, migration, recombination, dominance, multiple loci, explicit genotype frequencies and changing ecological interactions. Its illustrative fitness values should not be interpreted as measured biological estimates.

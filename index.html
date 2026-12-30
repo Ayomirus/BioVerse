@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.3.0">
+  <link rel="stylesheet" href="styles.css?v=4.0.0">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -23,6 +23,7 @@
       <a class="nav-link" href="#explore">Explore</a>
       <a class="nav-link" href="#cell-lab">Cell Lab</a>
       <a class="nav-link" href="#genetics-lab">Genetics Lab</a>
+      <a class="nav-link" href="#evolution-lab">Evolution Lab</a>
       <a class="nav-link" href="#quiz">Knowledge check</a>
     </nav>
     <a class="github-link" href="https://github.com/Ayomirus/BioVerse" target="_blank" rel="noreferrer"><span class="github-dot">↗</span> GitHub</a>
@@ -93,7 +94,7 @@
         </article>
         <article class="topic-card" data-category="Biology" data-search="evolution natural selection adaptation species">
           <div class="topic-visual evolution-visual"><div class="evo-rings"><b>EVOLVE</b></div><span class="visual-index">BIO / 003</span></div>
-          <div class="topic-content"><div class="card-kicker">EVOLUTION <span>• 7 MIN READ</span></div><h3>How life changes over time</h3><p>Understand natural selection, adaptation and the branching tree of life.</p><a href="#article-evolution" class="card-link">Explore evolution <span>↗</span></a></div>
+          <div class="topic-content"><div class="card-kicker">EVOLUTION <span>• 7 MIN READ</span></div><h3>How life changes over time</h3><p>Understand natural selection, adaptation and the branching tree of life.</p><a href="#evolution-lab" class="card-link">Enter Evolution Lab <span>↗</span></a></div>
         </article>
         <article class="topic-card" data-category="Human body" data-search="brain neurons nervous system human body">
           <div class="topic-visual brain-visual"><div class="brain-shape">◉</div><span class="visual-index">HUM / 001</span></div>
@@ -265,6 +266,32 @@
         </article>
       </div>
     </section>
+    <section class="evolution-section" id="evolution-lab">
+      <div class="section-wrap">
+        <div class="evolution-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 003</div><h2>Watch populations <span class="gradient-text">evolve.</span></h2><p>Change an environment, apply a selection pressure, and follow inherited variation across generations. Then compare natural selection with genetic drift.</p></div><div class="evolution-principle"><b>Evolution is population change.</b><span>Individuals vary. Heritable traits differ in reproductive success. Allele frequencies shift over generations.</span></div></div>
+        <div class="evolution-lab-card" id="evolutionLab">
+          <div class="evolution-lab-top"><span>POPULATION EXPERIMENT / 001</span><span class="evolution-live">● SIMULATION READY</span></div>
+          <div class="evolution-workspace">
+            <div class="evolution-controls">
+              <label for="evolutionEnvironment">ENVIRONMENT<select id="evolutionEnvironment"><option value="dark">Dark substrate</option><option value="light">Light substrate</option></select></label>
+              <label for="evolutionMechanism">EVOLUTIONARY MECHANISM<select id="evolutionMechanism"><option value="selection">Natural selection</option><option value="drift">Genetic drift (neutral)</option></select></label>
+              <div class="evolution-slider"><label for="selectionPressure">Selection strength <output id="evolutionPressureValue">50%</output></label><input id="selectionPressure" type="range" min="0" max="100" value="50"></div>
+              <div class="evolution-slider"><label for="mutationRate">Mutation rate per offspring <output id="evolutionMutationValue">2%</output></label><input id="mutationRate" type="range" min="0" max="20" value="2"></div>
+              <div class="evolution-actions"><button class="lab-tool-button" id="evolutionNext" type="button">Next generation →</button><button class="lab-tool-button" id="evolutionRunTen" type="button">Run 10 generations</button><button class="lab-tool-button" id="evolutionBottleneck" type="button">Apply bottleneck</button><button class="lab-tool-button" id="evolutionReset" type="button">Reset population</button></div>
+              <p class="evolution-fitness" id="evolutionFitness">Illustrative relative fitness — dark phenotype: 1.00; alternative: 0.60</p>
+            </div>
+            <div class="evolution-observatory">
+              <div class="evolution-stats"><div><span>GENERATION</span><b id="evolutionGeneration">00</b></div><div><span>POPULATION</span><b id="evolutionPopulationCount">120 organisms</b></div></div>
+              <div class="evolution-habitat"><div class="evolution-habitat-label"><span>PHENOTYPE DISTRIBUTION</span><span>SCHEMATIC POPULATION</span></div><svg id="evolutionPopulation" class="evolution-population dark" viewBox="0 0 520 420" role="img" aria-label="Population of organisms represented by circles; dark and light circles indicate two inherited phenotypes."></svg></div>
+              <div class="evolution-frequency"><div><span>DARK PHENOTYPE</span><b id="evolutionDarkCount">0</b><strong id="evolutionDarkFrequency">0%</strong><div class="evolution-frequency-track"><i id="evolutionDarkBar"></i></div></div><div><span>LIGHT PHENOTYPE</span><b id="evolutionLightCount">0</b><strong id="evolutionLightFrequency">0%</strong><div class="evolution-frequency-track"><i id="evolutionLightBar"></i></div></div></div>
+              <div class="evolution-observation" aria-live="polite"><b>What is happening?</b><p id="evolutionObservation">A starting population has been created. Choose an environment and mechanism, then advance generations to observe how frequencies change.</p></div>
+            </div>
+          </div>
+          <div class="evolution-explainer-grid"><article><b>Natural selection</b><p>Individuals with heritable traits better suited to the current environment tend, on average, to leave more offspring. The environment does not create a needed mutation.</p></article><article><b>Genetic drift</b><p>Chance sampling changes allele frequencies, especially in small populations. Drift can increase or remove variants regardless of whether they are beneficial.</p></article><article><b>Mutation</b><p>Mutation introduces new genetic variation. It is not directed toward what an organism needs; its effects depend on context.</p></article></div>
+          <p class="evolution-model-note">Model scope: a simplified haploid, two-phenotype population with inherited traits, symmetric mutation and finite-population sampling. Fitness values are illustrative. It omits sexual reproduction, age structure, migration, recombination, dominance, multiple loci and changing ecological interactions; real evolution is more complex.</p>
+        </div>
+      </div>
+    </section>
     <section class="article-section section-wrap" id="articles">
       <div class="section-heading"><div><div class="eyebrow">SCIENCE, MADE CLEAR</div><h2>Big ideas. <span class="gradient-text">Clear thinking.</span></h2></div><p>Start with the core idea, then follow the evidence.</p></div>
       <div class="article-list">
@@ -297,5 +324,6 @@
   <footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span>BIO<span class="brand-accent">VERSE</span></span></a><span>Explore life. Understand science.</span><span>BUILT WITH CURIOSITY · <span id="year"></span></span></footer>
   <script src="script.js?v=3.2.0"></script>
   <script src="cell-processes.js?v=3.3.0"></script>
+  <script src="evolution-lab.js?v=4.0.0"></script>
 </body>
 </html>
