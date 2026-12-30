@@ -392,6 +392,41 @@
             <div class="cell-experiment-result" aria-live="polite"><b id="synapseResult">Ready to investigate</b><p id="synapseDetail">Trigger a presynaptic event to follow calcium entry, vesicle release and postsynaptic receptor activation.</p></div>
             <small class="cell-model-note">Simplified chemical synapse model. It does not represent a specific neurotransmitter, receptor subtype, reuptake pathway or real release probability.</small>
           </article>
+        <div class="neuroscience-advanced-grid">
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 003 · TRANSMITTER IDENTITY</span><h3>Different chemical messengers</h3>
+            <p>A transmitter's effect depends on its receptor and the cell or circuit receiving it. Select a messenger and receptor family.</p>
+            <div class="neuro-select-row"><label for="neuroTransmitter">Neurotransmitter</label><select id="neuroTransmitter"><option value="glutamate">Glutamate</option><option value="gaba">GABA</option><option value="acetylcholine">Acetylcholine</option><option value="dopamine">Dopamine</option><option value="serotonin">Serotonin</option></select></div>
+            <div class="neuro-select-row"><label for="neuroReceptor">Receptor family</label><select id="neuroReceptor"><option value="ionotropic">Ionotropic · fast channel</option><option value="metabotropic">Metabotropic · G-protein</option></select></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="neuroTransmitterName">Glutamate</b><p id="neuroTransmitterRole">Major excitatory transmitter in the CNS.</p><small id="neuroTransmitterMechanism">Ionotropic receptors usually produce excitatory cation conductance.</small></div>
+            <small class="cell-model-note">Examples are representative, not universal: receptor subtype, location and circuit determine the response. Dopamine and serotonin are especially context-dependent modulators.</small>
+          </article>
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 004 · SYNAPTIC PLASTICITY</span><h3>Strengthen or weaken a synapse</h3>
+            <p>Explore a simplified activity-dependent model of long-term potentiation (LTP) and depression (LTD).</p>
+            <div class="cell-range-row"><label for="plasticityCalcium">Postsynaptic calcium signal <output id="plasticityCalciumValue">70%</output></label><input id="plasticityCalcium" type="range" min="0" max="100" value="70"></div>
+            <div class="cell-range-row"><label for="plasticityFrequency">Stimulation frequency <output id="plasticityFrequencyValue">40%</output></label><input id="plasticityFrequency" type="range" min="0" max="100" value="40"></div>
+            <div class="cell-range-row"><label for="plasticityRepetitions">Repeated stimulation <output id="plasticityRepetitionsValue">8</output></label><input id="plasticityRepetitions" type="range" min="0" max="20" value="8"></div>
+            <div class="neuro-plasticity-meter"><span>RELATIVE SYNAPTIC STRENGTH</span><b id="plasticityStrength">56.9 / 100</b><i><em id="plasticityStrengthBar"></em></i></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="plasticityState">LTP-like strengthening</b><p id="plasticityDetail">Repeated activity and a strong calcium signal can favour lasting synaptic strengthening in this teaching model.</p></div>
+          </article>
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 005 · NEURAL INTEGRATION</span><h3>Sum incoming signals</h3>
+            <p>Excitatory and inhibitory inputs combine at the neuron. Repeated inputs can also summate over time.</p>
+            <div class="cell-range-row"><label for="neuroExcitatory">Excitatory inputs <output id="neuroExcitatoryValue">4</output></label><input id="neuroExcitatory" type="range" min="0" max="20" value="4"></div>
+            <div class="cell-range-row"><label for="neuroInhibitory">Inhibitory inputs <output id="neuroInhibitoryValue">1</output></label><input id="neuroInhibitory" type="range" min="0" max="20" value="1"></div>
+            <div class="cell-range-row"><label for="neuroTemporal">Temporal input rate <output id="neuroTemporalValue">4</output></label><input id="neuroTemporal" type="range" min="0" max="10" value="4"></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="neuroSummationResult">Net depolarising input</b><p id="neuroSummationDetail">Adjust inputs to see whether the modelled neuron reaches threshold.</p></div>
+          </article>
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 006 · AXON CONDUCTION</span><h3>Why myelin matters</h3>
+            <p>Compare an illustrative conduction estimate for myelinated and unmyelinated axons.</p>
+            <div class="cell-range-row"><label for="neuroAxonDiameter">Axon diameter <output id="neuroAxonDiameterValue">2.0 μm</output></label><input id="neuroAxonDiameter" type="range" min=".1" max="20" step=".1" value="2"></div>
+            <label class="cell-check"><input id="neuroMyelinated" type="checkbox" checked> Myelin present</label>
+            <div class="cell-experiment-result" aria-live="polite"><b id="neuroConductionVelocity">7.78 relative units</b><p id="neuroConductionDetail">Estimated travel time across the illustrative axon: 128.5 ms.</p></div>
+            <div class="neuro-refractory" aria-live="polite"><b id="neuroRefractoryState">Outside the main refractory interval</b><p id="neuroRefractoryDetail">The membrane is at rest or returning to rest; excitability depends on channel state and inputs.</p></div>
+          </article>
+        </div>
         </div>
       </div>
     </section>
@@ -475,7 +510,7 @@
   <script src="script.js?v=12.2.0"></script>
   <script src="cell-processes.js?v=3.3.0"></script>
   <script type="module" src="evolution-lab.js?v=4.1.0"></script>
-  <script type="module" src="neuroscience-lab.js?v=5.2.0"></script>
+  <script type="module" src="neuroscience-lab.js?v=5.3.0"></script>
   <script type="module" src="physiology-lab.js?v=6.2.0"></script>
   <script type="module" src="cosmos-explorer.js?v=7.1.0"></script>
   <script type="module" src="learning-pathways.js?v=8.0.0"></script>
