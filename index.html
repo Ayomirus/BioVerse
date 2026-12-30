@@ -506,6 +506,18 @@
             <div class="cell-experiment-result" aria-live="polite"><b id="ecResult">Contraction response</b><p id="ecDetail">Adjust calcium and ATP to explore excitation–contraction coupling.</p></div>
             <small class="cell-model-note">ATP supports myosin cross-bridge cycling and active Ca²⁺ reuptake during relaxation. Force is a conceptual index, not a measured physiological value.</small>
           </article>
+
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 015 · NEURAL EXCITABILITY</span><h3>Will the axon fire again?</h3>
+            <p>Change stimulus strength and the interval after a previous impulse. Explore threshold, all-or-none firing and absolute versus relative refractory periods.</p>
+            <div class="cell-range-row"><label for="axonStimulus">Stimulus strength <output id="axonStimulusValue">70%</output></label><input id="axonStimulus" type="range" min="0" max="100" value="70"></div>
+            <div class="cell-range-row"><label for="axonInterval">Time since previous impulse <output id="axonIntervalValue">10.0 ms</output></label><input id="axonInterval" type="range" min="0" max="20" step="0.5" value="10"></div>
+            <label class="cell-check"><input id="axonMyelinated" type="checkbox" checked> Myelinated axon</label>
+            <div class="neuro-plasticity-meter"><span>ILLUSTRATIVE FIRING THRESHOLD</span><b id="axonThreshold">55%</b><i><em id="axonThresholdBar" style="width:55%"></em></i></div>
+            <div class="neuro-reflex-path"><b id="axonSignal">ACTION POTENTIAL</b><i>→</i><b id="axonTravel">55 m/s · 1.82 ms</b></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="axonMode">Saltatory conduction</b><p id="axonDetail">Change the controls to investigate axonal excitability.</p></div>
+            <small class="cell-model-note">All-or-none firing means stimulus strength changes whether threshold is reached, not the amplitude of a successfully generated action potential. Myelinated axons regenerate the signal at nodes of Ranvier; unmyelinated axons regenerate it continuously.</small>
+          </article>
         </div>
       </div>
     </section>
@@ -589,7 +601,7 @@
   <script src="script.js?v=12.2.0"></script>
   <script src="cell-processes.js?v=3.3.0"></script>
   <script type="module" src="evolution-lab.js?v=4.1.0"></script>
-  <script type="module" src="neuroscience-lab.js?v=5.6.0"></script>
+  <script type="module" src="neuroscience-lab.js?v=5.7.0"></script>
   <script type="module" src="physiology-lab.js?v=6.2.0"></script>
   <script type="module" src="cosmos-explorer.js?v=7.1.0"></script>
   <script type="module" src="learning-pathways.js?v=8.0.0"></script>
