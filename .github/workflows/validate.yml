@@ -50,6 +50,7 @@ jobs:
           node --check microbiology-lab.js
           node --check microbiology-immune-lab.js
           node --check microbiology-hgt-lab.js
+          node --check microbiology-biofilm-lab.js
           node --check ecology-engine.js
           node --check ecology-lab.js
           node --check ecology-trophic-lab.js
