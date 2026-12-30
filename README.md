@@ -395,3 +395,10 @@ The renal experiment now distinguishes filtered solute load, tubular reabsorptio
 The solute balance is represented as **excretion = filtered load − reabsorbed load + secreted load**. Fractional excretion can exceed 100% when tubular secretion adds more solute than was filtered. The water-balance calculation remains deliberately simplified and independent of solute transport; it does not model nephron segments, transporters, medullary countercurrent multiplication, plasma osmolality or clinical kidney function.
 
 The 6.4 update also removes a duplicate Ecology script include and improves the renal output labels and small-screen layout.
+
+
+## BioVerse 6.5 — acid–base physiology laboratory
+
+A new acid–base experiment lets learners adjust sodium, chloride, bicarbonate and arterial carbon dioxide. It calculates pH with the Henderson–Hasselbalch relationship, calculates the anion gap, classifies a simplified primary acidifying/alkalinising pattern and compares selected values with expected compensation rules. Acute versus chronic settings alter the illustrative renal compensation estimate for respiratory disorders.
+
+The compensation rules are teaching approximations, not a substitute for clinical interpretation. The anion gap is not albumin-corrected, laboratory reference intervals vary, and the classifier does not replace assessment of patient context, oxygenation, lactate, renal function or other causes of mixed disorders. This is not a diagnostic or treatment tool.
