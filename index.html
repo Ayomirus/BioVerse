@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6.0.0">
+  <link rel="stylesheet" href="styles.css?v=7.0.0">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -26,6 +26,7 @@
       <a class="nav-link" href="#evolution-lab">Evolution Lab</a>
       <a class="nav-link" href="#neuroscience-lab">Neuroscience</a>
       <a class="nav-link" href="#physiology-lab">Physiology</a>
+      <a class="nav-link" href="#cosmos-explorer">Cosmos</a>
       <a class="nav-link" href="#quiz">Knowledge check</a>
     </nav>
     <a class="github-link" href="https://github.com/Ayomirus/BioVerse" target="_blank" rel="noreferrer"><span class="github-dot">↗</span> GitHub</a>
@@ -108,7 +109,7 @@
         </article>
         <article class="topic-card" data-category="Space" data-search="astronomy stars galaxies universe planets space">
           <div class="topic-visual space-visual"><div class="planet planet-one"></div><div class="planet planet-two"></div><span class="visual-index">COS / 001</span></div>
-          <div class="topic-content"><div class="card-kicker">ASTRONOMY <span>• 8 MIN READ</span></div><h3>A universe of galaxies</h3><p>Zoom out to explore stars, galaxies and the observable universe.</p><a href="#article-space" class="card-link">Explore the cosmos <span>↗</span></a></div>
+          <div class="topic-content"><div class="card-kicker">ASTRONOMY <span>• 8 MIN READ</span></div><h3>A universe of galaxies</h3><p>Zoom out to explore stars, galaxies and the observable universe.</p><a href="#cosmos-explorer" class="card-link">Launch Cosmos Explorer <span>↗</span></a></div>
         </article>
       </div>
       <p class="empty-state" id="emptyState" hidden>No matching topics yet. Try another search.</p>
@@ -340,6 +341,17 @@
         <div class="physiology-concepts"><article><span>01 / CARDIOVASCULAR</span><h3>Move the blood</h3><p>The heart generates pressure to drive blood through pulmonary and systemic circuits. Cardiac output is heart rate multiplied by stroke volume.</p></article><article><span>02 / RESPIRATORY</span><h3>Exchange gases</h3><p>Ventilation moves air; diffusion across the alveolar-capillary membrane exchanges O₂ and CO₂. Blood transports these gases between lungs and tissues.</p></article><article><span>03 / RENAL</span><h3>Regulate the internal fluid</h3><p>Kidneys filter plasma and selectively reabsorb water and solutes. ADH increases collecting-duct water permeability when water conservation is needed.</p></article><article><span>04 / ENDOCRINE</span><h3>Coordinate with hormones</h3><p>Insulin and glucagon help regulate blood glucose. Hormones also coordinate fluid balance, metabolism, stress responses and longer-term adaptation.</p></article></div>
       </div>
     </section>
+    <section class="cosmos-section" id="cosmos-explorer">
+      <div class="section-wrap">
+        <div class="cosmos-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / COSMOS 007</div><h2>Explore our <span class="gradient-text">solar system.</span></h2><p>Travel through the planetary neighbourhood, compare worlds and advance model time to see how orbital periods differ.</p></div><div class="cosmos-principle"><b>Gravity shapes planetary motion.</b><span>Planets orbit the Sun because its gravity and their forward motion combine to produce curved trajectories.</span></div></div>
+        <div class="cosmos-model-card"><div class="cosmos-card-top"><span>3D SOLAR SYSTEM / HELIOCENTRIC VIEW</span><span class="live-indicator" id="cosmosStatus">● 3D MODEL LOADING</span></div><div class="cosmos-stage" id="cosmosStage"></div><div class="cosmos-model-controls"><button class="lab-tool-button" id="cosmosResetView" type="button">Reset view</button><span>DRAG TO ROTATE · PINCH OR SCROLL TO ZOOM</span></div><p class="cosmos-note">Scale is intentionally compressed: planetary sizes and orbital distances are not to scale. Orbits are drawn as circles and inclinations/eccentricities are simplified. Orbital periods use approximate sidereal values; the animation is an educational model, not an ephemeris.</p></div>
+        <div class="cosmos-explorer-grid"><div class="cosmos-planet-picker"><span class="molecular-kicker">SELECT A WORLD</span><div class="cosmos-planet-buttons">
+          <button type="button" data-cosmos-planet="0">Mercury</button><button type="button" data-cosmos-planet="1">Venus</button><button type="button" data-cosmos-planet="2" class="active" aria-pressed="true">Earth</button><button type="button" data-cosmos-planet="3">Mars</button><button type="button" data-cosmos-planet="4">Jupiter</button><button type="button" data-cosmos-planet="5">Saturn</button><button type="button" data-cosmos-planet="6">Uranus</button><button type="button" data-cosmos-planet="7">Neptune</button>
+        </div><div class="cosmos-selected"><span id="cosmosSelectedType">Terrestrial planet</span><h3 id="cosmosSelectedName">Earth</h3><p id="cosmosSelectedDescription"></p><div class="cosmos-facts"><div><small>Mean distance</small><b id="cosmosDistance">1.00 AU</b></div><div><small>Orbital period</small><b id="cosmosPeriod">365.3 days</b></div><div><small>Diameter</small><b id="cosmosDiameter">12,742 km</b></div><div><small>Temperature</small><b id="cosmosTemperature">15 °C</b></div><div><small>Known moons</small><b id="cosmosMoons">1</b></div></div></div></div>
+          <div class="cosmos-time-card"><span class="molecular-kicker">ORBITAL TIME EXPERIMENT / 001</span><h3>Fast-forward the planets</h3><p>Advance the model through Earth days and compare how far each planet travels in the same elapsed time.</p><div class="cosmos-day-readout"><span id="cosmosDateNote">Elapsed model time: 0 Earth days</span><b id="cosmosDayValue">Day 0</b></div><input id="cosmosDay" type="range" min="0" max="36500" value="0" step="1" aria-label="Elapsed time in Earth days"><div class="cosmos-time-actions"><button class="lab-tool-button" id="cosmosPlay" type="button" aria-pressed="false">▶ Run orbits</button><button class="lab-tool-button" id="cosmosReset" type="button">Reset experiment</button></div><div class="cell-range-row"><label for="cosmosSpeed">Animation speed <output id="cosmosSpeedValue">30 days/s</output></label><input id="cosmosSpeed" type="range" min="1" max="300" value="30"></div><div class="cosmos-insight"><b>What to look for</b><p>Mercury completes an orbit much sooner than Earth. Neptune moves only a small fraction of its long orbital path over the same interval. This reflects Kepler's third law: more distant planets have longer orbital periods.</p></div></div>
+        </div>
+      </div>
+    </section>
     <section class="article-section section-wrap" id="articles">
       <div class="section-heading"><div><div class="eyebrow">SCIENCE, MADE CLEAR</div><h2>Big ideas. <span class="gradient-text">Clear thinking.</span></h2></div><p>Start with the core idea, then follow the evidence.</p></div>
       <div class="article-list">
@@ -375,5 +387,6 @@
   <script src="evolution-lab.js?v=4.0.0"></script>
   <script type="module" src="neuroscience-lab.js?v=5.0.0"></script>
   <script type="module" src="physiology-lab.js?v=6.0.0"></script>
+  <script type="module" src="cosmos-explorer.js?v=7.0.0"></script>
 </body>
 </html>
