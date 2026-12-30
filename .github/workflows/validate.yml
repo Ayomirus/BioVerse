@@ -2,7 +2,7 @@ name: Validate BioVerse
 
 on:
   push:
-    branches: ["main", "bioverse-2.3-mitochondrion-prototype", "bioverse-3.0-genetics-laboratory", "bioverse-3.3-cell-lab-processes"]
+    branches: ["main", "bioverse-2.3-mitochondrion-prototype", "bioverse-3.0-genetics-laboratory", "bioverse-3.3-cell-lab-processes", "bioverse-4.0-evolution-laboratory"]
   pull_request:
     branches: ["main"]
 
@@ -23,3 +23,4 @@ jobs:
           node --check organelle-models.js
           node --check genetics-lab.js
           node --check cell-processes.js
+          node --check evolution-lab.js
