@@ -14,6 +14,25 @@ baseChoices.forEach(button=>button.addEventListener("click",()=>{
   baseChoices.forEach(choice=>{choice.classList.toggle("correct",choice===button&&correct);choice.classList.toggle("incorrect",choice===button&&!correct);});
   if(baseFeedback)baseFeedback.textContent=correct?"Correct. Adenine pairs with thymine in DNA through two hydrogen bonds. In RNA, adenine pairs with uracil.":"Not quite. In DNA, adenine pairs with thymine (T). Guanine pairs with cytosine.";
 }));
+const parentOne=$("#parentOne"),parentTwo=$("#parentTwo"),crossButton=$("#calculateCross"),punnett=$("#punnettGrid"),crossSummary=$("#crossSummary"),inheritanceResult=$("#inheritanceResult");
+function calculateCross(){
+  if(!parentOne||!parentTwo||!punnett)return;
+  const p1=[...parentOne.value],p2=[...parentTwo.value];
+  const order=a=>a.sort((x,y)=>x===y?0:x===x.toUpperCase()?-1:1);
+  const offspring=[];
+  for(const a of p1)for(const b of p2)offspring.push(order([a,b]).join(""));
+  const counts={AA:0,Aa:0,aa:0};offspring.forEach(g=>counts[g]++);
+  const pct=n=>Math.round(n/4*100);
+  punnett.replaceChildren();
+  const blank=document.createElement("span");blank.className="punnett-head";blank.textContent="×";punnett.append(blank);
+  p2.forEach(a=>{const h=document.createElement("span");h.className="punnett-head";h.textContent=a;punnett.append(h);});
+  p1.forEach((a,i)=>{const h=document.createElement("span");h.className="punnett-head";h.textContent=a;punnett.append(h);for(let j=0;j<2;j++){const cell=document.createElement("span");cell.className="punnett-cell";cell.textContent=offspring[i*2+j];punnett.append(cell);}});
+  const summary=parentOne.value+" × "+parentTwo.value;
+  if(crossSummary)crossSummary.textContent=summary;
+  if(inheritanceResult)inheritanceResult.textContent="Expected genotype proportions for "+summary+": "+pct(counts.AA)+"% AA, "+pct(counts.Aa)+"% Aa and "+pct(counts.aa)+"% aa. Assuming complete dominance, "+pct(counts.AA+counts.Aa)+"% are expected to show the dominant phenotype and "+pct(counts.aa)+"% the recessive phenotype.";
+}
+crossButton?.addEventListener("click",calculateCross);
+
 const questions=[
 {q:"Which organelle contains most of a eukaryotic cell's DNA?",a:["Ribosome","Nucleus","Golgi apparatus","Lysosome"],correct:1,why:"The nucleus houses most of a eukaryotic cell's genome. A small amount of DNA is also found in mitochondria (and in chloroplasts in plants)."},
 {q:"Which process allows plants to convert light energy into chemical energy?",a:["Cellular respiration","Fermentation","Photosynthesis","Diffusion"],correct:2,why:"Photosynthesis uses light energy to build energy-rich organic molecules from carbon dioxide and water."},
