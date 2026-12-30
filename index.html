@@ -462,6 +462,26 @@
             <div class="cell-experiment-result" aria-live="polite"><b id="neuroClearanceSummary">80% cleared</b><p id="neuroClearanceDetail">Clearance routes shape how long transmitter remains available to bind receptors.</p></div>
             <small class="cell-model-note">Different transmitters use different clearance routes. Acetylcholine is rapidly hydrolysed in the cleft; many others are cleared substantially by transporter uptake.</small>
           </article>
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 011 · SPINAL REFLEX</span><h3>Trace a stretch reflex</h3>
+            <p>Follow a muscle-spindle signal through a spinal circuit to an alpha motor neuron. Increase stretch, descending drive or spinal inhibition and observe the teaching-model output.</p>
+            <div class="cell-range-row"><label for="reflexStretch">Muscle stretch <output id="reflexStretchValue">65%</output></label><input id="reflexStretch" type="range" min="0" max="100" value="65"></div>
+            <div class="cell-range-row"><label for="reflexDrive">Descending drive <output id="reflexDriveValue">0%</output></label><input id="reflexDrive" type="range" min="0" max="100" value="0"></div>
+            <div class="cell-range-row"><label for="reflexInhibition">Spinal inhibition <output id="reflexInhibitionValue">15%</output></label><input id="reflexInhibition" type="range" min="0" max="100" value="15"></div>
+            <div class="neuro-reflex-path" aria-label="Muscle spindle to sensory afferent to spinal cord to motor neuron to muscle"><b id="reflexSpindle">MUSCLE SPINDLE</b><i>→</i><b id="reflexSpinal">SPINAL CORD</b><i>→</i><b id="reflexMotor">MOTOR UNIT</b><i>→</i><b id="reflexMuscle">MUSCLE</b></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="reflexResult">Stretch reflex response</b><p id="reflexDetail">Adjust stretch and spinal influence to explore the reflex pathway.</p></div>
+            <small class="cell-model-note">The monosynaptic Ia-to-alpha-motoneuron connection is simplified; reciprocal inhibition uses an inhibitory interneuron. This is not a diagnostic reflex assessment.</small>
+          </article>
+          <article class="neuroscience-experiment-card">
+            <span class="molecular-kicker">EXPERIMENT 012 · MOTOR CONTROL</span><h3>Recruit motor units to increase force</h3>
+            <p>As neural drive rises, progressively higher-threshold motor units join the active pool. Explore orderly recruitment and the effect of a simple fatigue factor.</p>
+            <div class="cell-range-row"><label for="motorCommand">Neural drive <output id="motorCommandValue">55%</output></label><input id="motorCommand" type="range" min="0" max="100" value="55"></div>
+            <div class="cell-range-row"><label for="motorFatigue">Fatigue factor <output id="motorFatigueValue">0%</output></label><input id="motorFatigue" type="range" min="0" max="100" value="0"></div>
+            <div class="neuro-motor-units"><div><b id="motorUnitOne">SLOW</b><span>Low threshold</span></div><div><b id="motorUnitTwo">FAST FR</b><span>Medium threshold</span></div><div><b id="motorUnitThree">FAST F</b><span>High threshold</span></div></div>
+            <div class="neuro-plasticity-meter"><span>ILLUSTRATIVE MUSCLE FORCE</span><b id="motorForce">55%</b><i><em id="motorForceBar" style="width:55%"></em></i></div>
+            <div class="cell-experiment-result" aria-live="polite"><b id="motorRecruitmentResult">2 of 3 motor-unit groups recruited</b><p id="motorRecruitmentDetail">Increase neural drive to recruit additional motor units.</p></div>
+            <small class="cell-model-note">This is a three-group teaching abstraction of the size principle, not a measured force curve or electromyogram. Real motor control also changes motor-neuron firing rates.</small>
+          </article>
         </div>
       </div>
     </section>
@@ -545,7 +565,7 @@
   <script src="script.js?v=12.2.0"></script>
   <script src="cell-processes.js?v=3.3.0"></script>
   <script type="module" src="evolution-lab.js?v=4.1.0"></script>
-  <script type="module" src="neuroscience-lab.js?v=5.4.0"></script>
+  <script type="module" src="neuroscience-lab.js?v=5.5.0"></script>
   <script type="module" src="physiology-lab.js?v=6.2.0"></script>
   <script type="module" src="cosmos-explorer.js?v=7.1.0"></script>
   <script type="module" src="learning-pathways.js?v=8.0.0"></script>
