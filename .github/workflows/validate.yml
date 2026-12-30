@@ -39,6 +39,7 @@ jobs:
           node --check microbiology-engine.js
           node --check microbiology-lab.js
           node --check microbiology-immune-lab.js
+          node --check microbiology-hgt-lab.js
       - name: Test molecular process engine
         run: node --experimental-default-type=module --test tests/*.test.mjs
       - name: Validate website structure
