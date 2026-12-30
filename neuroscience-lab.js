@@ -11,7 +11,7 @@
     let renderer,frame=0,signalActive=false,signalProgress=0,dragging=false,lastX=0,lastY=0;
     const scene=new THREE.Scene();
     const camera=new THREE.PerspectiveCamera(38,1,.1,100);
-    camera.position.set(0,0,8.4);
+    camera.position.set(0,0,mount.clientWidth/mount.clientHeight<1.5?10.5:8.4);
     const root=new THREE.Group();scene.add(root);
     scene.add(new THREE.HemisphereLight(0xb9eaff,0x172037,2));
     const key=new THREE.PointLight(0x62e6dc,65,15);key.position.set(2,4,5);scene.add(key);
@@ -67,12 +67,18 @@
         renderer.render(scene,camera);
       };
       animate();$("#neuronStatus").textContent="● INTERACTIVE 3D READY";
-      renderer.domElement.addEventListener("pointerdown",event=>{dragging=true;lastX=event.clientX;lastY=event.clientY;renderer.domElement.setPointerCapture(event.pointerId);});
-      renderer.domElement.addEventListener("pointermove",event=>{if(!dragging)return;root.rotation.y+=(event.clientX-lastX)*.009;root.rotation.x+=(event.clientY-lastY)*.006;lastX=event.clientX;lastY=event.clientY;});
-      const stop=()=>{dragging=false;};renderer.domElement.addEventListener("pointerup",stop);renderer.domElement.addEventListener("pointercancel",stop);
+      const activePointers=new Map();let pinchDistance=0;
+      renderer.domElement.addEventListener("pointerdown",event=>{activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});dragging=activePointers.size===1;if(activePointers.size===2){const points=[...activePointers.values()];pinchDistance=Math.hypot(points[0].x-points[1].x,points[0].y-points[1].y);}lastX=event.clientX;lastY=event.clientY;renderer.domElement.setPointerCapture(event.pointerId);});
+      renderer.domElement.addEventListener("pointermove",event=>{
+        if(!activePointers.has(event.pointerId))return;
+        activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+        if(activePointers.size===2){const points=[...activePointers.values()],distance=Math.hypot(points[0].x-points[1].x,points[0].y-points[1].y);if(pinchDistance)camera.position.z=Math.max(5,Math.min(13,camera.position.z-(distance-pinchDistance)*.025));pinchDistance=distance;return;}
+        if(!dragging)return;root.rotation.y+=(event.clientX-lastX)*.009;root.rotation.x+=(event.clientY-lastY)*.006;lastX=event.clientX;lastY=event.clientY;
+      });
+      const stop=event=>{activePointers.delete(event.pointerId);dragging=activePointers.size===1;pinchDistance=0;};renderer.domElement.addEventListener("pointerup",stop);renderer.domElement.addEventListener("pointercancel",stop);
       renderer.domElement.addEventListener("wheel",event=>{event.preventDefault();camera.position.z=Math.max(5,Math.min(12,camera.position.z+event.deltaY*.008));},{passive:false});
       $("#neuronSignal")?.addEventListener("click",()=>{signalProgress=0;signalActive=!signalActive;$("#neuronSignal").setAttribute("aria-pressed",String(signalActive));$("#neuronSignal").textContent=signalActive?"■ Stop impulse":"▶ Send impulse";});
-      $("#neuronResetView")?.addEventListener("click",()=>{root.rotation.set(0,0,0);camera.position.set(0,0,8.4);camera.lookAt(0,0,0);});
+      $("#neuronResetView")?.addEventListener("click",()=>{root.rotation.set(0,0,0);camera.position.set(0,0,mount.clientWidth/mount.clientHeight<1.5?10.5:8.4);camera.lookAt(0,0,0);});
       window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);observer.disconnect();renderer.dispose();},{once:true});
     }catch(error){$("#neuronStatus").textContent="● 3D UNAVAILABLE — INTERACTIVE DIAGRAMS REMAIN";$("#neuronStatus").classList.add("fallback");mount.innerHTML="<div class='neuron-fallback' role='img' aria-label='Neuron diagram fallback'><b>Neuron structure</b><span>Dendrites → Cell body → Myelinated axon → Axon terminals</span><small>Try a browser with WebGL enabled for the interactive 3D model.</small></div>";}
     }
