@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BioVerse — explore life, understand science. An open-source interactive science learning platform.">
+  <meta name="theme-color" content="#070b14">
+  <title>BioVerse — Explore Life. Understand Science.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="BioVerse home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>BIO<span class="brand-accent">VERSE</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Discover</a>
+      <a class="nav-link" href="#explore">Explore</a>
+      <a class="nav-link" href="#cell-lab">3D Lab</a>
+      <a class="nav-link" href="#quiz">Knowledge check</a>
+    </nav>
+    <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer"><span class="github-dot">↗</span> GitHub</a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> AN OPEN-SOURCE SCIENCE EXPERIENCE</div>
+        <h1>Explore life.<br><span class="gradient-text">Understand</span> the universe.</h1>
+        <p class="hero-description">Curiosity is the beginning of discovery. Explore biology, the human body, evolution and the cosmos through clear explanations and interactive learning.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#explore">Start exploring <span>↗</span></a>
+          <a class="button button-ghost" href="#cell-lab"><span class="play-icon">▶</span> Enter the 3D lab</a>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-item"><strong>01</strong><span>Curiosity first</span></div>
+          <div class="meta-line"></div>
+          <div class="meta-item"><strong>∞</strong><span>Things to discover</span></div>
+          <div class="meta-line"></div>
+          <div class="meta-item"><strong>Open</strong><span>Built by everyone</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Abstract glowing cell illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="hero-cell">
+          <div class="cell-core"></div><div class="cell-nucleus"></div>
+          <i class="organelle o1"></i><i class="organelle o2"></i><i class="organelle o3"></i><i class="organelle o4"></i>
+          <span class="cell-label label-a">CELL MEMBRANE</span><span class="cell-label label-b">NUCLEUS</span>
+          <span class="cell-label label-c">MITOCHONDRION</span>
+        </div>
+        <div class="float-chip chip-top"><span class="chip-dot cyan"></span> LIVING SYSTEMS <b>01</b></div>
+        <div class="float-chip chip-bottom"><span class="chip-dot violet"></span> MICRO TO MACRO <b>∞</b></div>
+        <div class="crosshair cross-one">＋</div><div class="crosshair cross-two">＋</div>
+      </div>
+    </section>
+
+    <section class="stats-strip section-wrap">
+      <div><span class="stat-number">06</span><span class="stat-label">Learning domains</span></div>
+      <div><span class="stat-number">01</span><span class="stat-label">Curiosity-driven mission</span></div>
+      <div><span class="stat-number">∞</span><span class="stat-label">Questions worth asking</span></div>
+      <div class="stats-note">SCIENCE IS A JOURNEY,<br>NOT A FINISH LINE.</div>
+    </section>
+
+    <section class="section-wrap explore-section" id="explore">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE KNOWLEDGE UNIVERSE</div><h2>Find your next <span class="gradient-text">wonder.</span></h2></div>
+        <p>From the smallest building blocks of life to the largest structures in space.</p>
+      </div>
+      <div class="search-row">
+        <label class="search-box"><span>⌕</span><input id="topicSearch" type="search" placeholder="Search biology, genetics, evolution, space..." aria-label="Search topics"><kbd>/</kbd></label>
+        <div class="filter-tabs" role="group" aria-label="Filter topics">
+          <button class="filter-tab selected" data-filter="All">All topics</button>
+          <button class="filter-tab" data-filter="Biology">Biology</button>
+          <button class="filter-tab" data-filter="Human body">Human body</button>
+          <button class="filter-tab" data-filter="Space">Space</button>
+        </div>
+      </div>
+      <div class="topic-grid" id="topicGrid">
+        <article class="topic-card topic-biology" data-category="Biology" data-search="cell biology organelles membrane nucleus mitochondria">
+          <div class="topic-visual cell-visual"><div class="mini-cell"><span></span></div><span class="visual-index">BIO / 001</span></div>
+          <div class="topic-content"><div class="card-kicker">BIOLOGY <span>• 8 MIN READ</span></div><h3>The cell: life's smallest unit</h3><p>Explore the structures that make life possible, from membranes to mitochondria.</p><a href="#cell-lab" class="card-link">Explore the cell <span>↗</span></a></div>
+        </article>
+        <article class="topic-card" data-category="Biology" data-search="genetics dna genes chromosomes inheritance">
+          <div class="topic-visual dna-visual"><div class="dna-art"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="visual-index">BIO / 002</span></div>
+          <div class="topic-content"><div class="card-kicker">GENETICS <span>• 6 MIN READ</span></div><h3>The language of DNA</h3><p>Discover how genetic information is stored, copied and used by living cells.</p><a href="#article-dna" class="card-link">Explore genetics <span>↗</span></a></div>
+        </article>
+        <article class="topic-card" data-category="Biology" data-search="evolution natural selection adaptation species">
+          <div class="topic-visual evolution-visual"><div class="evo-rings"><b>EVOLVE</b></div><span class="visual-index">BIO / 003</span></div>
+          <div class="topic-content"><div class="card-kicker">EVOLUTION <span>• 7 MIN READ</span></div><h3>How life changes over time</h3><p>Understand natural selection, adaptation and the branching tree of life.</p><a href="#article-evolution" class="card-link">Explore evolution <span>↗</span></a></div>
+        </article>
+        <article class="topic-card" data-category="Human body" data-search="brain neurons nervous system human body">
+          <div class="topic-visual brain-visual"><div class="brain-shape">◉</div><span class="visual-index">HUM / 001</span></div>
+          <div class="topic-content"><div class="card-kicker">HUMAN BODY <span>• 9 MIN READ</span></div><h3>Your brain's living network</h3><p>Meet neurons, synapses and the electrical signals behind your thoughts.</p><a href="#article-brain" class="card-link">Explore neuroscience <span>↗</span></a></div>
+        </article>
+        <article class="topic-card" data-category="Human body" data-search="heart circulation blood cardiovascular">
+          <div class="topic-visual heart-visual"><div class="heart-symbol">♥</div><span class="visual-index">HUM / 002</span></div>
+          <div class="topic-content"><div class="card-kicker">PHYSIOLOGY <span>• 5 MIN READ</span></div><h3>The engine inside your chest</h3><p>Follow the heart's rhythm and the circulation that delivers oxygen.</p><a href="#article-heart" class="card-link">Explore physiology <span>↗</span></a></div>
+        </article>
+        <article class="topic-card" data-category="Space" data-search="astronomy stars galaxies universe planets space">
+          <div class="topic-visual space-visual"><div class="planet planet-one"></div><div class="planet planet-two"></div><span class="visual-index">COS / 001</span></div>
+          <div class="topic-content"><div class="card-kicker">ASTRONOMY <span>• 8 MIN READ</span></div><h3>A universe of galaxies</h3><p>Zoom out to explore stars, galaxies and the observable universe.</p><a href="#article-space" class="card-link">Explore the cosmos <span>↗</span></a></div>
+        </article>
+      </div>
+      <p class="empty-state" id="emptyState" hidden>No matching topics yet. Try another search.</p>
+    </section>
+
+    <section class="lab-section" id="cell-lab">
+      <div class="section-wrap lab-layout">
+        <div class="lab-copy">
+          <div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 001</div>
+          <h2>Step inside<br>the <span class="gradient-text">cell.</span></h2>
+          <p>A cell is more than a tiny container. It is a coordinated system of structures, each performing specialized tasks that keep the cell alive.</p>
+          <div class="lab-controls">
+            <button class="organelle-button active" data-organelle="nucleus"><span class="control-icon nucleus-icon"></span><span><b>Nucleus</b><small>Stores genetic information</small></span><span class="control-arrow">↗</span></button>
+            <button class="organelle-button" data-organelle="mitochondrion"><span class="control-icon mito-icon"></span><span><b>Mitochondrion</b><small>Releases usable energy</small></span><span class="control-arrow">↗</span></button>
+            <button class="organelle-button" data-organelle="membrane"><span class="control-icon membrane-icon"></span><span><b>Cell membrane</b><small>Controls what enters and leaves</small></span><span class="control-arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="cell-stage">
+          <div class="stage-top"><span>SPECIMEN / ANIMAL CELL</span><span class="live-indicator">● LIVE MODEL</span></div>
+          <div class="interactive-cell" id="interactiveCell">
+            <div class="stage-ring ring-one"></div><div class="stage-ring ring-two"></div>
+            <div class="cell-body"><div class="cytoplasm"></div><div class="nucleus selected-part" id="nucleusPart"><div class="nucleolus"></div></div><div class="mito mito-a" id="mitoPart"></div><div class="mito mito-b"></div><div class="golgi"></div><div class="vesicle v-one"></div><div class="vesicle v-two"></div></div>
+            <span class="callout callout-nucleus">NUCLEUS</span><span class="callout callout-mito">MITOCHONDRION</span><span class="callout callout-membrane">MEMBRANE</span>
+          </div>
+          <div class="stage-caption"><span class="caption-number">01 / 03</span><div><b id="organelleTitle">Nucleus</b><p id="organelleDescription">The cell's information centre, containing most of its DNA.</p></div><span class="caption-hint">SELECT A STRUCTURE ↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section section-wrap" id="articles">
+      <div class="section-heading"><div><div class="eyebrow">SCIENCE, MADE CLEAR</div><h2>Big ideas. <span class="gradient-text">Clear thinking.</span></h2></div><p>Start with the core idea, then follow the evidence.</p></div>
+      <div class="article-list">
+        <a class="article-row" id="article-dna" href="#explore"><span class="article-number">01</span><span class="article-type">GENETICS</span><span class="article-title">DNA stores biological instructions</span><span class="article-desc">A concise introduction to genes and inheritance.</span><span class="article-arrow">↗</span></a>
+        <a class="article-row" id="article-evolution" href="#explore"><span class="article-number">02</span><span class="article-type">EVOLUTION</span><span class="article-title">Natural selection shapes populations</span><span class="article-desc">How inherited variation and reproduction change populations.</span><span class="article-arrow">↗</span></a>
+        <a class="article-row" id="article-brain" href="#explore"><span class="article-number">03</span><span class="article-type">NEUROSCIENCE</span><span class="article-title">Neurons communicate across networks</span><span class="article-desc">Electrical impulses and chemical synapses.</span><span class="article-arrow">↗</span></a>
+        <a class="article-row" id="article-heart" href="#explore"><span class="article-number">04</span><span class="article-type">PHYSIOLOGY</span><span class="article-title">The heart moves blood through circuits</span><span class="article-desc">A four-chamber pump with two connected circuits.</span><span class="article-arrow">↗</span></a>
+        <a class="article-row" id="article-space" href="#explore"><span class="article-number">05</span><span class="article-type">ASTRONOMY</span><span class="article-title">Galaxies gather stars, gas and dust</span><span class="article-desc">Gravity shapes vast structures across space.</span><span class="article-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="section-wrap quiz-layout">
+        <div><div class="eyebrow">TEST YOUR CURIOSITY / 001</div><h2>Knowledge is<br><span class="gradient-text">a living thing.</span></h2><p>Take a quick science check. Get immediate feedback and learn from every answer.</p><div class="quiz-progress"><span id="quizProgress"></span></div><small class="quiz-count" id="quizCount">QUESTION 01 / 05</small></div>
+        <div class="quiz-card">
+          <div class="quiz-card-top"><span>QUICK KNOWLEDGE CHECK</span><span class="quiz-tag">BIOVERSE QUIZ</span></div>
+          <h3 id="questionText">Which organelle contains most of a eukaryotic cell's DNA?</h3>
+          <div class="answer-list" id="answerList"></div>
+          <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+          <button class="button button-primary quiz-next" id="quizNext" disabled>Next question <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="community-section section-wrap">
+      <div class="community-card"><div class="community-orb"></div><div class="eyebrow">THE FUTURE IS COLLABORATIVE</div><h2>Science grows when<br>we <span class="gradient-text">share knowledge.</span></h2><p>BioVerse is an open-source project. Help make science clearer, more accessible and more exciting for everyone.</p><div class="community-actions"><a class="button button-primary" href="https://github.com/" target="_blank" rel="noreferrer">Contribute on GitHub ↗</a><a class="button button-ghost" href="CONTRIBUTING.md">How to contribute</a></div><div class="community-foot">OPEN KNOWLEDGE. OPEN SOURCE. OPEN POSSIBILITIES.</div></div>
+    </section>
+  </main>
+
+  <footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span>BIO<span class="brand-accent">VERSE</span></span></a><span>Explore life. Understand science.</span><span>BUILT WITH CURIOSITY · <span id="year"></span></span></footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+# BioVerse
+
+**Explore life. Understand science.**
+
+BioVerse is an open-source science learning platform designed to make biology and the wider sciences easier to explore through clear explanations, interactive learning and visual experiences.
+
+## Current features
+
+- Responsive dark scientific interface
+- Search and category filters for learning topics
+- Interactive cell model with selectable structures
+- Five-question science knowledge check with explanations
+- Starter content covering cell biology, genetics, evolution, neuroscience, physiology and astronomy
+- No build step or framework required
+
+## Run locally
+
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser.
+
+For a local development server, you can use the VS Code Live Server extension or run:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
+## Publish with GitHub Pages
+
+1. Create a public repository named `bioverse`.
+2. Upload the project files to the repository root.
+3. Open **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Select the `main` branch and `/ (root)`, then save.
+6. Wait for GitHub Pages to publish the site.
+
+## Project structure
+
+```text
+BioVerse/
+├── index.html
+├── styles.css
+├── script.js
+├── README.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+└── LICENSE
+```
+
+## Scientific accuracy
+
+BioVerse is an educational project, not a medical advice service. Scientific content should be checked against reliable primary literature, textbooks and reputable scientific institutions before publication. Contributors should include sources for substantive scientific claims and flag uncertainty where appropriate.
+
+## Roadmap
+
+- [ ] Expand the topic library with referenced articles
+- [ ] Add accessible, labelled diagrams
+- [ ] Add more interactive biology and astronomy models
+- [ ] Add topic-specific quizzes and progress tracking
+- [ ] Add a source and citation format for articles
+- [ ] Improve accessibility and localization
+- [ ] Establish a review process for scientific content
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
+
+## License
+
+This project is released under the MIT License. See [LICENSE](LICENSE).
