@@ -3,6 +3,7 @@ import path from "node:path";
 
 const root = process.cwd();
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 const errors = [];
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
@@ -24,6 +25,9 @@ for (const src of localScripts) {
 for (const required of ["cell-lab", "genetics-lab", "evolution-lab", "neuroscience-lab", "physiology-lab", "cosmos-explorer", "learning-pathways", "plantCellStage", "photosynthesisExperiment"]) {
   if (!idSet.has(required)) errors.push("Missing core learning section: " + required);
 }
+if (!css.includes("@media(max-width:600px)") && !css.includes("@media (max-width: 600px)")) errors.push("Missing mobile CSS breakpoint at 600px.");
+if (!css.includes("touch-action")) errors.push("Missing touch interaction styling.");
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
