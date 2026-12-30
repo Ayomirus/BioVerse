@@ -36,7 +36,10 @@ export function createReplicationSimulation(input = "ATGCCGTACGTA") {
     snapshots.push(JSON.parse(JSON.stringify(state)));
   };
 
-  save("Initiation", "A replication origin is activated. Helicase begins separating the two parental DNA strands.");
+  snapshots.push(JSON.parse(JSON.stringify(state)));
+  save("Initiation", "A replication origin is activated. The replisome assembles at the start site.");
+  state.topoisomeraseRelaxed = true;
+  save("Topoisomerase relaxation", "Topoisomerase transiently breaks and reseals DNA to reduce torsional strain ahead of the replication fork.");
   for (let i = 1; i <= template.length; i++) {
     state.opened = i;
     save("Helicase unwinding", `Helicase has opened ${i} of ${template.length} base pairs at the fork.`);
