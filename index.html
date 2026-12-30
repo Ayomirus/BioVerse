@@ -234,6 +234,29 @@
       </div>
     </section>
 
+
+      <div class="section-wrap cell-deep-dive cell-cycle-section" id="cell-cycle-checkpoints">
+        <div class="cell-experiments-heading"><div class="eyebrow">CELL PROCESS LAB / 008 · CELL-CYCLE CONTROL</div><h3>Who gives the cell <span class="gradient-text">permission to divide?</span></h3><p>Investigate how checkpoints integrate growth conditions, DNA integrity and chromosome attachment before a cell progresses through the cycle.</p></div>
+        <article class="cell-experiment-card checkpoint-card">
+          <span class="molecular-kicker">INTERACTIVE CHECKPOINT SIMULATOR</span>
+          <div class="checkpoint-controls">
+            <div class="cell-range-row"><label for="cycleNutrients">Nutrient availability <output id="cycleNutrientsValue">80%</output></label><input id="cycleNutrients" type="range" min="0" max="100" value="80"></div>
+            <div class="cell-range-row"><label for="cycleGrowth">Growth-factor signal <output id="cycleGrowthValue">80%</output></label><input id="cycleGrowth" type="range" min="0" max="100" value="80"></div>
+            <div class="cell-range-row"><label for="cycleDamage">DNA damage <output id="cycleDamageValue">0%</output></label><input id="cycleDamage" type="range" min="0" max="100" value="0"></div>
+            <label class="cell-check"><input type="checkbox" id="cycleReplication" checked> DNA replication completed</label>
+            <label class="cell-check"><input type="checkbox" id="cycleSpindle"> All chromosomes correctly attached to the spindle</label>
+          </div>
+          <div class="checkpoint-readout" aria-live="polite">
+            <div class="checkpoint-gate"><span>G1 / S</span><b id="g1Gate">READY</b><small id="g1Reason">Growth conditions support progression.</small></div>
+            <div class="checkpoint-gate"><span>G2 / M</span><b id="g2Gate">READY</b><small id="g2Reason">DNA replication is complete and damage is low.</small></div>
+            <div class="checkpoint-gate"><span>SPINDLE CHECKPOINT</span><b id="mGate">WAITING</b><small id="mReason">Chromosome attachment must be verified.</small></div>
+          </div>
+          <div class="cell-experiment-result"><b id="cycleDecision">The cell can proceed toward S phase.</b><p id="cycleExplanation">The G1 restriction point integrates external growth signals and internal conditions. The simplified model shows one possible decision logic.</p></div>
+          <div class="cell-experiment-actions"><button type="button" class="lab-tool-button" id="cycleReset">Reset conditions</button></div>
+          <small class="cell-model-note">Teaching model only: real checkpoint control uses cyclin–CDK complexes, RB/E2F, p53–p21, DNA-damage sensors, replication-stress responses and the spindle-assembly checkpoint. Thresholds here are illustrative, not clinical or predictive.</small>
+        </article>
+      </div>
+
     <section class="genetics-section" id="genetics-lab">
       <div class="section-wrap genetics-layout">
         <div class="genetics-intro">
@@ -457,5 +480,6 @@
   <script type="module" src="learning-pathways.js?v=8.0.0"></script>
   <script type="module" src="plant-cell.js?v=9.0.0"></script>
   <script type="module" src="cell-deep-dive.js?v=11.0.0"></script>
+  <script type="module" src="cell-cycle.js?v=12.0.0"></script>
 </body>
 </html>
