@@ -7,7 +7,7 @@ export function calculateGlucoseHomeostasis({glucose=5.2,betaCellFunction=100,in
  // Insulin secretion rises with glucose and meal-derived nutrient appearance.
  const insulin=Math.max(0,(g-3.5)*2.2*beta/100+meal*.035);
  // Insulin restrains hepatic glucose release; glucagon counter-regulates this restraint.
- const hepaticOutput=1.65*(gluca/50)/(1+insulin*.35);
+ const hepaticOutput=2.5*(gluca/50)/(1+insulin*.35);
  const mealAppearance=meal*.009;
  // Peripheral uptake rises with insulin sensitivity, insulin and muscle activity.
  const peripheralUptake=.75*(g/5.2)*(1+sensitivity/100*insulin*.12)*(1+activity/100*.6);
