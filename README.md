@@ -581,3 +581,8 @@ The indices are conceptual, not measurements or predictions of human memory. Mem
 The Cell Lab now includes an interactive Goldman–Hodgkin–Katz (GHK) membrane-potential teaching experiment. It varies extracellular and intracellular potassium, sodium and chloride concentrations, relative permeabilities, and Na⁺/K⁺ ATPase activity. Outputs include the estimated membrane voltage, dominant permeability and ion-specific driving-force indices. The pump control explains long-term gradient maintenance separately from the instantaneous passive GHK voltage calculation.
 
 The calculation is a simplified steady-state approximation at 37 °C, not a complete excitable-cell model or measured cell voltage. It omits channel gating, dynamic ion accumulation, electrogenic pump current, ion activity coefficients and additional conductances. Dedicated tests cover voltage sign, permeability shifts, chloride handling, pump separation and input bounds.
+
+
+## BioVerse Neuroscience 6.0 — Dynamic action-potential simulation
+
+The Neuroscience Lab now includes a time-resolved, single-compartment action-potential experiment. Learners can vary injected current and pulse duration and inspect the simulated membrane-voltage trace, peak voltage, and sodium activation/inactivation and potassium activation gate states. The model uses Hodgkin–Huxley-inspired equations and classical squid giant-axon conductance parameters to illustrate regenerative depolarisation, sodium-channel inactivation and delayed potassium-mediated repolarisation. It is not parameterised as a human neuron, does not model spatial propagation along an axon, and is not a clinical or patient-specific predictor. Automated tests cover subthreshold and suprathreshold responses, bounded inputs and finite traces.
