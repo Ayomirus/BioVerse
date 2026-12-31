@@ -26,6 +26,7 @@
       <a class="nav-link" href="#evolution-lab">Evolution Lab</a>
       <a class="nav-link" href="#neuroscience-lab">Neuroscience</a>
       <a class="nav-link" href="#physiology-lab">Physiology</a>
+      <a class="nav-link" href="#digestive-lab">Digestion & liver</a>
       <a class="nav-link" href="#reproductive-lab">Reproductive biology</a>
       <a class="nav-link" href="#pregnancy-lab">Pregnancy & development</a>
       <a class="nav-link" href="#microbiology-lab">Microbiology</a>
@@ -951,6 +952,52 @@
       </div>
     </section>
 
+
+    <section class="digestive-section" id="digestive-lab">
+      <div class="section-wrap">
+        <div class="reproductive-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 011</div><h2>Digestion, absorption &amp; <span class="gradient-text">the metabolic liver.</span></h2><p>Follow a mixed meal through the gastrointestinal tract, then investigate how the liver distributes, stores and mobilises nutrients in fed and fasting states.</p></div><div class="reproductive-principle"><b>The gut absorbs. The liver coordinates.</b><span>Digestion breaks macromolecules into absorbable units. Portal blood carries many absorbed nutrients to the liver, where metabolism is adjusted to the body's changing energy needs.</span></div></div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 001 / GASTROINTESTINAL DIGESTION</span><h3>Design a meal and alter digestive function</h3><p>Change meal composition and digestive secretions to explore the breakdown and absorption of carbohydrate, protein and fat.</p></div><button class="lab-tool-button" id="digestReset" type="button">Reset experiment</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="digestCarbs">Meal carbohydrate <output id="digestCarbsValue">60 g</output></label><input id="digestCarbs" type="range" min="0" max="150" value="60"><small>Starch and digestible sugars in the illustrative meal</small></div>
+            <div class="phys-control"><label for="digestProtein">Meal protein <output id="digestProteinValue">30 g</output></label><input id="digestProtein" type="range" min="0" max="100" value="30"><small>Dietary protein available for proteolysis</small></div>
+            <div class="phys-control"><label for="digestFat">Meal fat <output id="digestFatValue">25 g</output></label><input id="digestFat" type="range" min="0" max="100" value="25"><small>Triglyceride load requiring emulsification and lipase</small></div>
+            <div class="phys-control"><label for="digestPancreas">Pancreatic enzyme output <output id="digestPancreasValue">100%</output></label><input id="digestPancreas" type="range" min="0" max="150" value="100"><small>Amylase, proteases and pancreatic lipase; teaching capacity index</small></div>
+            <div class="phys-control"><label for="digestBile">Bile availability <output id="digestBileValue">100%</output></label><input id="digestBile" type="range" min="0" max="150" value="100"><small>Bile salts aid fat emulsification and micelle formation</small></div>
+            <div class="phys-control"><label for="digestTransit">Intestinal transit time <output id="digestTransitValue">100%</output></label><input id="digestTransit" type="range" min="40" max="160" value="100"><small>Relative time available for digestion and absorption</small></div>
+          </div>
+          <div class="repro-axis-flow" aria-label="Gastrointestinal digestion pathway"><span>MOUTH<br><b>Amylase</b></span><i>→</i><span>STOMACH<br><b>Acid · pepsin</b></span><i>→</i><span>SMALL INTESTINE<br><b>Pancreas · bile</b></span><i>→</i><span>ABSORPTION<br><b>Portal / lymph</b></span></div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>ABSORBED NUTRIENTS</span><div class="phys-output"><small>Carbohydrate equivalents</small><b id="digestAbsCarbs">—</b></div><div class="phys-output"><small>Amino-acid equivalents</small><b id="digestAbsProtein">—</b></div><div class="phys-output"><small>Fatty-acid / monoglyceride equivalents</small><b id="digestAbsFat">—</b></div></div>
+            <div class="phys-output-group"><span>REMAINING / UNABSORBED</span><div class="phys-output"><small>Carbohydrate</small><b id="digestRemainCarbs">—</b></div><div class="phys-output"><small>Protein</small><b id="digestRemainProtein">—</b></div><div class="phys-output"><small>Fat</small><b id="digestRemainFat">—</b></div></div>
+            <div class="phys-output-group"><span>PHYSIOLOGICAL OUTPUTS</span><div class="phys-output"><small>Portal glucose delivery</small><b id="digestPortalGlucose">—</b></div><div class="phys-output"><small>Fat absorption efficiency</small><b id="digestFatEfficiency">—</b></div><div class="phys-output"><small>Dominant limitation</small><b id="digestLimitation">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>Digestive interpretation</b><p id="digestInsight">Change meal composition and secretory capacity to explore digestion.</p></div>
+          <small class="cell-model-note">A single-pass conceptual model of macronutrient digestion. It omits detailed enzyme kinetics, brush-border transporters, intestinal surface area, microbiome metabolism, incretins, gastric accommodation and individual variation. Absorbed quantities are model equivalents, not measured nutrient uptake.</small>
+        </div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 002 / HEPATIC METABOLISM</span><h3>Switch between fed and fasting physiology</h3><p>Investigate how insulin, glucagon and liver glycogen availability shift hepatic glucose production, storage and ketone production.</p></div><button class="lab-tool-button" id="liverReset" type="button">Reset liver model</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="liverInsulin">Insulin signal <output id="liverInsulinValue">70%</output></label><input id="liverInsulin" type="range" min="0" max="150" value="70"><small>Promotes glycogenesis and glycolysis; suppresses gluconeogenesis and ketogenesis</small></div>
+            <div class="phys-control"><label for="liverGlucagon">Glucagon signal <output id="liverGlucagonValue">30%</output></label><input id="liverGlucagon" type="range" min="0" max="150" value="30"><small>Promotes hepatic glycogenolysis and gluconeogenesis</small></div>
+            <div class="phys-control"><label for="liverGlycogen">Liver glycogen reserve <output id="liverGlycogenValue">65%</output></label><input id="liverGlycogen" type="range" min="0" max="100" value="65"><small>Relative hepatic glycogen availability</small></div>
+            <div class="phys-control"><label for="liverSubstrate">Gluconeogenic substrate supply <output id="liverSubstrateValue">60%</output></label><input id="liverSubstrate" type="range" min="0" max="150" value="60"><small>Lactate, glycerol and glucogenic amino-acid availability</small></div>
+          </div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>HEPATIC GLUCOSE HANDLING</span><div class="phys-output"><small>Glycogen synthesis</small><b id="liverGlycogenesis">—</b></div><div class="phys-output"><small>Glycogen breakdown</small><b id="liverGlycogenolysis">—</b></div><div class="phys-output"><small>Gluconeogenesis</small><b id="liverGluconeogenesis">—</b></div></div>
+            <div class="phys-output-group"><span>ENERGY METABOLISM</span><div class="phys-output"><small>Fatty-acid oxidation</small><b id="liverFatOxidation">—</b></div><div class="phys-output"><small>Ketone production</small><b id="liverKetones">—</b></div><div class="phys-output"><small>Net hepatic glucose output</small><b id="liverNetGlucose">—</b></div></div>
+            <div class="phys-output-group"><span>MODEL STATE</span><div class="phys-output"><small>Dominant hormonal signal</small><b id="liverDominant">—</b></div><div class="phys-output"><small>Metabolic mode</small><b id="liverMode">—</b></div><div class="phys-output"><small>Glycogen status</small><b id="liverReserve">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>Hepatic interpretation</b><p id="liverInsight">Adjust insulin, glucagon and substrate supply to explore hepatic fuel management.</p></div>
+          <small class="cell-model-note">This is a static qualitative teaching model, not a time-course simulation or clinical glucose predictor. It does not include renal gluconeogenesis, counter-regulatory hormones beyond glucagon, hepatic zonation, detailed enzyme regulation or quantitative ATP balance. Ketones are represented as a relative production index, not a blood ketone concentration.</small>
+        </div>
+        <div class="reproductive-grid">
+          <article class="reproductive-info-card"><span class="molecular-kicker">INTESTINAL TRANSPORT</span><h3>How nutrients cross the epithelium</h3><p>Absorption depends on specialised transport pathways and the polarity of enterocytes.</p><div class="placenta-facts"><div><b>Glucose / galactose</b><span>Apical SGLT1 uses the sodium gradient; basolateral GLUT2 facilitates exit toward portal blood.</span></div><div><b>Fructose</b><span>Apical GLUT5 facilitates entry; GLUT2 supports basolateral exit.</span></div><div><b>Amino acids</b><span>Multiple sodium-dependent and sodium-independent carriers absorb amino acids and small peptides.</span></div><div><b>Dietary lipids</b><span>Micelles deliver lipid products to enterocytes; re-esterified triglycerides are packaged into chylomicrons and enter lymphatic lacteals.</span></div></div></article>
+          <article class="reproductive-info-card"><span class="molecular-kicker">LIVER FUNCTIONS</span><h3>A metabolic processing hub</h3><p>The liver coordinates carbohydrate, lipid and amino-acid metabolism while also producing bile and plasma proteins and detoxifying or transforming many compounds.</p><div class="development-timeline"><div><b>Fed state</b><span>Insulin favours glycogen synthesis, glycolysis, lipogenesis and protein synthesis.</span></div><div><b>Early fasting</b><span>Glucagon promotes glycogenolysis; gluconeogenesis increasingly contributes to glucose output.</span></div><div><b>Prolonged fasting</b><span>Glycogen becomes depleted; gluconeogenesis and fatty-acid oxidation support metabolism, and ketone production rises.</span></div><div><b>Ammonia handling</b><span>Hepatocytes convert toxic ammonia into urea through the urea cycle for renal excretion.</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
     <section class="reproductive-section" id="reproductive-lab">
       <div class="section-wrap">
         <div class="reproductive-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 009</div><h2>From hormones to <span class="gradient-text">new life.</span></h2><p>Explore reproductive endocrinology, ovarian-cycle timing, spermatogenesis and early development as connected biological processes.</p></div><div class="reproductive-principle"><b>Reproduction is coordinated biology.</b><span>The hypothalamus, pituitary, gonads and reproductive tissues communicate through hormones, local signals and changing feedback relationships.</span></div></div>
@@ -1110,5 +1157,6 @@
   <script type="module" src="physiology-endocrine-network-lab.js?v=8.1.0"></script>
   <script type="module" src="reproductive-physiology-lab.js?v=8.2.0"></script>
   <script type="module" src="gestational-physiology-lab.js?v=8.3.0"></script>
+  <script type="module" src="digestive-physiology-lab.js?v=8.4.0"></script>
 </body>
 </html>
