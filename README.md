@@ -519,3 +519,16 @@ The Integrated Homeostasis Lab connects several previously separate physiology t
 Mechanistic explainers cover venous return, cardiac output, renal autoregulation, tubuloglomerular feedback, vasopressin, RAAS, oxygen delivery, bicarbonate buffering and hepatic/renal gluconeogenesis.
 
 All outputs are deterministic relative teaching indices, not real clinical measurements, calibrated physiology or medical assessments. In particular, oxygen delivery is not calculated from haemoglobin and arterial oxygen content, filtration is not measured GFR, and acid–base balance is not a blood-gas calculation. The experiment is designed to demonstrate cross-system dependencies and feedback concepts.
+
+
+## BioVerse 8.9 — Cardiovascular regulation and microcirculation
+
+The Cardiovascular Regulation Lab connects rapid neural feedback with cardiac and vascular effectors and local microvascular control:
+
+- **Arterial baroreflex:** vary pressure disturbance and baroreceptor sensitivity to explore afferent signalling, NTS-mediated autonomic balance, sympathetic output and vagal influence.
+- **Cardiac and vascular effectors:** inspect relative heart-rate, contractility, venous-return, cardiac-output, arteriolar-resistance and pressure indices.
+- **Regional perfusion:** compare local metabolic vasodilation with myogenic autoregulation and endothelial NO/endothelin signalling.
+- **Capillary exchange:** explore hydrostatic and oncotic influences, endothelial glycocalyx integrity, filtration drive and lymphatic return.
+- **Mechanistic explainers:** carotid sinus and aortic arch afferents (CN IX/X), nucleus tractus solitarius, β₁ and α₁ adrenergic effects, NO–cGMP signalling, endothelin, metabolic vasodilation and the revised Starling principle.
+
+This is a deterministic relative teaching abstraction, not a calibrated haemodynamic or clinical model. The capillary exchange explanation emphasises the endothelial glycocalyx and lymphatic return; it does not assume universal sustained reabsorption at the venous end of capillaries.
