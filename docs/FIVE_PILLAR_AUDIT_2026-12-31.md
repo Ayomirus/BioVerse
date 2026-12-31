@@ -59,3 +59,8 @@ The next milestone should deliver visible progress in more than one pillar and s
 These additions do not mark Genetics or Cosmos complete; they address two roadmap gaps while the Cell Lab, Neuroscience and Physiology remain part of the next coordinated development cycle.
 
 - **Cell Lab 2.5:** an interactive ATP supply experiment now compares glycolytic and oxidative contributions under changing glucose, oxygen, mitochondrial capacity and ATP demand. It explicitly discloses its simplified yield assumptions and omissions.
+
+
+## Balanced development update — Neuroscience 5.9
+
+Added a learning-and-memory experiment to the Neuroscience pillar. It separates encoding, consolidation and retrieval and exposes attention, novelty, synaptic-plasticity support, sleep-supported consolidation, interference and retrieval-cue match as adjustable teaching inputs. The deterministic engine is independently tested; it is explicitly not a cognitive predictor or clinical sleep model. This complements existing action-potential, synaptic transmission, plasticity, circuit, sensory and motor experiments without replacing them.
