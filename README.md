@@ -463,3 +463,14 @@ The new Gestational Physiology Lab adds a week-by-week educational timeline (ges
 - **Birth transition:** labour physiology, lung aeration, increased pulmonary blood flow, loss of the placental circuit and functional changes in fetal shunts.
 
 The slider uses obstetric gestational age counted from the last menstrual period, not age since fertilisation. Hormone and maternal adaptation outputs are normalised illustrative indices, not individual clinical values or a pregnancy-health assessment. Developmental milestones are broad approximations. This module is not a diagnostic tool and must not be used to date or manage a pregnancy.
+
+
+## BioVerse 8.4 — Gastrointestinal and hepatic physiology
+
+The Digestive Physiology Lab introduces two connected experiments:
+
+- **Macronutrient digestion and absorption:** vary carbohydrate, protein and fat in a meal; alter pancreatic enzyme output, bile availability and intestinal transit; inspect absorbed and remaining nutrient equivalents, portal glucose delivery and the dominant modelled limitation.
+- **Hepatic metabolic regulation:** vary insulin, glucagon, liver glycogen and gluconeogenic substrate supply; inspect relative glycogenesis, glycogenolysis, gluconeogenesis, fatty-acid oxidation, ketone production and net hepatic glucose output.
+- **Transport and organ function explainers:** SGLT1/GLUT2 glucose transport, GLUT5 fructose transport, amino-acid uptake, chylomicron/lymph transport, bile, urea-cycle function and fed/fasted physiology.
+
+These are qualitative teaching models, not enzyme-kinetic simulations, patient-specific predictions or clinical measurements. The digestion model uses a single-pass approximation; the hepatic model represents relative pathway activity at a selected hormonal state, not a dynamic fasting time course.
