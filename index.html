@@ -27,6 +27,7 @@
       <a class="nav-link" href="#neuroscience-lab">Neuroscience</a>
       <a class="nav-link" href="#physiology-lab">Physiology</a>
       <a class="nav-link" href="#reproductive-lab">Reproductive biology</a>
+      <a class="nav-link" href="#pregnancy-lab">Pregnancy & development</a>
       <a class="nav-link" href="#microbiology-lab">Microbiology</a>
       <a class="nav-link" href="#ecology-lab">Ecology</a>
       <a class="nav-link" href="#cosmos-explorer">Cosmos</a>
@@ -997,6 +998,45 @@
       </div>
     </section>
 
+
+    <section class="gestation-section" id="pregnancy-lab">
+      <div class="section-wrap">
+        <div class="reproductive-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 010</div><h2>Pregnancy, placenta &amp; <span class="gradient-text">human development.</span></h2><p>Travel through gestation and investigate how fetal development, placental endocrine activity and maternal physiology change together.</p></div><div class="reproductive-principle"><b>Two organisms, one connected physiological environment.</b><span>The placenta is an exchange and endocrine organ. Maternal and fetal circulations interact across a specialised interface; they do not normally mix directly.</span></div></div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 001 / GESTATIONAL TIMELINE</span><h3>Move through 40 weeks of pregnancy</h3><p>Choose a gestational week to inspect developmental milestones, placental hormone patterns and maternal adaptations.</p></div><button class="lab-tool-button" id="gestationReset" type="button">Reset timeline</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="gestationWeek">Gestational age <output id="gestationWeekValue">20 weeks</output></label><input id="gestationWeek" type="range" min="4" max="40" value="20"><small>Gestational age is counted from the last menstrual period, approximately two weeks before fertilisation in a typical cycle.</small></div>
+          </div>
+          <div class="gestation-progress"><span id="gestationProgress" style="width:44%"></span></div>
+          <div class="gestation-trimesters"><span>FIRST TRIMESTER · 1–13</span><span>SECOND · 14–27</span><span>THIRD · 28–40</span></div>
+          <div class="gestation-summary">
+            <div><span>TRIMESTER</span><b id="gestationTrimester">Second</b></div><div><span>DEVELOPMENTAL PERIOD</span><b id="gestationStage">Fetal growth</b></div><div><span>PLACENTAL STATE</span><b id="gestationPlacenta">Established exchange</b></div>
+          </div>
+          <div class="gestation-detail-grid">
+            <article class="gestation-detail-card"><span class="molecular-kicker">FETAL DEVELOPMENT</span><h4 id="gestationFetalTitle">Rapid growth and maturation</h4><p id="gestationFetalDetail">Organs continue to grow and mature.</p><div class="gestation-milestone" id="gestationMilestone">A selected point on the developmental timeline.</div></article>
+            <article class="gestation-detail-card"><span class="molecular-kicker">PLACENTAL ENDOCRINOLOGY</span><h4>Hormone activity · relative indices</h4><p>Illustrative trajectories show broad patterns, not laboratory values.</p>
+              <div class="gestation-bar-row"><label>hCG</label><div class="gestation-bar"><span id="gestationHcgBar"></span></div><b id="gestationHcg">—</b></div>
+              <div class="gestation-bar-row"><label>Progesterone</label><div class="gestation-bar"><span id="gestationProgBar"></span></div><b id="gestationProg">—</b></div>
+              <div class="gestation-bar-row"><label>hPL</label><div class="gestation-bar"><span id="gestationHplBar"></span></div><b id="gestationHpl">—</b></div>
+              <div class="gestation-bar-row"><label>Estrogens</label><div class="gestation-bar"><span id="gestationEstBar"></span></div><b id="gestationEst">—</b></div>
+            </article>
+            <article class="gestation-detail-card"><span class="molecular-kicker">MATERNAL CARDIOVASCULAR ADAPTATION</span><h4 id="gestationMaternalTitle">Increasing circulatory demand</h4><p id="gestationMaternalDetail">Maternal plasma volume and cardiac output rise to support uteroplacental circulation.</p>
+              <div class="gestation-bar-row"><label>Blood volume</label><div class="gestation-bar"><span id="gestationVolumeBar"></span></div><b id="gestationVolume">—</b></div>
+              <div class="gestation-bar-row"><label>Cardiac output</label><div class="gestation-bar"><span id="gestationCOBar"></span></div><b id="gestationCO">—</b></div>
+              <div class="gestation-bar-row"><label>Heart rate</label><div class="gestation-bar"><span id="gestationHRBar"></span></div><b id="gestationHR">—</b></div>
+              <div class="gestation-bar-row"><label>GFR</label><div class="gestation-bar"><span id="gestationGFRBar"></span></div><b id="gestationGFR">—</b></div>
+            </article>
+          </div>
+          <div class="cell-experiment-result"><b>Physiological interpretation</b><p id="gestationInsight">Select a gestational week to explore coordinated changes.</p></div>
+          <small class="cell-model-note">All bars are normalised teaching indices or broad population-level trends. They are not patient measurements, fetal growth estimates, pregnancy dating, or a way to assess pregnancy health. Individual trajectories vary, and clinical assessment requires qualified care.</small>
+        </div>
+        <div class="reproductive-grid">
+          <article class="reproductive-info-card"><span class="molecular-kicker">PLACENTAL ARCHITECTURE</span><h3>A specialised maternal–fetal interface</h3><p>Chorionic villi project into the intervillous space, where maternal blood bathes the villous surface. Fetal capillaries within villi receive and deliver substances through the placental barrier.</p><div class="placenta-facts"><div><b>Syncytiotrophoblast</b><span>Outer multinucleated layer; interfaces with maternal blood and secretes hormones.</span></div><div><b>Cytotrophoblast</b><span>Cellular trophoblast layer important in early development and villous renewal.</span></div><div><b>Fetal capillaries</b><span>Carry fetal blood within villi, close to but normally separate from maternal blood.</span></div><div><b>Transport</b><span>Oxygen, carbon dioxide, nutrients, wastes and selected antibodies cross by different mechanisms.</span></div></div></article>
+          <article class="reproductive-info-card"><span class="molecular-kicker">BIRTH / TRANSITION</span><h3>From placental support to breathing</h3><p>Birth is a coordinated transition involving labour, placental separation and rapid changes in newborn circulation and respiration.</p><div class="development-timeline"><div><b>Labour</b><span>Coordinated uterine contractions and cervical change; oxytocin and prostaglandins participate.</span></div><div><b>First breaths</b><span>Lung aeration lowers pulmonary vascular resistance and increases pulmonary blood flow.</span></div><div><b>Circulatory shift</b><span>Clamping the umbilical cord removes the low-resistance placental circuit.</span></div><div><b>Fetal shunts</b><span>Foramen ovale and ductus arteriosus functionally close as postnatal pressures and oxygenation change.</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
     <section class="pathways-section" id="learning-pathways">
       <div class="section-wrap">
         <div class="pathways-heading"><div><div class="eyebrow"><span class="pulse"></span> CONNECTED LEARNING / PLATFORM 008</div><h2>Follow the <span class="gradient-text">connections.</span></h2><p>Science becomes more powerful when ideas connect. Follow guided routes between the laboratories, then look up concepts across biology and astronomy.</p></div><div class="pathways-principle"><b>One scientific world.</b><span>Genetic information shapes cells. Cells form tissues. Tissues build organs. Organisms interact, populations evolve and planets orbit stars.</span></div></div>
@@ -1069,5 +1109,6 @@
   <script type="module" src="physiology-endocrine-lab.js?v=8.0.0"></script>
   <script type="module" src="physiology-endocrine-network-lab.js?v=8.1.0"></script>
   <script type="module" src="reproductive-physiology-lab.js?v=8.2.0"></script>
+  <script type="module" src="gestational-physiology-lab.js?v=8.3.0"></script>
 </body>
 </html>
