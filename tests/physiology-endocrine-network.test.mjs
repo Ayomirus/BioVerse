@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {calculateEndocrineNetwork} from "../physiology-endocrine-network-engine.js";
+test("reference endocrine state returns finite outputs",()=>{const r=calculateEndocrineNetwork();for(const k of ["tsh","thyroidOutput","crh","acth","cortisol","pth","calcitonin","calciumBalance"])assert.ok(Number.isFinite(r[k]));});
+test("greater hypothalamic drive increases upstream TSH drive",()=>{const a=calculateEndocrineNetwork({hypothalamicDrive:20}),b=calculateEndocrineNetwork({hypothalamicDrive:90});assert.ok(b.tsh>a.tsh);});
+test("reduced thyroid capacity reduces thyroid output",()=>{const a=calculateEndocrineNetwork({thyroidCapacity:100}),b=calculateEndocrineNetwork({thyroidCapacity:20});assert.ok(b.thyroidOutput<a.thyroidOutput);});
+test("reduced iodine availability limits thyroid output",()=>{const a=calculateEndocrineNetwork({iodineAvailability:100}),b=calculateEndocrineNetwork({iodineAvailability:10});assert.ok(b.thyroidOutput<a.thyroidOutput);});
+test("high thyroid output strengthens negative feedback",()=>{const a=calculateEndocrineNetwork({thyroidCapacity:30}),b=calculateEndocrineNetwork({thyroidCapacity:150});assert.ok(b.thyroidFeedback<a.thyroidFeedback);});
+test("greater stress input increases CRH and ACTH drive",()=>{const a=calculateEndocrineNetwork({stressLoad:0}),b=calculateEndocrineNetwork({stressLoad:90});assert.ok(b.crh>a.crh);assert.ok(b.acth>a.acth);});
+test("circadian phase changes cortisol signal",()=>{const a=calculateEndocrineNetwork({circadianPhase:0}),b=calculateEndocrineNetwork({circadianPhase:100});assert.ok(a.cortisol>b.cortisol);});
+test("reduced adrenal capacity lowers cortisol output",()=>{const a=calculateEndocrineNetwork({adrenalCapacity:100}),b=calculateEndocrineNetwork({adrenalCapacity:20});assert.ok(b.cortisol<a.cortisol);});
+test("low calcium stimulates PTH",()=>{const a=calculateEndocrineNetwork({calcium:2.8}),b=calculateEndocrineNetwork({calcium:1.8});assert.ok(b.pth>a.pth);});
+test("higher calcium stimulates calcitonin and suppresses PTH",()=>{const a=calculateEndocrineNetwork({calcium:2.1}),b=calculateEndocrineNetwork({calcium:3});assert.ok(b.calcitonin>a.calcitonin);assert.ok(b.pth<a.pth);});
+test("greater renal conservation raises renal calcium handling index",()=>{const a=calculateEndocrineNetwork({renalConservation:0}),b=calculateEndocrineNetwork({renalConservation:100});assert.ok(b.renalCa>a.renalCa);});
+test("all extreme inputs are bounded and finite",()=>{const r=calculateEndocrineNetwork({hypothalamicDrive:999,pituitaryResponsiveness:-1,thyroidCapacity:999,iodineAvailability:-5,stressLoad:999,circadianPhase:999,adrenalCapacity:999,calcium:-100,calciumIntake:999,renalConservation:-9});for(const v of Object.values(r))if(typeof v==="number")assert.ok(Number.isFinite(v));assert.equal(r.calcium,1.5);assert.equal(r.trh,100);});
