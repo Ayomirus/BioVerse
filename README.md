@@ -431,3 +431,8 @@ The Physiology Lab now compares three endocrine control systems in one experimen
 - **Calcium regulation:** plasma calcium controls the direction of PTH and calcitonin signals; renal conservation and calcium availability alter illustrative kidney and intestinal handling indices.
 
 The diagrams and controls are responsive and designed for small screens. All hormone outputs are dimensionless teaching indices, not measured concentrations. The calcium panel is not a complete mass-balance or ionised-calcium model. The equations omit pulsatile secretion, receptor dynamics, binding proteins, detailed organ transport, vitamin D kinetics and many interacting pathways. This is not a diagnostic or treatment tool.
+
+
+### Endocrine systems integration
+
+The endocrine network now publishes its modelled cortisol and thyroid-output signals to the glucose-homeostasis experiment. Higher cortisol shifts the glucose model toward greater hepatic glucose appearance and lower peripheral insulin responsiveness; the thyroid-output index adjusts a small illustrative metabolic-utilisation factor. Reference values are calibrated so the original glucose experiment is unchanged until the endocrine network is adjusted. This event-based coupling demonstrates cross-axis influence, not a quantitatively validated hormonal model.
