@@ -450,3 +450,16 @@ The Physiology Lab now includes an integrated reproductive-biology module:
 - **Puberty:** activation and maturation of pulsatile GnRH signalling and downstream gonadal function.
 
 The HPG and cycle outputs are dimensionless indices and schematic phase trajectories, not hormone assays, ovulation predictions or fertility estimates. Cycle timing varies naturally and this module must not be used for contraception, fertility planning, pregnancy dating, diagnosis or treatment. Developmental dates are approximate educational milestones; individual development varies.
+
+
+## BioVerse 8.3 — Pregnancy and human development
+
+The new Gestational Physiology Lab adds a week-by-week educational timeline (gestational weeks 4–40) with coordinated views of:
+
+- **Developmental milestones:** trimester, broad fetal developmental period and selected organ-system milestones.
+- **Placental endocrinology:** schematic hCG, progesterone, human placental lactogen (hPL) and estrogen trajectories. hCG rises early and peaks near the end of the first trimester; placental progesterone and estrogen production increase as gestation advances; hPL generally rises with placental growth.
+- **Maternal cardiovascular and renal adaptation:** broad teaching trends for plasma/blood volume, cardiac output, heart rate and glomerular filtration.
+- **Placental structure and exchange:** syncytiotrophoblast, cytotrophoblast, chorionic villi, fetal capillaries and selective transport across the maternal–fetal interface.
+- **Birth transition:** labour physiology, lung aeration, increased pulmonary blood flow, loss of the placental circuit and functional changes in fetal shunts.
+
+The slider uses obstetric gestational age counted from the last menstrual period, not age since fertilisation. Hormone and maternal adaptation outputs are normalised illustrative indices, not individual clinical values or a pregnancy-health assessment. Developmental milestones are broad approximations. This module is not a diagnostic tool and must not be used to date or manage a pregnancy.
