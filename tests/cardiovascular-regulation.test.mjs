@@ -1,0 +1,10 @@
+import test from "node:test";import assert from "node:assert/strict";import {calculateCardiovascularRegulation as calc} from "../cardiovascular-regulation-engine.js";
+test("baseline outputs are finite, bounded and immutable",()=>{const x=calc();assert.ok(Object.isFrozen(x));for(const v of Object.values(x))if(typeof v==="number")assert.ok(Number.isFinite(v)&&v>=0&&v<=240);});
+test("baroreflex responds to pressure error",()=>{const low=calc({pressureError:-40}),high=calc({pressureError:40});assert.ok(low.sympatheticOut>high.sympatheticOut);assert.ok(low.vagalOut<high.vagalOut);});
+test("sympathetic drive increases cardiac rate and contractility",()=>{const x=calc({sympathetic:140}),y=calc({sympathetic:0});assert.ok(x.heartRate>y.heartRate&&x.contractility>y.contractility);});
+test("local metabolism promotes regional flow",()=>{assert.ok(calc({localMetabolism:140}).localFlow>calc({localMetabolism:0}).localFlow);});
+test("nitric oxide offsets endothelin influence",()=>{assert.ok(calc({endothelialNO:140,endothelin:0}).endothelialBalance>calc({endothelialNO:0,endothelin:140}).endothelialBalance);});
+test("venous tone supports venous return",()=>{assert.ok(calc({venousTone:140}).venousReturn>calc({venousTone:0}).venousReturn);});
+test("oncotic pressure and glycocalyx influence exchange",()=>{assert.ok(calc({plasmaOncotic:140,glycocalyxIntegrity:140}).oncoticPull>calc({plasmaOncotic:0,glycocalyxIntegrity:0}).oncoticPull);});
+test("lymphatic flow reduces interstitial fluid load",()=>{assert.ok(calc({lymphFlow:140}).netInterstitialLoad<calc({lymphFlow:0}).netInterstitialLoad);});
+test("extreme and invalid inputs remain finite",()=>{for(const v of Object.values(calc({pressureError:1e9,baroreceptorGain:NaN,lymphFlow:-1e9})))if(typeof v==="number")assert.ok(Number.isFinite(v));});
