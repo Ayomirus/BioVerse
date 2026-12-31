@@ -679,3 +679,54 @@
 @media(max-width:1050px){.pillar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pillar-card{min-height:215px}}
 @media(max-width:760px){.pillar-hub-heading{display:block}.pillar-hub-heading>p{margin-top:12px}.pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pillar-card{min-height:220px;padding:14px 12px}.pillar-card h3{font-size:15px}.pillar-number{font-size:8px}}
 @media(max-width:390px){.pillar-grid{grid-template-columns:1fr}.pillar-card{min-height:175px}.pillar-symbol{margin:8px 0}.pillar-connected{gap:8px}}
+
+
+/* BioVerse Genetics 3.3 — gene regulation experiment */
+.gene-regulation-section,.stellar-evolution-section{padding:clamp(56px,7vw,88px) 0;border-top:1px solid rgba(111,177,190,.16);background:linear-gradient(180deg,rgba(12,25,42,.76),rgba(5,13,24,.94))}
+.gene-regulation-heading,.stellar-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:24px}
+.gene-regulation-heading h2,.stellar-heading h2{margin:8px 0;font:600 clamp(27px,4vw,40px)/1.13 var(--display);color:#e2eef2;letter-spacing:-1px}
+.gene-regulation-heading>div:first-child>p,.stellar-heading>div:first-child>p{max-width:650px;color:#94aaba;font-size:12px;line-height:1.7}
+.gene-regulation-principle,.stellar-principle{max-width:300px;padding:15px;border:1px solid rgba(111,177,190,.18);border-radius:5px;background:rgba(8,18,31,.65)}
+.gene-regulation-principle b,.stellar-principle b{display:block;color:#cde6e7;font:600 13px var(--display)}
+.gene-regulation-principle span,.stellar-principle span{display:block;margin-top:7px;color:#91a8b7;font-size:10px;line-height:1.6}
+.gene-regulation-card,.stellar-lab-card{padding:clamp(15px,2.5vw,25px);border:1px solid rgba(113,174,190,.18);border-radius:7px;background:rgba(7,16,29,.72)}
+.gene-regulation-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gene-control,.stellar-control{padding:14px;border:1px solid rgba(113,174,190,.14);border-radius:5px;background:rgba(16,31,48,.55)}
+.gene-control label,.stellar-control label{display:flex;justify-content:space-between;gap:8px;color:#c6d9e3;font-size:11px}
+.gene-control output,.stellar-control output{color:#7ed9cf;font-weight:700;white-space:nowrap}
+.gene-control input,.stellar-control input{width:100%;margin:13px 0 5px;accent-color:#6ed4c8}
+.gene-control small,.stellar-control small{display:block;color:#8098a9;font-size:9px;line-height:1.5}
+.gene-regulation-output{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:15px}
+.gene-expression-display,.gene-chromatin-visual,.gene-regulation-explanation{min-width:0;padding:16px;border:1px solid rgba(113,174,190,.13);border-radius:5px;background:rgba(13,27,43,.68)}
+.gene-expression-display>span,.gene-chromatin-visual>span{display:block;color:#83a4b5;font:9px var(--display);letter-spacing:.5px}
+.gene-expression-display>b{display:block;margin:9px 0;color:#e3f3f1;font:600 28px var(--display)}
+.gene-expression-track{height:8px;overflow:hidden;border-radius:8px;background:rgba(140,166,184,.15)}
+.gene-expression-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#5b9fe0,#70d8c4);transition:width .18s}
+.gene-expression-display strong{display:block;margin-top:10px;color:#a8c9d1;font-size:11px}
+.gene-expression-display small{display:block;margin-top:7px;color:#7892a4;font-size:9px}
+.gene-chromatin-visual{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:13px}
+.gene-dna-lines{display:flex;align-items:center;justify-content:center;gap:7px;height:72px;transition:opacity .18s,transform .18s}
+.gene-dna-lines i{display:block;width:7px;height:55px;border-radius:8px;background:linear-gradient(#8f9ff0,#67d7c8);transform:rotate(24deg)}
+.gene-dna-lines i:nth-child(even){transform:rotate(-24deg);height:42px}
+.gene-chromatin-visual>span b{color:#d7e9e8}
+.gene-regulation-explanation b{color:#cde2e7;font:600 12px var(--display)}
+.gene-regulation-explanation p{min-height:45px;color:#92aab8;font-size:10px;line-height:1.65}
+.gene-regulation-caveat,.stellar-caveat{margin:16px 0 0;color:#8199a9;font-size:9px;line-height:1.7}
+.gene-crosslink,.stellar-crosslink{margin:13px 0 0;color:#91a9b7;font-size:10px;line-height:1.6}
+.gene-crosslink a,.stellar-crosslink a{color:#83d7ce;text-decoration:underline;text-underline-offset:3px}
+.stellar-stage-visual{padding:18px;border:1px solid rgba(113,174,190,.14);border-radius:5px;background:radial-gradient(ellipse at 50% 38%,rgba(39,59,91,.35),rgba(5,12,23,.8) 70%)}
+.stellar-star-glow{display:grid;place-items:center;height:145px}
+.stellar-star{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5d0,#f6ad5d 65%,#9a4d45);box-shadow:0 0 25px 8px rgba(244,171,93,.2),0 0 70px rgba(225,123,73,.18);transition:width .2s,height .2s,background .2s}
+.stellar-stage-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stellar-stage-track button{padding:9px 4px;border:1px solid rgba(113,174,190,.18);border-radius:4px;background:rgba(17,32,48,.72);color:#8ea8b8;font-size:9px;cursor:pointer}
+.stellar-stage-track button.active{border-color:#70cfc4;color:#d7f1ed;background:rgba(54,112,113,.2)}
+.stellar-progress{height:4px;margin-top:12px;overflow:hidden;border-radius:5px;background:rgba(140,166,184,.14)}
+.stellar-progress i{display:block;width:50%;height:100%;background:linear-gradient(90deg,#7e8fe2,#75d6c8);transition:width .18s}
+.stellar-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:center;margin-top:14px}
+.stellar-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.stellar-readout>div{min-width:0;padding:14px;border:1px solid rgba(113,174,190,.13);border-radius:5px;background:rgba(13,27,43,.68)}
+.stellar-readout span{display:block;color:#83a4b5;font:9px var(--display);letter-spacing:.5px}
+.stellar-readout b{display:block;margin:8px 0;color:#dcefed;font:600 16px var(--display);overflow-wrap:anywhere}
+.stellar-readout p,.stellar-readout small{display:block;margin:0;color:#91a8b7;font-size:10px;line-height:1.6}
+@media(max-width:760px){.gene-regulation-heading,.stellar-heading{display:block}.gene-regulation-principle,.stellar-principle{max-width:none;margin-top:13px}.gene-regulation-controls,.gene-regulation-output{grid-template-columns:1fr}.stellar-controls{grid-template-columns:1fr}.stellar-readout{grid-template-columns:1fr}.gene-chromatin-visual{min-height:125px}}
+@media(max-width:390px){.stellar-stage-track{gap:3px}.stellar-stage-track button{font-size:8px;padding:8px 2px}.gene-regulation-card,.stellar-lab-card{padding:12px}}
