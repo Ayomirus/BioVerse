@@ -102,6 +102,12 @@ if (!html.includes("immune-physiology-lab.js?v=8.5.0")) errors.push("Immune phys
 if (!fs.existsSync(path.join(root, "immune-physiology-engine.js"))) errors.push("Missing immune physiology engine.");
 if (!fs.existsSync(path.join(root, "immune-physiology-lab.js"))) errors.push("Missing immune physiology renderer.");
 if (!fs.existsSync(path.join(root, "tests/immune-physiology.test.mjs"))) errors.push("Missing immune physiology tests.");
+if (!html.includes("gastrointestinal-physiology-lab.js?v=8.6.0")) errors.push("Advanced gastrointestinal physiology renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "gastrointestinal-physiology-engine.js"))) errors.push("Missing advanced gastrointestinal physiology engine.");
+if (!fs.existsSync(path.join(root, "gastrointestinal-physiology-lab.js"))) errors.push("Missing advanced gastrointestinal physiology renderer.");
+if (!fs.existsSync(path.join(root, "tests/gastrointestinal-physiology.test.mjs"))) errors.push("Missing advanced gastrointestinal physiology tests.");
+if (!idSet.has("gi-advanced-lab") || !idSet.has("giGastrin") || !idSet.has("giPH") || !idSet.has("pmSecretin") || !idSet.has("pmCCK") || !idSet.has("ghGLP1Out") || !idSet.has("ffHours") || !idSet.has("ffRenalOut")) errors.push("Missing advanced gastrointestinal experiment controls or outputs.");
+
 if (!idSet.has("digestive-lab") || !idSet.has("digestCarbs") || !idSet.has("digestAbsFat") || !idSet.has("liverInsulin") || !idSet.has("liverKetones")) errors.push("Missing digestive or hepatic physiology controls and outputs.");
 if (!html.includes("digestive-physiology-lab.js?v=8.4.0")) errors.push("Digestive physiology renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "digestive-physiology-engine.js"))) errors.push("Missing digestive physiology engine.");
