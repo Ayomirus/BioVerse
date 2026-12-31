@@ -30,5 +30,5 @@ test("gene expression is bounded and responds to regulatory inputs",()=>{
 test("gene regulation clamps invalid ranges and exposes explanatory scope",()=>{
  const r=geneExpression({activator:200,chromatin:-5,methylation:20,repressor:10});
  assert.equal(r.activator,100);assert.equal(r.chromatin,0);
- assert.match(r.explanation,/qualitative/);
+ assert.match(r.explanation,/simplified/);
 });
