@@ -565,3 +565,5 @@ The model is deterministic and intended for qualitative teaching. Its indices ar
 - **Cosmos 7.2 — Stellar evolution:** adjustable initial stellar mass and evolutionary progress, with a stage timeline, approximate main-sequence lifetime and carefully qualified remnant outcomes.
 
 Both modules are separate from the existing experiments and include deterministic engine tests. Their outputs are educational abstractions, not observational or astrophysical predictions.
+
+- **Cell Lab 2.5 — Cellular energy:** an interactive relative ATP supply experiment exposes glucose availability, oxygen, mitochondrial capacity and ATP demand. It separates glycolytic and oxidative ATP contributions and clearly labels its simplified assumptions.
