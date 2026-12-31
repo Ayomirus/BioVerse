@@ -111,6 +111,12 @@ if (!fs.existsSync(path.join(root, "gut-ecology-engine.js"))) errors.push("Missi
 if (!fs.existsSync(path.join(root, "gut-ecology-lab.js"))) errors.push("Missing gut ecology renderer.");
 if (!fs.existsSync(path.join(root, "tests/gut-ecology.test.mjs"))) errors.push("Missing gut ecology tests.");
 if (!html.includes("respiratory-gas-exchange-lab.js?v=9.0.0")) errors.push("Respiratory gas-exchange renderer is not loaded.");
+if (!html.includes("pulmonary-mechanics-lab.js?v=9.1.0")) errors.push("Pulmonary mechanics renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "pulmonary-mechanics-engine.js"))) errors.push("Missing pulmonary mechanics engine.");
+if (!fs.existsSync(path.join(root, "pulmonary-mechanics-lab.js"))) errors.push("Missing pulmonary mechanics renderer.");
+if (!fs.existsSync(path.join(root, "tests/pulmonary-mechanics.test.mjs"))) errors.push("Missing pulmonary mechanics tests.");
+if (!idSet.has("pulmonary-mechanics-lab") || !idSet.has("pmSurfactant") || !idSet.has("pmRadius") || !idSet.has("pmCO2") || !idSet.has("pmO2") || !idSet.has("pmPVcurve") || !idSet.has("pmInterpretation")) errors.push("Missing pulmonary mechanics controls or outputs.");
+
 if (!fs.existsSync(path.join(root, "respiratory-gas-exchange-engine.js"))) errors.push("Missing respiratory gas-exchange engine.");
 if (!fs.existsSync(path.join(root, "respiratory-gas-exchange-lab.js"))) errors.push("Missing respiratory gas-exchange renderer.");
 if (!fs.existsSync(path.join(root, "tests/respiratory-gas-exchange.test.mjs"))) errors.push("Missing respiratory gas-exchange tests.");
