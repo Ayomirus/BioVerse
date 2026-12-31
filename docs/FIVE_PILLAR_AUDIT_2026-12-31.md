@@ -64,3 +64,8 @@ These additions do not mark Genetics or Cosmos complete; they address two roadma
 ## Balanced development update — Neuroscience 5.9
 
 Added a learning-and-memory experiment to the Neuroscience pillar. It separates encoding, consolidation and retrieval and exposes attention, novelty, synaptic-plasticity support, sleep-supported consolidation, interference and retrieval-cue match as adjustable teaching inputs. The deterministic engine is independently tested; it is explicitly not a cognitive predictor or clinical sleep model. This complements existing action-potential, synaptic transmission, plasticity, circuit, sensory and motor experiments without replacing them.
+
+
+## Balanced development update — Cell Lab 2.6
+
+Added a membrane electrochemistry experiment based on a simplified Goldman–Hodgkin–Katz voltage approximation. Learners can vary K⁺, Na⁺ and Cl⁻ gradients and relative membrane permeabilities, while a separate Na⁺/K⁺ ATPase control illustrates the pump's long-term role in maintaining gradients. The experiment reports membrane potential and ion-specific driving-force indices and links directly to Neuroscience and Physiology. It is explicitly labelled as a steady-state teaching approximation rather than a complete excitable-cell or clinical model.
