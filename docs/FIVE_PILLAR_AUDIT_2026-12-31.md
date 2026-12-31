@@ -48,3 +48,12 @@ Evolution is a significant standalone laboratory with population-level selection
 6. **Integration:** add explicit cross-pillar pathways and shared scientific vocabulary.
 
 The next milestone should deliver visible progress in more than one pillar and should not be considered complete until automated checks and deployment succeed. A deployed release still requires real-device runtime testing before device compatibility can be claimed.
+
+
+## Additions in the next balanced development pass
+
+- **Genetics 3.3:** an interactive qualitative gene-regulation experiment now exposes activator activity, chromatin accessibility, methylation input and repressor activity. It includes a prominent explanation that methylation is context-dependent and that the engine is not a quantitative epigenetic predictor.
+- **Cosmos 7.2:** an interactive stellar-evolution experiment now explores mass, evolutionary stage, approximate main-sequence lifetime and possible remnant classes. It explicitly identifies the timeline and mass boundaries as simplified teaching abstractions.
+- Both engines have dedicated automated tests and are included in the validation workflow. Their new controls are responsive and the existing labs remain intact.
+
+These additions do not mark Genetics or Cosmos complete; they address two roadmap gaps while the Cell Lab, Neuroscience and Physiology remain part of the next coordinated development cycle.
