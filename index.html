@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15.1.0">
+  <link rel="stylesheet" href="styles.css?v=15.2.0">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -733,6 +733,24 @@
       <p class="acidbase-insight" id="abInsight" aria-live="polite">Adjust bicarbonate and PaCO₂ to explore the two major components of acid–base balance.</p>
       <small class="cell-model-note">Educational calculation only. pH uses Henderson–Hasselbalch: 6.1 + log₁₀([HCO₃⁻]/(0.03 × PaCO₂)). Compensation formulas are simplified clinical teaching rules. Anion gap is not albumin-corrected and reference intervals vary by laboratory. This is not a diagnostic or treatment tool.</small>
     </div>
+      <div class="endocrine-simulation" id="endocrine-lab">
+        <div class="physiology-sim-heading"><div><span class="molecular-kicker">ENDOCRINE EXPERIMENT / HOMEOSTASIS 002</span><h3>Regulate blood glucose</h3><p>Explore how pancreatic insulin and glucagon coordinate with liver glucose release, muscle uptake and activity.</p></div><button class="lab-tool-button" id="endoReset" type="button">Reset experiment</button></div>
+        <div class="physiology-controls endocrine-controls">
+          <div class="phys-control"><label for="endoGlucose">Starting glucose <output id="endoGlucoseValue">5.2 mmol/L</output></label><input id="endoGlucose" type="range" min="2.5" max="15" step=".1" value="5.2"><small>Starting concentration for the thought experiment</small></div>
+          <div class="phys-control"><label for="endoBeta">Beta-cell function <output id="endoBetaValue">100%</output></label><input id="endoBeta" type="range" min="0" max="150" value="100"><small>Pancreatic insulin-secretory capacity</small></div>
+          <div class="phys-control"><label for="endoSensitivity">Insulin sensitivity <output id="endoSensitivityValue">100%</output></label><input id="endoSensitivity" type="range" min="10" max="200" value="100"><small>Responsiveness of target tissues</small></div>
+          <div class="phys-control"><label for="endoGlucagon">Glucagon signal <output id="endoGlucagonValue">50%</output></label><input id="endoGlucagon" type="range" min="0" max="100" value="50"><small>Counter-regulatory signal to the liver</small></div>
+          <div class="phys-control"><label for="endoExercise">Muscle activity <output id="endoExerciseValue">20%</output></label><input id="endoExercise" type="range" min="0" max="100" value="20"><small>Activity-related glucose utilisation</small></div>
+          <div class="phys-control"><label for="endoCarbs">Carbohydrate appearance <output id="endoCarbsValue">0%</output></label><input id="endoCarbs" type="range" min="0" max="100" value="0"><small>Illustrative nutrient entry into circulation</small></div>
+        </div>
+        <div class="endocrine-output-grid">
+          <div class="phys-output-group"><span>HORMONAL RESPONSE</span><div class="phys-output"><small>Insulin secretion index</small><b id="endoInsulin">—</b></div><div class="phys-output"><small>Hepatic glucose output</small><b id="endoHepatic">—</b></div></div>
+          <div class="phys-output-group"><span>GLUCOSE FLUX</span><div class="phys-output"><small>Peripheral uptake</small><b id="endoUptake">—</b></div><div class="phys-output"><small>Meal-derived appearance</small><b id="endoMeal">—</b></div></div>
+          <div class="phys-output-group"><span>MODELLED BALANCE</span><div class="phys-output"><small>Net flux</small><b id="endoNet">—</b></div><div class="phys-output"><small>Illustrative 30-min glucose</small><b id="endoNext">—</b></div></div>
+        </div>
+        <div class="endocrine-balance"><div class="endocrine-balance-label"><span>NET GLUCOSE BALANCE</span><b id="endoBalanceState">—</b></div><div class="endocrine-balance-track"><i id="endoBalanceBar"></i></div><p id="endoInsight" class="acidbase-insight" aria-live="polite">Adjust the controls to explore endocrine feedback.</p></div>
+        <small class="cell-model-note">Conceptual teaching model only. Flux units and the 30-minute estimate are illustrative, not measured physiological rates. Real glucose regulation includes insulin and glucagon pulsatility, incretins, hepatic glycogenolysis and gluconeogenesis, renal glucose handling, counter-regulatory hormones, tissue-specific transport and dynamic feedback. Not for diagnosis, treatment or dietary/medication decisions.</small>
+      </div>
     <section class="cosmos-section" id="cosmos-explorer">
       <div class="section-wrap">
         <div class="cosmos-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / COSMOS 007</div><h2>Explore our <span class="gradient-text">solar system.</span></h2><p>Travel through the planetary neighbourhood, compare worlds and advance model time to see how orbital periods differ.</p></div><div class="cosmos-principle"><b>Gravity shapes planetary motion.</b><span>Planets orbit the Sun because its gravity and their forward motion combine to produce curved trajectories.</span></div></div>
@@ -969,5 +987,6 @@
   <script type="module" src="physiology-renal-lab.js?v=6.4.0"></script>
   <script type="module" src="physiology-acidbase-lab.js?v=6.5.0"></script>
   <script type="module" src="physiology-cardiorespiratory-lab.js?v=7.0.0"></script>
+  <script type="module" src="physiology-endocrine-lab.js?v=8.0.0"></script>
 </body>
 </html>
