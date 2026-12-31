@@ -28,6 +28,7 @@
       <a class="nav-link" href="#physiology-lab">Physiology</a>
       <a class="nav-link" href="#digestive-lab">Digestion & liver</a>
       <a class="nav-link" href="#immune-physiology-lab">Immune physiology</a>
+      <a class="nav-link" href="#gi-advanced-lab">Advanced GI</a>
       <a class="nav-link" href="#reproductive-lab">Reproductive biology</a>
       <a class="nav-link" href="#pregnancy-lab">Pregnancy & development</a>
       <a class="nav-link" href="#microbiology-lab">Microbiology</a>
@@ -1046,6 +1047,87 @@
       </div>
     </section>
 
+    <section class="gi-advanced-section" id="gi-advanced-lab">
+      <div class="section-wrap">
+        <div class="reproductive-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 013</div><h2>Advanced gut physiology &amp; <span class="gradient-text">metabolic integration.</span></h2><p>Trace gastric acid regulation, pancreatic secretion, enteric motility, gut hormones and the transition from feeding to fasting.</p></div><div class="reproductive-principle"><b>The gut is an endocrine and neural organ.</b><span>Enterocytes, enteroendocrine cells, the enteric nervous system, pancreas, liver, kidneys and microbiome exchange signals that coordinate digestion and fuel balance.</span></div></div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 001 / PARIETAL-CELL ACID SECRETION</span><h3>Control the gastric acid pump</h3><p>Change gastrin, histamine, vagal acetylcholine, somatostatin and meal buffering to explore convergent regulation of H+/K+ ATPase activity.</p></div><button class="lab-tool-button" id="giReset" type="button">Reset acid model</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="giMeal">Meal stimulation <output id="giMealValue">65%</output></label><input id="giMeal" type="range" min="0" max="150" value="65"><small>Meal-associated neural and endocrine drive</small></div>
+            <div class="phys-control"><label for="giGastrin">Gastrin <output id="giGastrinValue">65%</output></label><input id="giGastrin" type="range" min="0" max="150" value="65"><small>G-cell hormone; stimulates ECL and parietal cells</small></div>
+            <div class="phys-control"><label for="giHistamine">Histamine / H2 signal <output id="giHistamineValue">70%</output></label><input id="giHistamine" type="range" min="0" max="150" value="70"><small>ECL-cell histamine amplifies parietal-cell secretion</small></div>
+            <div class="phys-control"><label for="giACh">Vagal acetylcholine / M3 <output id="giAChValue">60%</output></label><input id="giACh" type="range" min="0" max="150" value="60"><small>Cholinergic stimulation of parietal cells</small></div>
+            <div class="phys-control"><label for="giSoma">Somatostatin inhibition <output id="giSomaValue">35%</output></label><input id="giSoma" type="range" min="0" max="150" value="35"><small>D-cell feedback restrains gastrin and acid secretion</small></div>
+            <div class="phys-control"><label for="giBuffer">Meal buffering capacity <output id="giBufferValue">60%</output></label><input id="giBuffer" type="range" min="0" max="150" value="60"><small>Food buffers luminal acid before gastric emptying</small></div>
+          </div>
+          <div class="repro-axis-flow"><span>G CELL<br><b>Gastrin</b></span><i>→</i><span>ECL CELL<br><b>Histamine · H2</b></span><i>→</i><span>PARIETAL CELL<br><b>H+/K+ ATPase</b></span><i>→</i><span>GASTRIC LUMEN<br><b>HCl secretion</b></span></div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>SECRETORY DRIVE</span><div class="phys-output"><small>Relative acid output</small><b id="giAcidOut">—</b></div><div class="phys-output"><small>Stimulatory signal</small><b id="giStim">—</b></div></div>
+            <div class="phys-output-group"><span>LUMINAL ENVIRONMENT</span><div class="phys-output"><small>Effective acidity index</small><b id="giEffective">—</b></div><div class="phys-output"><small>Illustrative gastric pH</small><b id="giPH">—</b></div></div>
+            <div class="phys-output-group"><span>NEGATIVE FEEDBACK</span><div class="phys-output"><small>Inhibitory signal</small><b id="giInhibit">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>Parietal-cell interpretation</b><p id="giInsight">Adjust the regulatory signals to explore gastric acid secretion.</p></div>
+        </div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 002 / PANCREAS &amp; ENTERIC CONTROL</span><h3>Coordinate bicarbonate, enzymes and movement</h3><p>Explore secretin-driven ductal bicarbonate, CCK/vagal acinar enzyme secretion, gastric emptying and intestinal motility.</p></div><button class="lab-tool-button" id="pmReset" type="button">Reset pancreas model</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="pmAcid">Duodenal acid load <output id="pmAcidValue">70%</output></label><input id="pmAcid" type="range" min="0" max="150" value="70"><small>Acidic chyme entering from the stomach</small></div>
+            <div class="phys-control"><label for="pmSecretin">Secretin drive <output id="pmSecretinValue">70%</output></label><input id="pmSecretin" type="range" min="0" max="150" value="70"><small>S cells stimulate bicarbonate-rich pancreatic duct fluid</small></div>
+            <div class="phys-control"><label for="pmCCK">CCK drive <output id="pmCCKValue">70%</output></label><input id="pmCCK" type="range" min="0" max="150" value="70"><small>I cells stimulate acinar enzymes and gallbladder contraction</small></div>
+            <div class="phys-control"><label for="pmVagal">Vagal / enteric excitation <output id="pmVagalValue">45%</output></label><input id="pmVagal" type="range" min="0" max="150" value="45"><small>Cholinergic excitatory signalling</small></div>
+            <div class="phys-control"><label for="pmTransit">Transit drive <output id="pmTransitValue">60%</output></label><input id="pmTransit" type="range" min="20" max="150" value="60"><small>Relative propulsion and mixing input</small></div>
+            <div class="phys-control"><label for="pmFibre">Fermentable fibre <output id="pmFibreValue">50%</output></label><input id="pmFibre" type="range" min="0" max="150" value="50"><small>Substrate supporting colonic fermentation and bulk</small></div>
+          </div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>PANCREATIC EXOCRINE</span><div class="phys-output"><small>Bicarbonate-rich fluid</small><b id="pmBicarbOut">—</b></div><div class="phys-output"><small>Acinar enzyme output</small><b id="pmEnzymeOut">—</b></div><div class="phys-output"><small>Enzyme delivery index</small><b id="pmDelivery">—</b></div></div>
+            <div class="phys-output-group"><span>DUODENAL PROTECTION</span><div class="phys-output"><small>Acid neutralisation index</small><b id="pmNeutral">—</b></div><div class="phys-output"><small>Gastric emptying index</small><b id="pmEmptyingOut">—</b></div></div>
+            <div class="phys-output-group"><span>ENTERIC MOTOR FUNCTION</span><div class="phys-output"><small>Motility index</small><b id="pmMotilityOut">—</b></div><div class="phys-output"><small>Relative residence index</small><b id="pmResidence">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>Pancreatic and motility interpretation</b><p id="pmInsight">Adjust secretin, CCK and neural drive to explore coordinated digestion.</p></div>
+        </div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 003 / ENTEROENDOCRINE SIGNALS</span><h3>Map the gut hormone network</h3><p>Change nutrient and acid delivery to compare gastrin, secretin, CCK, GIP and GLP-1, including incretin support and the intestinal brake.</p></div><button class="lab-tool-button" id="ghReset" type="button">Reset hormone model</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="ghFat">Fat delivery <output id="ghFatValue">65%</output></label><input id="ghFat" type="range" min="0" max="150" value="65"></div>
+            <div class="phys-control"><label for="ghProtein">Protein delivery <output id="ghProteinValue">50%</output></label><input id="ghProtein" type="range" min="0" max="150" value="50"></div>
+            <div class="phys-control"><label for="ghCarbs">Carbohydrate delivery <output id="ghCarbsValue">60%</output></label><input id="ghCarbs" type="range" min="0" max="150" value="60"></div>
+            <div class="phys-control"><label for="ghAcid">Duodenal acid <output id="ghAcidValue">65%</output></label><input id="ghAcid" type="range" min="0" max="150" value="65"></div>
+            <div class="phys-control"><label for="ghGlucose">Glucose availability <output id="ghGlucoseValue">65%</output></label><input id="ghGlucose" type="range" min="0" max="150" value="65"></div>
+          </div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>GASTRIC &amp; PANCREATIC</span><div class="phys-output"><small>Gastrin</small><b id="ghGastrinOut">—</b></div><div class="phys-output"><small>Secretin</small><b id="ghSecretinOut">—</b></div><div class="phys-output"><small>CCK</small><b id="ghCCKOut">—</b></div></div>
+            <div class="phys-output-group"><span>INCRETINS</span><div class="phys-output"><small>GIP</small><b id="ghGIPOut">—</b></div><div class="phys-output"><small>GLP-1</small><b id="ghGLP1Out">—</b></div><div class="phys-output"><small>Glucose-dependent insulin support</small><b id="ghInsulin">—</b></div></div>
+            <div class="phys-output-group"><span>INTESTINAL BRAKE</span><div class="phys-output"><small>Gastric-emptying restraint</small><b id="ghBrake">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>Enteroendocrine interpretation</b><p id="ghInsight">Change nutrient delivery to follow gut hormone signalling.</p></div>
+        </div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 004 / FED-TO-FASTING INTEGRATION</span><h3>Connect intestine, liver, kidney and colon</h3><p>Advance time after a meal and alter hormonal signals, glycogen availability, renal gluconeogenic contribution and microbiome-derived short-chain fatty acids.</p></div><button class="lab-tool-button" id="ffReset" type="button">Reset metabolic timeline</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="ffHours">Time since meal <output id="ffHoursValue">2 h</output></label><input id="ffHours" type="range" min="0" max="48" value="2"><small>Illustrative hours after nutrient intake</small></div>
+            <div class="phys-control"><label for="ffCarbs">Meal carbohydrate load <output id="ffCarbsValue">65%</output></label><input id="ffCarbs" type="range" min="0" max="150" value="65"></div>
+            <div class="phys-control"><label for="ffInsulin">Insulin signal <output id="ffInsulinValue">75%</output></label><input id="ffInsulin" type="range" min="0" max="150" value="75"></div>
+            <div class="phys-control"><label for="ffGlucagon">Glucagon signal <output id="ffGlucagonValue">30%</output></label><input id="ffGlucagon" type="range" min="0" max="150" value="30"></div>
+            <div class="phys-control"><label for="ffRenal">Renal gluconeogenic capacity <output id="ffRenalValue">20%</output></label><input id="ffRenal" type="range" min="0" max="100" value="20"></div>
+            <div class="phys-control"><label for="ffGlycogen">Liver glycogen reserve <output id="ffGlycogenValue">70%</output></label><input id="ffGlycogen" type="range" min="0" max="100" value="70"></div>
+            <div class="phys-control"><label for="ffSCFA">Microbial SCFA supply <output id="ffSCFAValue">55%</output></label><input id="ffSCFA" type="range" min="0" max="150" value="55"></div>
+          </div>
+          <div class="repro-axis-flow"><span>INTESTINE<br><b>Absorption</b></span><i>→</i><span>LIVER<br><b>Glycogen · glucose</b></span><i>↔</i><span>KIDNEY<br><b>Gluconeogenesis</b></span><i>+</i><span>COLON<br><b>SCFAs</b></span></div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>HEPATIC PATHWAYS</span><div class="phys-output"><small>Glycogenesis</small><b id="ffGlycogenesis">—</b></div><div class="phys-output"><small>Glycogenolysis</small><b id="ffGlycogenolysis">—</b></div><div class="phys-output"><small>Hepatic gluconeogenesis</small><b id="ffHepatic">—</b></div></div>
+            <div class="phys-output-group"><span>WHOLE-BODY FUEL</span><div class="phys-output"><small>Renal gluconeogenesis</small><b id="ffRenalOut">—</b></div><div class="phys-output"><small>Ketogenesis</small><b id="ffKetones">—</b></div><div class="phys-output"><small>Lipolysis</small><b id="ffLipolysis">—</b></div></div>
+            <div class="phys-output-group"><span>COLON &amp; GLUCOSE SUPPORT</span><div class="phys-output"><small>Colonocyte SCFA fuel index</small><b id="ffColon">—</b></div><div class="phys-output"><small>Combined glucose support index</small><b id="ffGlucose">—</b></div><div class="phys-output"><small>Metabolic state</small><b id="ffState">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>Integrated metabolic interpretation</b><p id="ffInsight">Advance time after the meal to explore metabolic transitions.</p></div>
+          <small class="cell-model-note">This integrated deterministic teaching abstraction compresses many time-dependent pathways into relative indices. It is not a validated fasting model, clinical glucose predictor, dietary recommendation or metabolic-health assessment. The microbiome component represents fermentable substrate and short-chain fatty-acid availability only; it does not model microbial species or individual microbiomes.</small>
+        </div>
+        <div class="reproductive-grid">
+          <article class="reproductive-info-card"><span class="molecular-kicker">MECHANISMS / SECRETION &amp; MOTILITY</span><h3>How the gut regulates its environment</h3><p>Acid, enzymes, bile, neural circuits and epithelial transport must be coordinated rather than acting independently.</p><div class="placenta-facts"><div><b>Parietal-cell canaliculus</b><span>Carbonic anhydrase supplies H+ and HCO3−; the apical H+/K+ ATPase exchanges H+ for K+, while chloride exits into the lumen to form HCl. Basolateral bicarbonate exchange contributes to the post-meal alkaline tide.</span></div><div><b>Pancreatic zymogens</b><span>Acinar cells release protease precursors. Enteropeptidase activates trypsinogen to trypsin, which activates additional pancreatic zymogens; pancreatic bicarbonate supports a suitable duodenal pH.</span></div><div><b>Enteric nervous system</b><span>Myenteric circuits coordinate peristalsis and segmentation. Acetylcholine and substance P are excitatory; nitric oxide and VIP contribute to inhibitory relaxation.</span></div><div><b>Migrating motor complex</b><span>During fasting, motilin-associated migrating motor activity helps clear residual luminal contents; feeding interrupts this pattern.</span></div></div></article>
+          <article class="reproductive-info-card"><span class="molecular-kicker">BILE &amp; MICROBIOME</span><h3>Recycling and fermentation</h3><p>The intestine also recycles signalling molecules and hosts microbial metabolism that affects epithelial physiology.</p><div class="development-timeline"><div><b>Enterohepatic circulation</b><span>Bile acids are secreted into bile, assist lipid absorption and are reclaimed mainly in the terminal ileum; portal return supports hepatic recycling, while faecal loss stimulates replacement synthesis.</span></div><div><b>CCK and gallbladder</b><span>Fat and amino acids stimulate CCK, which promotes gallbladder contraction and pancreatic acinar enzyme secretion.</span></div><div><b>Short-chain fatty acids</b><span>Colonic fermentation of fibre produces acetate, propionate and butyrate. Butyrate is an important fuel for colonocytes and SCFAs can signal through epithelial and immune pathways.</span></div><div><b>Incretin effect</b><span>GIP and GLP-1 amplify glucose-dependent insulin secretion. GLP-1 also slows gastric emptying and influences appetite-related circuits.</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
     <section class="reproductive-section" id="reproductive-lab">
       <div class="section-wrap">
         <div class="reproductive-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 009</div><h2>From hormones to <span class="gradient-text">new life.</span></h2><p>Explore reproductive endocrinology, ovarian-cycle timing, spermatogenesis and early development as connected biological processes.</p></div><div class="reproductive-principle"><b>Reproduction is coordinated biology.</b><span>The hypothalamus, pituitary, gonads and reproductive tissues communicate through hormones, local signals and changing feedback relationships.</span></div></div>
@@ -1207,5 +1289,6 @@
   <script type="module" src="gestational-physiology-lab.js?v=8.3.0"></script>
   <script type="module" src="digestive-physiology-lab.js?v=8.4.0"></script>
   <script type="module" src="immune-physiology-lab.js?v=8.5.0"></script>
+  <script type="module" src="gastrointestinal-physiology-lab.js?v=8.6.0"></script>
 </body>
 </html>
