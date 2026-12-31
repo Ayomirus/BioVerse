@@ -110,6 +110,12 @@ if (!html.includes("gut-ecology-lab.js?v=8.7.0")) errors.push("Gut ecology rende
 if (!fs.existsSync(path.join(root, "gut-ecology-engine.js"))) errors.push("Missing gut ecology engine.");
 if (!fs.existsSync(path.join(root, "gut-ecology-lab.js"))) errors.push("Missing gut ecology renderer.");
 if (!fs.existsSync(path.join(root, "tests/gut-ecology.test.mjs"))) errors.push("Missing gut ecology tests.");
+if (!html.includes("integrated-homeostasis-lab.js?v=8.8.0")) errors.push("Integrated homeostasis renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "integrated-homeostasis-engine.js"))) errors.push("Missing integrated homeostasis engine.");
+if (!fs.existsSync(path.join(root, "integrated-homeostasis-lab.js"))) errors.push("Missing integrated homeostasis renderer.");
+if (!fs.existsSync(path.join(root, "tests/integrated-homeostasis.test.mjs"))) errors.push("Missing integrated homeostasis tests.");
+if (!idSet.has("integrated-homeostasis-lab") || !idSet.has("ihActivity") || !idSet.has("ihHydration") || !idSet.has("ihO2Out") || !idSet.has("ihADHout") || !idSet.has("ihCO2ClearOut") || !idSet.has("ihInsight")) errors.push("Missing integrated homeostasis experiment controls or outputs.");
+
 if (!idSet.has("gut-ecology-lab") || !idSet.has("beIleum") || !idSet.has("bePortal") || !idSet.has("mfFibre") || !idSet.has("mfButyrate") || !idSet.has("mfFuel")) errors.push("Missing bile acid or microbiome experiment controls and outputs.");
 
 if (!idSet.has("gi-advanced-lab") || !idSet.has("giGastrin") || !idSet.has("giPH") || !idSet.has("pmSecretin") || !idSet.has("pmCCK") || !idSet.has("ghGLP1Out") || !idSet.has("ffHours") || !idSet.has("ffRenalOut")) errors.push("Missing advanced gastrointestinal experiment controls or outputs.");
