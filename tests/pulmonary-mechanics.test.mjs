@@ -1,0 +1,13 @@
+import test from "node:test";import assert from "node:assert/strict";import {calculatePulmonaryMechanics as calc} from "../pulmonary-mechanics-engine.js";
+test("baseline returns finite immutable outputs and a pressure-volume trace",()=>{const x=calc();assert.ok(Object.isFrozen(x));assert.equal(x.pressureVolume.length,9);for(const v of Object.values(x))if(typeof v==="number")assert.ok(Number.isFinite(v));});
+test("surfactant support improves effective compliance",()=>assert.ok(calc({surfactant:100}).effectiveCompliance>calc({surfactant:0}).effectiveCompliance));
+test("greater compliance lowers elastance",()=>assert.ok(calc({lungCompliance:110}).elastance<calc({lungCompliance:25}).elastance));
+test("airway radius has a strong inverse fourth-power resistance effect",()=>assert.ok(calc({airwayRadius:2}).resistance>calc({airwayRadius:4}).resistance*8));
+test("bronchial smooth-muscle tone narrows airway and increases resistance",()=>assert.ok(calc({bronchialTone:90}).resistance>calc({bronchialTone:0}).resistance));
+test("greater respiratory muscle capacity increases generated pressure",()=>assert.ok(calc({respiratoryMuscle:90}).musclePressure>calc({respiratoryMuscle:25}).musclePressure));
+test("CO2 elevation recruits central chemoreceptor drive",()=>assert.ok(calc({co2Load:90}).centralDrive>calc({co2Load:20}).centralDrive));
+test("hypoxaemia recruits peripheral chemoreceptor drive",()=>assert.ok(calc({oxygenLevel:55}).peripheralDrive>calc({oxygenLevel:98}).peripheralDrive));
+test("increased respiratory frequency raises minute ventilation at a fixed tidal volume setting",()=>assert.ok(calc({frequency:30}).minuteVentilation>calc({frequency:8}).minuteVentilation));
+test("increased airway resistance raises simulated work of breathing",()=>assert.ok(calc({bronchialTone:90}).work>calc({bronchialTone:0}).work));
+test("all inputs are clamped and invalid values remain finite",()=>{const x=calc({surfactant:Infinity,lungCompliance:-1e9,airwayRadius:NaN,bronchialTone:1e9,co2Load:NaN});for(const v of Object.values(x))if(typeof v==="number")assert.ok(Number.isFinite(v));});
+test("pressure-volume trace is monotonic",()=>{const p=calc().pressureVolume;for(let i=1;i<p.length;i++)assert.ok(p[i].volume>=p[i-1].volume);});
