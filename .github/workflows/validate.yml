@@ -78,6 +78,8 @@ jobs:
           node --check gene-regulation-lab.js
           node --check cell-energy-engine.js
           node --check cell-energy-lab.js
+          node --check membrane-electrochemistry-engine.js
+          node --check membrane-electrochemistry-lab.js
           node --check cosmos-explorer.js
           node --check learning-pathways.js
           node --check plant-cell.js
