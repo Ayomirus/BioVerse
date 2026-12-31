@@ -637,3 +637,8 @@
 .cardiovascular-regulation-section .physiology-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.cardiovascular-regulation-section .integrated-output-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}.cardiovascular-regulation-section .phys-output-group{min-width:0}.cardiovascular-regulation-section .phys-output b{overflow-wrap:anywhere}
 @media(max-width:760px){.cardiovascular-regulation-section .physiology-controls,.cardiovascular-regulation-section .integrated-output-grid{grid-template-columns:1fr}.cardiovascular-regulation-section .reproductive-grid{grid-template-columns:1fr}}
 @media(max-width:390px){.cardiovascular-regulation-section .phys-output{gap:8px}.cardiovascular-regulation-section .phys-output small{max-width:68%}}
+
+/* BioVerse 9.0 — respiratory mechanics and gas exchange */
+.respiratory-gas-exchange-section{padding:clamp(58px,8vw,100px) 0;background:linear-gradient(180deg,rgba(14,27,42,.78),rgba(5,13,24,.96));border-top:1px solid rgba(111,177,190,.16)}
+.respiratory-gas-exchange-section .physiology-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.respiratory-gas-exchange-section .integrated-output-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}.respiratory-gas-exchange-section .phys-output-group{min-width:0}.respiratory-gas-exchange-section .phys-output b{overflow-wrap:anywhere}
+@media(max-width:760px){.respiratory-gas-exchange-section .physiology-controls,.respiratory-gas-exchange-section .integrated-output-grid,.respiratory-gas-exchange-section .reproductive-grid{grid-template-columns:1fr}}
