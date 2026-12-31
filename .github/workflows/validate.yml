@@ -68,6 +68,8 @@ jobs:
           node --check cardiovascular-regulation-lab.js
           node --check respiratory-gas-exchange-engine.js
           node --check respiratory-gas-exchange-lab.js
+          node --check pulmonary-mechanics-engine.js
+          node --check pulmonary-mechanics-lab.js
           node --check cosmos-explorer.js
           node --check learning-pathways.js
           node --check plant-cell.js
