@@ -3,8 +3,8 @@
  */
 import {compareMutation,geneticCode} from "./molecular-processes.js";
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,Number.isFinite(+v)?Math.trunc(+v):a));
-export function interpretCodingVariant(sequence,{kind="substitution",position=7,base="A"}={}){
- const result=compareMutation(sequence,{kind,position,base});
+export function interpretCodingVariant(sequence,{kind="substitution",position=7,base="A",length=1}={}){
+ const result=compareMutation(sequence,{kind,position,base,length});
  const start=result.before.codons.length?result.original.indexOf("ATG"):-1;
  const before=result.before,after=result.after;
  const codonIndex=start<0?-1:Math.floor((result.position-1-start)/3);
