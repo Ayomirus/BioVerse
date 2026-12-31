@@ -76,6 +76,8 @@ jobs:
           node --check stellar-evolution-lab.js
           node --check gene-regulation-engine.js
           node --check gene-regulation-lab.js
+          node --check variant-interpretation-engine.js
+          node --check variant-interpretation-lab.js
           node --check cell-energy-engine.js
           node --check cell-energy-lab.js
           node --check membrane-electrochemistry-engine.js
