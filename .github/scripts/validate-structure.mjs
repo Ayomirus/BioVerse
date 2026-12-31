@@ -110,6 +110,11 @@ if (!html.includes("gut-ecology-lab.js?v=8.7.0")) errors.push("Gut ecology rende
 if (!fs.existsSync(path.join(root, "gut-ecology-engine.js"))) errors.push("Missing gut ecology engine.");
 if (!fs.existsSync(path.join(root, "gut-ecology-lab.js"))) errors.push("Missing gut ecology renderer.");
 if (!fs.existsSync(path.join(root, "tests/gut-ecology.test.mjs"))) errors.push("Missing gut ecology tests.");
+if (!html.includes("respiratory-gas-exchange-lab.js?v=9.0.0")) errors.push("Respiratory gas-exchange renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "respiratory-gas-exchange-engine.js"))) errors.push("Missing respiratory gas-exchange engine.");
+if (!fs.existsSync(path.join(root, "respiratory-gas-exchange-lab.js"))) errors.push("Missing respiratory gas-exchange renderer.");
+if (!fs.existsSync(path.join(root, "tests/respiratory-gas-exchange.test.mjs"))) errors.push("Missing respiratory gas-exchange tests.");
+if (!idSet.has("respiratory-gas-exchange-lab") || !idSet.has("rgMinute") || !idSet.has("rgDead") || !idSet.has("rgPerfusion") || !idSet.has("rgShunt") || !idSet.has("rgDeliveryout")) errors.push("Missing respiratory gas-exchange controls or outputs.");
 if (!html.includes("cardiovascular-regulation-lab.js?v=8.9.0")) errors.push("Cardiovascular regulation renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "cardiovascular-regulation-engine.js"))) errors.push("Missing cardiovascular regulation engine.");
 if (!fs.existsSync(path.join(root, "cardiovascular-regulation-lab.js"))) errors.push("Missing cardiovascular regulation renderer.");
