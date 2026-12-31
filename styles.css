@@ -601,3 +601,9 @@
 .digestive-section .physiology-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
 .digestive-section .phys-output-group{min-width:0}
 @media(max-width:760px){.digestive-section .physiology-controls{grid-template-columns:1fr}.digestive-section .repro-axis-flow{flex-wrap:wrap;gap:7px}.digestive-section .repro-axis-flow>span{flex:1 1 40%;min-width:110px}.digestive-section .repro-axis-flow>i{display:none}}
+
+/* BioVerse 8.5 — immune physiology */
+.immune-physiology-section{padding:clamp(58px,8vw,100px) 0;background:linear-gradient(180deg,rgba(15,26,42,.62),rgba(5,13,24,.82));border-top:1px solid rgba(111,177,190,.16)}
+.immune-physiology-section .physiology-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.immune-physiology-section .phys-output-group{min-width:0}
+@media(max-width:760px){.immune-physiology-section .physiology-controls{grid-template-columns:1fr}.immune-physiology-section .repro-axis-flow{flex-wrap:wrap;gap:7px}.immune-physiology-section .repro-axis-flow>span{flex:1 1 40%;min-width:110px}.immune-physiology-section .repro-axis-flow>i{display:none}}
