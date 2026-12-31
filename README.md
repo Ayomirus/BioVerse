@@ -539,3 +539,17 @@ This is a deterministic relative teaching abstraction, not a calibrated haemodyn
 The Respiratory Gas Exchange Lab links alveolar ventilation, dead space, CO₂ production, pulmonary perfusion, V/Q matching, diffusion limitation, shunt and haemoglobin-dependent oxygen transport. Interactive outputs include alveolar ventilation and CO₂ indices, alveolar oxygen, V/Q ratio and matching, exchange efficiency, oxygen saturation/content and delivery indices. Explanations cover lung compliance, elastic recoil, surfactant, airway resistance, hypoxic pulmonary vasoconstriction, gas transport and brainstem/chemoreceptor control.
 
 The calculation is an illustrative deterministic teaching abstraction, not a clinical blood-gas or lung mechanics simulator. It does not produce patient-specific PaO₂, PaCO₂, treatment targets or diagnoses.
+
+
+## BioVerse 9.1 — Pulmonary mechanics and respiratory control
+
+The Pulmonary Mechanics Lab adds an interactive teaching experiment for the mechanical and neural control of breathing:
+
+- **Lung compliance and elastance:** vary baseline compliance and surfactant support to explore the relationship between distending pressure and lung expansion.
+- **Airway resistance:** adjust airway radius and bronchial smooth-muscle tone. The simplified resistance relationship illustrates the strong radius dependence of laminar flow.
+- **Breathing mechanics:** compare pressure generation, tidal-volume, minute-ventilation, alveolar-ventilation, airflow and work-of-breathing indices.
+- **Respiratory feedback:** vary CO₂-related and oxygen-related stimuli to explore central and peripheral chemoreceptor contributions to respiratory drive.
+- **Pressure–volume trace:** inspect a schematic inflation relationship and a conceptual hysteresis index.
+- **Mechanistic explainers:** surfactant secretion by type II pneumocytes, surface tension and the idealised Laplace relation, airway dynamic compression, medullary/pontine respiratory networks, phrenic motor output and chemoreflex feedback.
+
+The model is deterministic and intended for qualitative teaching. Its indices are not measured physiological values, validated respiratory mechanics, a clinical ventilatory-control model or patient-specific predictions. The pressure–volume trace is schematic; real lung behaviour includes recruitment, regional heterogeneity, tissue viscoelasticity and complex surfactant dynamics. The ideal Poiseuille radius relationship applies to idealised laminar flow and is not a complete description of branching, deformable airways.
