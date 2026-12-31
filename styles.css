@@ -642,3 +642,17 @@
 .respiratory-gas-exchange-section{padding:clamp(58px,8vw,100px) 0;background:linear-gradient(180deg,rgba(14,27,42,.78),rgba(5,13,24,.96));border-top:1px solid rgba(111,177,190,.16)}
 .respiratory-gas-exchange-section .physiology-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.respiratory-gas-exchange-section .integrated-output-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}.respiratory-gas-exchange-section .phys-output-group{min-width:0}.respiratory-gas-exchange-section .phys-output b{overflow-wrap:anywhere}
 @media(max-width:760px){.respiratory-gas-exchange-section .physiology-controls,.respiratory-gas-exchange-section .integrated-output-grid,.respiratory-gas-exchange-section .reproductive-grid{grid-template-columns:1fr}}
+
+/* BioVerse 9.1 — pulmonary mechanics and respiratory control */
+.pulmonary-mechanics-section{padding:clamp(58px,8vw,100px) 0;background:linear-gradient(180deg,rgba(16,24,43,.78),rgba(5,13,24,.98));border-top:1px solid rgba(111,177,190,.16)}
+.pulmonary-mechanics-section .physiology-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pulmonary-mechanics-section .integrated-output-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.pulmonary-mechanics-section .phys-output-group{min-width:0}
+.pulmonary-mechanics-section .phys-output b{overflow-wrap:anywhere}
+.pm-curve-wrap{margin-top:15px;padding:12px;border:1px solid rgba(130,154,211,.15);border-radius:5px;background:rgba(5,12,23,.42)}
+.pm-curve-wrap>b{display:block;color:#c8d9ec;font:10px var(--display);letter-spacing:.5px}
+.pm-pv-curve{height:100px;display:flex;align-items:end;gap:5px;padding:10px 4px 0;border-bottom:1px solid rgba(143,171,198,.35);background:repeating-linear-gradient(to top,transparent 0,transparent 24px,rgba(130,154,211,.08) 25px)}
+.pm-pv-curve span{flex:1;min-width:0;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#73d5c7,#738cdb);transition:height .2s}
+.pm-curve-wrap small{display:block;margin-top:8px;color:#8299ae;font-size:9px;line-height:1.5}
+@media(max-width:760px){.pulmonary-mechanics-section .physiology-controls,.pulmonary-mechanics-section .integrated-output-grid,.pulmonary-mechanics-section .reproductive-grid{grid-template-columns:1fr}}
+@media(max-width:390px){.pulmonary-mechanics-section .phys-output{gap:8px}.pulmonary-mechanics-section .phys-output small{max-width:68%}.pm-pv-curve{height:82px}}
