@@ -87,6 +87,9 @@ if (!fs.existsSync(path.join(root, "evolution-advanced-engine.js"))) errors.push
 if (!fs.existsSync(path.join(root, "tests/evolution-advanced.test.mjs"))) errors.push("Missing advanced Evolution tests.");
 if (!html.includes("neuroscience-lab.js?v=5.8.0")) errors.push("Neuroscience renderer cache version is stale.");
 if (!html.includes("learning-memory-lab.js?v=5.9.0")) errors.push("Learning and memory renderer is not loaded.");
+if (!html.includes("action-potential-lab.js?v=6.0.0")) errors.push("Dynamic action-potential renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "action-potential-engine.js")) || !fs.existsSync(path.join(root, "action-potential-lab.js")) || !fs.existsSync(path.join(root, "tests/action-potential.test.mjs"))) errors.push("Missing dynamic action-potential module or tests.");
+if (!idSet.has("action-potential-dynamics") || !idSet.has("apStimulus") || !idSet.has("apDuration") || !idSet.has("apVoltagePlot") || !idSet.has("apPeak")) errors.push("Missing dynamic action-potential controls or outputs.");
 if (!html.includes("membrane-electrochemistry-lab.js?v=2.6.0")) errors.push("Membrane electrochemistry renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "membrane-electrochemistry-engine.js")) || !fs.existsSync(path.join(root, "membrane-electrochemistry-lab.js")) || !fs.existsSync(path.join(root, "tests/membrane-electrochemistry.test.mjs"))) errors.push("Missing membrane electrochemistry module or tests.");
 if (!idSet.has("membrane-electrochemistry-lab") || !idSet.has("memVoltage") || !idSet.has("memPK") || !idSet.has("memPump")) errors.push("Missing membrane electrochemistry experiment controls or outputs.");
