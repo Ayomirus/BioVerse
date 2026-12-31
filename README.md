@@ -436,3 +436,17 @@ The diagrams and controls are responsive and designed for small screens. All hor
 ### Endocrine systems integration
 
 The endocrine network now publishes its modelled cortisol and thyroid-output signals to the glucose-homeostasis experiment. Higher cortisol shifts the glucose model toward greater hepatic glucose appearance and lower peripheral insulin responsiveness; the thyroid-output index adjusts a small illustrative metabolic-utilisation factor. Reference values are calibrated so the original glucose experiment is unchanged until the endocrine network is adjusted. This event-based coupling demonstrates cross-axis influence, not a quantitatively validated hormonal model.
+
+
+## BioVerse 8.2 — Reproductive and developmental physiology
+
+The Physiology Lab now includes an integrated reproductive-biology module:
+
+- **HPG axis:** a conceptual hypothalamic GnRH → pituitary LH/FSH → gonadal steroid/inhibin pathway with adjustable drive, pituitary responsiveness, gonadal capacity and inhibin feedback.
+- **Ovarian cycle:** a variable-length teaching timeline with follicular, ovulatory and luteal phases. Estradiol's sustained preovulatory rise is represented as positive feedback and an LH surge; the corpus luteum is represented as the principal progesterone source during the luteal phase.
+- **Spermatogenesis:** an illustrated sequence from spermatogonia through meiosis and spermiogenesis, including Sertoli-cell and Leydig-cell roles.
+- **Fertilisation and development:** a broad timeline from zygote and cleavage through morula, blastocyst, implantation, embryonic organogenesis and the fetal period.
+- **Placenta and pregnancy:** hCG support of the corpus luteum early in pregnancy, placental steroid production, and maternal–fetal exchange.
+- **Puberty:** activation and maturation of pulsatile GnRH signalling and downstream gonadal function.
+
+The HPG and cycle outputs are dimensionless indices and schematic phase trajectories, not hormone assays, ovulation predictions or fertility estimates. Cycle timing varies naturally and this module must not be used for contraception, fertility planning, pregnancy dating, diagnosis or treatment. Developmental dates are approximate educational milestones; individual development varies.
