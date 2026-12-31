@@ -9,8 +9,8 @@ function rates(V){
  const bm=V===-40?1:safeExp(-(V+65)/18);
  const bn=V===-55?.1:.125*safeExp(-(V+65)/80);
  const alphaM=Math.abs(am)<1e-7?1:am/(1-safeExp(-am));
- const alphaN=Math.abs(an)<1e-7?.1:.01*an/(1-safeExp(-an));
- const betaM=4*safeExp(-(V+65)/18), betaH=.07*safeExp(-(V+65)/20), alphaH=.07*safeExp(-(V+65)/20)/(1+safeExp(-(V+35)/10));
+ const alphaN=Math.abs(an)<1e-7?.1 :.1*an/(1-safeExp(-an));
+ const betaM=4*safeExp(-(V+65)/18), betaH=1/(1+safeExp(-(V+35)/10)), alphaH=.07*safeExp(-(V+65)/20);
  return {mA:alphaM,mB:betaM,hA:alphaH,hB:betaH,nA:alphaN,nB:bn};
 }
 export function simulateActionPotential({stimulus=12,duration=1.2,dt=.025,totalTime=35}={}){
