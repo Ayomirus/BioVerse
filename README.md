@@ -413,3 +413,10 @@ Two linked experiments extend the Physiology Lab.
 **Pulmonary gas exchange and oxygen delivery:** vary tidal volume, respiratory rate, dead-space volume, inspired oxygen fraction, A–a gradient, haemoglobin, pH and temperature. The model estimates alveolar ventilation, PaCO₂, alveolar and arterial oxygen, haemoglobin saturation, P50, arterial oxygen content and whole-body oxygen delivery. Cardiac output is linked live from the cardiac experiment, so changing pump performance changes oxygen delivery in the pulmonary experiment.
 
 The models expose their assumptions in the interface and are deterministic teaching abstractions, not validated patient simulators. They simplify ventricular pressure–volume behaviour, vascular compliance, regional ventilation–perfusion matching, shunt, diffusion, haemoglobin affinity and feedback control. Outputs must not be used for diagnosis, treatment, oxygen prescription or individual health decisions.
+
+
+## BioVerse 8.0 — Endocrine glucose homeostasis
+
+The Physiology Lab adds an interactive glucose-regulation experiment. Learners can vary starting glucose, pancreatic beta-cell function, insulin sensitivity, glucagon signalling, muscle activity and carbohydrate appearance. The model compares an insulin secretion index, hepatic glucose output, meal-derived glucose appearance and peripheral uptake, then displays the net flux direction and an illustrative short-horizon glucose estimate.
+
+This is a deliberately simplified systems-biology teaching model. Its flux units and 30-minute estimate are illustrative rather than measured physiological quantities. It omits hormone pulsatility, incretins, detailed hepatic glycogen and gluconeogenic pathways, renal glucose handling, counter-regulatory hormones and tissue-specific transport. It is not a diagnostic, treatment, medication or dietary decision tool.
