@@ -510,3 +510,12 @@ The new Gut Ecology Lab adds two interactive models:
 - **Mechanistic explainers:** ASBT-mediated ileal uptake, OSTα/OSTβ export, FXR–FGF19 feedback, hepatic CYP7A1 regulation, primary-to-secondary bile-acid transformation and SCFA physiology.
 
 The models are relative educational abstractions. They are not quantitative bile-acid pool kinetics, species-resolved microbiome simulations, clinical tests, individual microbiome predictions or dietary advice. Microbial composition and metabolite effects vary substantially between people and environments.
+
+
+## BioVerse 8.8 — Integrated whole-body homeostasis
+
+The Integrated Homeostasis Lab connects several previously separate physiology topics in one interactive experiment. Controls include activity demand, hydration, sodium load, meal glucose, insulin, cardiac reserve, ventilation, renal response and thermal demand. Outputs include relative plasma-volume and venous-return indices, cardiac output, oxygen delivery, renal perfusion/filtration, ADH and RAAS signals, glucose appearance/utilisation, hepatic and renal glucose support, CO2 load/clearance and thermoregulation indices.
+
+Mechanistic explainers cover venous return, cardiac output, renal autoregulation, tubuloglomerular feedback, vasopressin, RAAS, oxygen delivery, bicarbonate buffering and hepatic/renal gluconeogenesis.
+
+All outputs are deterministic relative teaching indices, not real clinical measurements, calibrated physiology or medical assessments. In particular, oxygen delivery is not calculated from haemoglobin and arterial oxygen content, filtration is not measured GFR, and acid–base balance is not a blood-gas calculation. The experiment is designed to demonstrate cross-system dependencies and feedback concepts.
