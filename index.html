@@ -27,6 +27,7 @@
       <a class="nav-link" href="#neuroscience-lab">Neuroscience</a>
       <a class="nav-link" href="#physiology-lab">Physiology</a>
       <a class="nav-link" href="#digestive-lab">Digestion & liver</a>
+      <a class="nav-link" href="#immune-physiology-lab">Immune physiology</a>
       <a class="nav-link" href="#reproductive-lab">Reproductive biology</a>
       <a class="nav-link" href="#pregnancy-lab">Pregnancy & development</a>
       <a class="nav-link" href="#microbiology-lab">Microbiology</a>
@@ -953,6 +954,53 @@
     </section>
 
 
+
+    <section class="immune-physiology-section" id="immune-physiology-lab">
+      <div class="section-wrap">
+        <div class="reproductive-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 012</div><h2>Immune defence &amp; <span class="gradient-text">inflammatory response.</span></h2><p>Explore how barriers, innate immune cells, antigen presentation, lymphocytes and immune memory coordinate to detect and control infection.</p></div><div class="reproductive-principle"><b>Recognition shapes the response.</b><span>Innate immunity responds rapidly to conserved danger signals. Adaptive immunity uses antigen-specific B- and T-cell receptors, clonal expansion and memory to improve later responses.</span></div></div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 001 / HOST DEFENCE</span><h3>Change the infection and host response</h3><p>Adjust barrier integrity, pathogen challenge and innate response capacity. Follow antigen presentation and the development of adaptive immunity across an illustrative response timeline.</p></div><button class="lab-tool-button" id="immunePhysReset" type="button">Reset immune experiment</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="ipPathogen">Pathogen challenge <output id="ipPathogenValue">65%</output></label><input id="ipPathogen" type="range" min="0" max="150" value="65"><small>Relative infectious challenge, not a pathogen count</small></div>
+            <div class="phys-control"><label for="ipBarrier">Barrier integrity <output id="ipBarrierValue">85%</output></label><input id="ipBarrier" type="range" min="0" max="100" value="85"><small>Skin, mucosal epithelium and chemical barrier function</small></div>
+            <div class="phys-control"><label for="ipInnate">Innate response capacity <output id="ipInnateValue">75%</output></label><input id="ipInnate" type="range" min="0" max="150" value="75"><small>Relative phagocyte, NK-cell and early inflammatory capacity</small></div>
+            <div class="phys-control"><label for="ipPresentation">Antigen presentation efficiency <output id="ipPresentationValue">80%</output></label><input id="ipPresentation" type="range" min="0" max="150" value="80"><small>Dendritic-cell processing, MHC display and co-stimulation</small></div>
+            <div class="phys-control"><label for="ipAdaptive">Adaptive response capacity <output id="ipAdaptiveValue">75%</output></label><input id="ipAdaptive" type="range" min="0" max="150" value="75"><small>Relative T- and B-lymphocyte activation and expansion</small></div>
+            <div class="phys-control"><label for="ipMemory">Pre-existing immune memory <output id="ipMemoryValue">20%</output></label><input id="ipMemory" type="range" min="0" max="100" value="20"><small>Prior antigen-specific memory; vaccination can establish memory</small></div>
+            <div class="phys-control"><label for="ipTime">Response stage <output id="ipTimeValue">Day 3</output></label><input id="ipTime" type="range" min="0" max="14" value="3"><small>Illustrative days after exposure; actual kinetics vary by pathogen and host</small></div>
+          </div>
+          <div class="repro-axis-flow" aria-label="Immune response sequence"><span>BARRIERS<br><b>Skin · mucosa</b></span><i>→</i><span>INNATE<br><b>Phagocytes · NK</b></span><i>→</i><span>ANTIGEN DISPLAY<br><b>Dendritic cell · MHC</b></span><i>→</i><span>ADAPTIVE<br><b>T cells · antibodies</b></span></div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>INNATE IMMUNITY</span><div class="phys-output"><small>Pathogen entry pressure</small><b id="ipEntry">—</b></div><div class="phys-output"><small>Neutrophil / macrophage activity</small><b id="ipPhagocytes">—</b></div><div class="phys-output"><small>Natural killer activity</small><b id="ipNK">—</b></div></div>
+            <div class="phys-output-group"><span>ADAPTIVE IMMUNITY</span><div class="phys-output"><small>Antigen presentation</small><b id="ipAPC">—</b></div><div class="phys-output"><small>Helper / cytotoxic T-cell response</small><b id="ipTcells">—</b></div><div class="phys-output"><small>B-cell / antibody response</small><b id="ipAntibodies">—</b></div></div>
+            <div class="phys-output-group"><span>WHOLE RESPONSE</span><div class="phys-output"><small>Inflammatory signal</small><b id="ipInflammation">—</b></div><div class="phys-output"><small>Complement activity</small><b id="ipComplement">—</b></div><div class="phys-output"><small>Residual pathogen pressure</small><b id="ipResidual">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>Immune interpretation</b><p id="ipInsight">Adjust host defence and exposure to follow the immune response.</p></div>
+          <small class="cell-model-note">This is a conceptual, deterministic teaching model—not a validated infection model, clinical immune-function test or treatment guide. Immune pathways are highly context-dependent; the model compresses cell populations, cytokine networks, tissue compartments and pathogen-specific biology into relative indices. It does not calculate fever, sepsis risk or clinical outcomes.</small>
+        </div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 002 / VACCINATION &amp; MEMORY</span><h3>Prime an immune response and compare re-exposure</h3><p>Explore how antigen-specific memory changes the speed and magnitude of a secondary response. Compare a primary exposure with a memory-primed exposure.</p></div><button class="lab-tool-button" id="vaccineReset" type="button">Reset memory experiment</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="vaccineDose">Vaccine antigen dose <output id="vaccineDoseValue">70%</output></label><input id="vaccineDose" type="range" min="0" max="150" value="70"><small>Illustrative antigen exposure and priming strength</small></div>
+            <div class="phys-control"><label for="vaccineAdjuvant">Adjuvant / innate activation <output id="vaccineAdjuvantValue">60%</output></label><input id="vaccineAdjuvant" type="range" min="0" max="150" value="60"><small>Signals that support innate activation and antigen presentation</small></div>
+            <div class="phys-control"><label for="vaccineDelay">Time after priming <output id="vaccineDelayValue">28 days</output></label><input id="vaccineDelay" type="range" min="0" max="180" value="28"><small>Time allowed for clonal expansion and memory formation</small></div>
+            <div class="phys-control"><label for="vaccineExposure">Re-exposure challenge <output id="vaccineExposureValue">65%</output></label><input id="vaccineExposure" type="range" min="0" max="150" value="65"><small>Relative antigenic challenge on later exposure</small></div>
+          </div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>PRIMARY RESPONSE</span><div class="phys-output"><small>Antigen presentation / priming</small><b id="vaccinePriming">—</b></div><div class="phys-output"><small>Memory formation potential</small><b id="vaccineMemory">—</b></div></div>
+            <div class="phys-output-group"><span>SECONDARY RESPONSE</span><div class="phys-output"><small>Recall response strength</small><b id="vaccineRecall">—</b></div><div class="phys-output"><small>Relative antibody response</small><b id="vaccineAntibody">—</b></div></div>
+            <div class="phys-output-group"><span>COMPARISON</span><div class="phys-output"><small>Response advantage</small><b id="vaccineAdvantage">—</b></div><div class="phys-output"><small>Memory status</small><b id="vaccineStatus">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>Vaccination interpretation</b><p id="vaccineInsight">Adjust antigen and innate activation to explore memory formation.</p></div>
+          <small class="cell-model-note">Vaccines differ substantially in platform, antigen, adjuvant, dose schedule and immune mechanisms. This simplified model illustrates antigen presentation and immunological memory; it does not estimate vaccine effectiveness, protection duration or an individual's response.</small>
+        </div>
+        <div class="reproductive-grid">
+          <article class="reproductive-info-card"><span class="molecular-kicker">ANTIGEN PRESENTATION</span><h3>MHC I and MHC II</h3><p>Antigen-presenting pathways connect recognition to T-cell activation.</p><div class="placenta-facts"><div><b>MHC class I</b><span>Expressed by most nucleated cells; presents mainly intracellular peptides to CD8+ cytotoxic T cells.</span></div><div><b>MHC class II</b><span>Expressed mainly by professional antigen-presenting cells; presents peptides from internalised material to CD4+ helper T cells.</span></div><div><b>Dendritic cells</b><span>Capture antigen in tissues, migrate to lymphoid organs and provide peptide–MHC, co-stimulation and cytokine signals.</span></div><div><b>Clonal selection</b><span>Rare lymphocytes with matching receptors activate, proliferate and differentiate into effector and memory populations.</span></div></div></article>
+          <article class="reproductive-info-card"><span class="molecular-kicker">INFLAMMATION &amp; COMPLEMENT</span><h3>Coordinated defence signals</h3><p>Inflammation recruits and activates immune cells, while complement proteins amplify recognition and pathogen clearance.</p><div class="development-timeline"><div><b>Early cytokines</b><span>TNF, IL-1 and IL-6 contribute to endothelial activation and systemic inflammatory signalling.</span></div><div><b>Chemotaxis</b><span>CXCL8/IL-8 and other chemokines guide leukocytes toward affected tissue.</span></div><div><b>Complement</b><span>Classical, lectin and alternative pathways converge on C3 activation; C3b opsonises, C3a/C5a promote inflammation, and C5b–9 forms the membrane attack complex.</span></div><div><b>Resolution</b><span>Regulatory cytokines and specialised pro-resolving mediators help limit inflammation and restore tissue homeostasis.</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
     <section class="digestive-section" id="digestive-lab">
       <div class="section-wrap">
         <div class="reproductive-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 011</div><h2>Digestion, absorption &amp; <span class="gradient-text">the metabolic liver.</span></h2><p>Follow a mixed meal through the gastrointestinal tract, then investigate how the liver distributes, stores and mobilises nutrients in fed and fasting states.</p></div><div class="reproductive-principle"><b>The gut absorbs. The liver coordinates.</b><span>Digestion breaks macromolecules into absorbable units. Portal blood carries many absorbed nutrients to the liver, where metabolism is adjusted to the body's changing energy needs.</span></div></div>
@@ -1158,5 +1206,6 @@
   <script type="module" src="reproductive-physiology-lab.js?v=8.2.0"></script>
   <script type="module" src="gestational-physiology-lab.js?v=8.3.0"></script>
   <script type="module" src="digestive-physiology-lab.js?v=8.4.0"></script>
+  <script type="module" src="immune-physiology-lab.js?v=8.5.0"></script>
 </body>
 </html>
