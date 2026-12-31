@@ -17,6 +17,6 @@ import {calculateHPGAxis,calculateOvarianCycle} from "./reproductive-physiology-
   [["cycleDayValue",r.day],["cycleLengthValue",length+" days"],["cyclePhase",r.phase],["cycleOvulation","Day "+r.ovulationDay],["cycleStructure",r.phase==="Luteal"?r.corpusLuteum:r.follicle],["cycleFSH",fmt(r.fsh)+" index"],["cycleLH",fmt(r.lh)+" index"],["cycleE2",fmt(r.estradiol)+" index"],["cycleP4",fmt(r.progesterone)+" index"],["cycleFollicle",r.follicle],["cycleSurge",r.lhSurge?"LH surge represented":"No surge represented"],["cycleLuteum",r.corpusLuteum],["cycleEndometrium",r.endometrium],["cycleState",r.state],["cycleInsight",r.insight]].forEach(([id,value])=>$(id).textContent=value);
  }
  cycleInputs.forEach(id=>$(id).addEventListener("input",renderCycle));
- $("cycleReset").addEventListener("click",()=>{$("cycleDay").value="1";$("cycleLength").value="28";renderCycle();});
+ $("reproCycleReset").addEventListener("click",()=>{$("cycleDay").value="1";$("cycleLength").value="28";renderCycle();});
  renderAxis();renderCycle();
 })();
