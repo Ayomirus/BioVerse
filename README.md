@@ -485,3 +485,17 @@ The Immune Physiology Lab adds two interactive conceptual experiments:
 - **Mechanistic explainers:** MHC class I versus class II, dendritic-cell antigen presentation, clonal selection, CD4+ and CD8+ T cells, B-cell antibody responses, cytokines, complement activation, opsonisation, membrane attack complex and inflammatory resolution.
 
 These deterministic models use relative teaching indices. They are not validated infection or vaccine-effectiveness models, clinical immune-function tests, treatment guides or predictions of individual protection. Real immune responses depend on pathogen identity, tissue, age, prior exposure, genetics, medications and many interacting pathways.
+
+
+## BioVerse 8.6 — Advanced gastrointestinal and metabolic physiology
+
+The Advanced GI Physiology Lab adds four connected interactive teaching experiments:
+
+- **Gastric acid regulation:** relative parietal-cell acid output and luminal acidity respond to meal stimulation, gastrin, histamine/H2, vagal acetylcholine/M3, somatostatin inhibition and meal buffering.
+- **Pancreatic exocrine and enteric motor function:** secretin-linked ductal bicarbonate, CCK/vagal acinar enzyme output, duodenal neutralisation, gastric-emptying restraint, motility and relative residence indices.
+- **Enteroendocrine signalling:** nutrient and acid inputs alter illustrative gastrin, secretin, CCK, GIP and GLP-1 signals, incretin support and the intestinal brake.
+- **Fed-to-fasting integration:** time since meal, insulin, glucagon, liver glycogen, renal gluconeogenic contribution and microbial short-chain fatty-acid availability shape relative glycogenesis, glycogenolysis, hepatic/renal gluconeogenesis, lipolysis, ketogenesis and colonocyte fuel indices.
+
+Mechanistic explainers cover parietal-cell carbonic anhydrase and H+/K+ ATPase, pancreatic zymogen activation, enteric excitatory/inhibitory signalling, migrating motor complexes, bile-acid enterohepatic circulation, incretins and microbial acetate/propionate/butyrate.
+
+These deterministic models are teaching abstractions, not calibrated enzyme kinetics, validated fasting simulations, clinical measurements or dietary/medical advice. The microbiome and bile-acid components are simplified indices; they do not represent species-level microbiome ecology or full bile-acid pool kinetics.
