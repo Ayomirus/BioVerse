@@ -372,6 +372,27 @@
         </article>
       </div>
     </section>
+    <section class="gene-regulation-section" id="gene-regulation-lab" aria-labelledby="geneRegulationTitle">
+      <div class="section-wrap">
+        <div class="gene-regulation-heading"><div><div class="eyebrow">GENETICS 3.3 / EXPERIMENT 002</div><h2 id="geneRegulationTitle">Switches, signals and <span class="gradient-text">gene expression.</span></h2><p>Explore how promoter activity, chromatin accessibility and regulatory proteins can change transcription without changing the underlying DNA sequence.</p></div><div class="gene-regulation-principle"><b>Genes are regulated, not simply switched on or off.</b><span>Cell type, developmental state and environmental signals shape which genes are transcribed.</span></div></div>
+        <div class="gene-regulation-card">
+          <div class="gene-regulation-controls">
+            <div class="gene-control"><label for="geneActivator">Activator activity <output id="geneActivatorValue">50%</output></label><input id="geneActivator" type="range" min="0" max="100" value="50"><small>Transcription-factor activation at a regulatory region</small></div>
+            <div class="gene-control"><label for="geneChromatin">Chromatin accessibility <output id="geneChromatinValue">70%</output></label><input id="geneChromatin" type="range" min="0" max="100" value="70"><small>How accessible the DNA is to regulatory machinery</small></div>
+            <div class="gene-control"><label for="geneMethylation">DNA methylation input <output id="geneMethylationValue">20%</output></label><input id="geneMethylation" type="range" min="0" max="100" value="20"><small>Illustrative regulatory input; effects depend on genomic context</small></div>
+            <div class="gene-control"><label for="geneRepressor">Repressor activity <output id="geneRepressorValue">20%</output></label><input id="geneRepressor" type="range" min="0" max="100" value="20"><small>Repressive transcription-factor influence</small></div>
+          </div>
+          <div class="gene-regulation-output">
+            <div class="gene-expression-display"><span>RELATIVE TRANSCRIPTION OUTPUT</span><b id="geneExpressionValue">—%</b><div class="gene-expression-track"><i id="geneExpressionBar"></i></div><strong id="geneExpressionState">Calculating…</strong><small>Relative teaching index, not measured RNA abundance.</small></div>
+            <div class="gene-chromatin-visual"><div class="gene-dna-lines" id="geneMolecule"><i></i><i></i><i></i><i></i><i></i></div><span>ACCESSIBILITY INDEX <b id="geneAccessibility">—%</b></span></div>
+            <div class="gene-regulation-explanation"><b>Interpret the result</b><p id="geneExplanation" aria-live="polite"></p><button class="lab-tool-button" id="geneRegulationReset" type="button">Reset experiment</button></div>
+          </div>
+          <p class="gene-regulation-caveat">Scientific scope: this is a qualitative, dimensionless promoter-level model. DNA methylation does not universally repress transcription; its effects depend on genomic location and biological context. Real gene regulation includes enhancers, silencers, nucleosome remodelling, histone modifications, transcriptional machinery, RNA processing and feedback.</p>
+        </div>
+        <p class="gene-crosslink">Follow the information pathway: <a href="#cell-lab">cell nucleus and organelles</a> → gene expression → <a href="#neuroscience-lab">neuronal signalling</a> → <a href="#physiology-lab">whole-body physiology</a>.</p>
+      </div>
+    </section>
+
     <section class="evolution-section" id="evolution-lab">
       <div class="section-wrap">
         <div class="evolution-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 003</div><h2>Watch populations <span class="gradient-text">evolve.</span></h2><p>Change an environment, apply a selection pressure, and follow inherited variation across generations. Then compare natural selection with genetic drift.</p></div><div class="evolution-principle"><b>Evolution is population change.</b><span>Individuals vary. Heritable traits differ in reproductive success. Allele frequencies shift over generations.</span></div></div>
@@ -815,6 +836,19 @@
         </div><div class="cosmos-selected"><span id="cosmosSelectedType">Terrestrial planet</span><h3 id="cosmosSelectedName">Earth</h3><p id="cosmosSelectedDescription"></p><div class="cosmos-facts"><div><small>Mean distance</small><b id="cosmosDistance">1.00 AU</b></div><div><small>Orbital period</small><b id="cosmosPeriod">365.3 days</b></div><div><small>Diameter</small><b id="cosmosDiameter">12,742 km</b></div><div><small>Temperature</small><b id="cosmosTemperature">15 °C</b></div><div><small>Known moons</small><b id="cosmosMoons">1</b></div></div></div></div>
           <div class="cosmos-time-card"><span class="molecular-kicker">ORBITAL TIME EXPERIMENT / 001</span><h3>Fast-forward the planets</h3><p>Advance the model through Earth days and compare how far each planet travels in the same elapsed time.</p><div class="cosmos-day-readout"><span id="cosmosDateNote">Elapsed model time: 0 Earth days</span><b id="cosmosDayValue">Day 0</b></div><input id="cosmosDay" type="range" min="0" max="36500" value="0" step="1" aria-label="Elapsed time in Earth days"><div class="cosmos-time-actions"><button class="lab-tool-button" id="cosmosPlay" type="button" aria-pressed="false">▶ Run orbits</button><button class="lab-tool-button" id="cosmosReset" type="button">Reset experiment</button></div><div class="cell-range-row"><label for="cosmosSpeed">Animation speed <output id="cosmosSpeedValue">30 days/s</output></label><input id="cosmosSpeed" type="range" min="1" max="300" value="30"></div><div class="cosmos-insight"><b>What to look for</b><p>Mercury completes an orbit much sooner than Earth. Neptune moves only a small fraction of its long orbital path over the same interval. This reflects Kepler's third law: more distant planets have longer orbital periods.</p></div></div>
         </div>
+      </div>
+    </section>
+
+    <section class="stellar-evolution-section" id="stellar-evolution-lab" aria-labelledby="stellarTitle">
+      <div class="section-wrap">
+        <div class="stellar-heading"><div><div class="eyebrow">COSMOS 7.2 / EXPERIMENT 002</div><h2 id="stellarTitle">The life cycle of a <span class="gradient-text">star.</span></h2><p>Change a star's initial mass and follow a simplified evolutionary pathway from a collapsing molecular cloud to a compact remnant.</p></div><div class="stellar-principle"><b>Mass is a major determinant of stellar destiny.</b><span>Mass affects core temperature, fusion rates, luminosity, lifetime and the likely remnant.</span></div></div>
+        <div class="stellar-lab-card">
+          <div class="stellar-stage-visual"><div class="stellar-star-glow"><div id="stellarStar" class="stellar-star"></div></div><div class="stellar-stage-track" id="stellarTrack" role="group" aria-label="Select a stellar evolutionary stage"><button type="button" data-stellar-stage="0">Cloud</button><button type="button" data-stellar-stage="1">Protostar</button><button type="button" data-stellar-stage="2">Main sequence</button><button type="button" data-stellar-stage="3">Giant</button><button type="button" data-stellar-stage="4">Remnant</button></div><div class="stellar-progress"><i id="stellarProgress" role="progressbar" aria-label="Illustrative stellar evolution progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></i></div></div>
+          <div class="stellar-controls"><div class="stellar-control"><label for="stellarMass">Initial stellar mass <output id="stellarMassValue">1.0 M☉</output></label><input id="stellarMass" type="range" min="0.1" max="40" step="0.1" value="1"><small>Mass relative to the Sun</small></div><div class="stellar-control"><label for="stellarAge">Evolutionary progress <output id="stellarAgeValue">50%</output></label><input id="stellarAge" type="range" min="0" max="100" step="1" value="50"><small>Illustrative position along the life cycle</small></div><button class="lab-tool-button" id="stellarReset" type="button">Reset star</button></div>
+          <div class="stellar-readout"><div><span>CURRENT STAGE</span><b id="stellarStage">Main sequence</b><p id="stellarSummary"></p></div><div><span>ESTIMATED MAIN-SEQUENCE LIFETIME</span><b id="stellarLifetime">—</b><small>Order-of-magnitude teaching estimate</small></div><div><span>LIKELY REMNANT</span><b id="stellarRemnant">—</b><small id="stellarInsight"></small></div><div><span>ENERGY SOURCE</span><b id="stellarFuel">—</b><small id="stellarClass">—</small></div></div>
+          <p class="stellar-caveat">The life-cycle stages are compressed into a teaching timeline; a slider percentage is not a literal fraction of elapsed stellar lifetime. Remnant boundaries are approximate, not universal cut-offs. Binary interaction, metallicity, rotation, mass loss and core structure can alter the outcome. This is not a hydrodynamic stellar-evolution simulation.</p>
+        </div>
+        <p class="stellar-crosslink">Stellar nucleosynthesis connects the cosmos to life: many elements in planets and organisms were produced by earlier generations of stars. Continue to the <a href="#cell-lab">Cell Lab</a> to explore the chemistry of living systems.</p>
       </div>
     </section>
 
