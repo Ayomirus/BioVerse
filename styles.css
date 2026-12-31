@@ -730,3 +730,37 @@
 .stellar-readout p,.stellar-readout small{display:block;margin:0;color:#91a8b7;font-size:10px;line-height:1.6}
 @media(max-width:760px){.gene-regulation-heading,.stellar-heading{display:block}.gene-regulation-principle,.stellar-principle{max-width:none;margin-top:13px}.gene-regulation-controls,.gene-regulation-output{grid-template-columns:1fr}.stellar-controls{grid-template-columns:1fr}.stellar-readout{grid-template-columns:1fr}.gene-chromatin-visual{min-height:125px}}
 @media(max-width:390px){.stellar-stage-track{gap:3px}.stellar-stage-track button{font-size:8px;padding:8px 2px}.gene-regulation-card,.stellar-lab-card{padding:12px}}
+
+
+/* BioVerse Cell Lab 2.5 — cellular energy experiment */
+.cell-energy-section{padding:clamp(56px,7vw,88px) 0;border-top:1px solid rgba(111,177,190,.16);background:linear-gradient(180deg,rgba(9,24,37,.78),rgba(5,13,24,.96))}
+.cell-energy-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:24px}
+.cell-energy-heading h2{margin:8px 0;font:600 clamp(27px,4vw,40px)/1.13 var(--display);color:#e2eef2;letter-spacing:-1px}
+.cell-energy-heading>div:first-child>p{max-width:650px;color:#94aaba;font-size:12px;line-height:1.7}
+.cell-energy-principle{max-width:300px;padding:15px;border:1px solid rgba(111,177,190,.18);border-radius:5px;background:rgba(8,18,31,.65)}
+.cell-energy-principle b{display:block;color:#cde6e7;font:600 13px var(--display)}
+.cell-energy-principle span{display:block;margin-top:7px;color:#91a8b7;font-size:10px;line-height:1.6}
+.cell-energy-card{padding:clamp(15px,2.5vw,25px);border:1px solid rgba(113,174,190,.18);border-radius:7px;background:rgba(7,16,29,.72)}
+.cell-energy-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cell-energy-control{padding:14px;border:1px solid rgba(113,174,190,.14);border-radius:5px;background:rgba(16,31,48,.55)}
+.cell-energy-control label{display:flex;justify-content:space-between;gap:8px;color:#c6d9e3;font-size:11px}
+.cell-energy-control output{color:#7ed9cf;font-weight:700;white-space:nowrap}
+.cell-energy-control input{width:100%;margin:13px 0 5px;accent-color:#6ed4c8}
+.cell-energy-control small{display:block;color:#8098a9;font-size:9px;line-height:1.5}
+.cell-energy-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+.cell-energy-results>div{min-width:0;padding:13px;border:1px solid rgba(113,174,190,.13);border-radius:5px;background:rgba(13,27,43,.68)}
+.cell-energy-results span{display:block;color:#83a4b5;font:9px var(--display);letter-spacing:.4px}
+.cell-energy-results b{display:block;margin:9px 0;color:#dcefed;font:600 20px var(--display);overflow-wrap:anywhere}
+.cell-energy-results small{display:block;color:#8199a9;font-size:9px;line-height:1.5}
+.cell-energy-status{margin-top:13px;padding:14px;border:1px solid rgba(113,174,190,.13);border-radius:5px;background:rgba(13,27,43,.55)}
+.cell-energy-status>div:first-child{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#cce4e4;font-size:11px}
+.cell-energy-status>div:first-child span{color:#8eb3c0}
+.cell-energy-track{height:8px;margin-top:12px;overflow:hidden;border-radius:8px;background:rgba(140,166,184,.15)}
+.cell-energy-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#5b9fe0,#70d8c4);transition:width .18s}
+.cell-energy-status p{margin:7px 0 0;color:#7e98a8;font-size:9px}
+.cell-energy-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:13px;padding:13px;border:1px solid rgba(113,174,190,.13);border-radius:5px}
+.cell-energy-bottom>div{display:grid;gap:4px}.cell-energy-bottom b{color:#cfe3e6;font:600 11px var(--display)}.cell-energy-bottom span{color:#80d6cb;font-size:13px}.cell-energy-bottom small{max-width:520px;color:#8199a9;font-size:9px;line-height:1.5}
+.cell-energy-caveat{margin:14px 0 0;color:#8199a9;font-size:9px;line-height:1.7}
+.cell-energy-crosslink{margin:13px 0 0;color:#91a9b7;font-size:10px;line-height:1.6}.cell-energy-crosslink a{color:#83d7ce;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.cell-energy-heading{display:block}.cell-energy-principle{max-width:none;margin-top:13px}.cell-energy-controls,.cell-energy-results{grid-template-columns:1fr}.cell-energy-bottom{align-items:flex-start;flex-direction:column}}
+@media(max-width:390px){.cell-energy-card{padding:12px}}
