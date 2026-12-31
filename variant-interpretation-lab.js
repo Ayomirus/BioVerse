@@ -14,6 +14,6 @@ import {interpretCodingVariant} from "./variant-interpretation-engine.js";
  }catch(e){$("variantDNA").setAttribute("aria-invalid","true");$("variantConsequence").textContent=e.message;$("variantCodons").textContent="—";$("variantDetails").textContent="Check the sequence and variant position.";}};
  $("variantRun").addEventListener("click",render);
  $("variantKind").addEventListener("change",()=>{$("variantBase").disabled=$("variantKind").value==="deletion";$("variantLength").disabled=$("variantKind").value==="substitution";render();});
- $("variantDNA").addEventListener("change",render);$("variantPosition").addEventListener("change",render);$("variantBase").addEventListener("change",render);
- render();
+ $("variantLength").addEventListener("change",render);$("variantDNA").addEventListener("change",render);$("variantPosition").addEventListener("change",render);$("variantBase").addEventListener("change",render);
+ $("variantLength").disabled=$("variantKind").value==="substitution";render();
 })();
