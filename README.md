@@ -499,3 +499,14 @@ The Advanced GI Physiology Lab adds four connected interactive teaching experime
 Mechanistic explainers cover parietal-cell carbonic anhydrase and H+/K+ ATPase, pancreatic zymogen activation, enteric excitatory/inhibitory signalling, migrating motor complexes, bile-acid enterohepatic circulation, incretins and microbial acetate/propionate/butyrate.
 
 These deterministic models are teaching abstractions, not calibrated enzyme kinetics, validated fasting simulations, clinical measurements or dietary/medical advice. The microbiome and bile-acid components are simplified indices; they do not represent species-level microbiome ecology or full bile-acid pool kinetics.
+
+
+## BioVerse 8.7 — Bile-acid circulation and gut microbial ecology
+
+The new Gut Ecology Lab adds two interactive models:
+
+- **Enterohepatic bile-acid circulation:** vary hepatic synthesis, meal-fat/CCK drive, gallbladder contraction, terminal-ileal reclamation and microbial conversion. Inspect bile release, ileal recovery, portal return, secondary bile-acid equivalents, faecal loss and compensatory synthesis.
+- **Microbial fermentation:** vary fermentable fibre, resistant starch, protein substrate, colonic residence and microbial capacity. Compare acetate, propionate, butyrate, colonocyte fuel, acidification, gas and protein-fermentation indices.
+- **Mechanistic explainers:** ASBT-mediated ileal uptake, OSTα/OSTβ export, FXR–FGF19 feedback, hepatic CYP7A1 regulation, primary-to-secondary bile-acid transformation and SCFA physiology.
+
+The models are relative educational abstractions. They are not quantitative bile-acid pool kinetics, species-resolved microbiome simulations, clinical tests, individual microbiome predictions or dietary advice. Microbial composition and metabolite effects vary substantially between people and environments.
