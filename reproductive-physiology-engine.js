@@ -4,10 +4,10 @@
 const clamp=(v,min,max,fallback)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):fallback));
 const round=(v,n=1)=>Number(v.toFixed(n));
 export function calculateHPGAxis({gnrhDrive=65,pituitaryResponsiveness=100,gonadalCapacity=100,inhibinFeedback=60}={}){
- const gnrh=clamp(gnrhDrive,0,100,65),pit=clamp(pituitaryResponsiveness,0,150,100),gonad=clamp(gonadalCapacity,0,150,100),inhibin=clamp(inhibinFeedback,0,100,60);
+ const gnrh=clamp(gnrhDrive,0,100,65),pit=clamp(pituitaryResponsiveness,0,150,100),gonad=clamp(gonadalCapacity,0,150,100),inhibinSetting=clamp(inhibinFeedback,0,100,60);
  const pituitaryDrive=gnrh*pit/100;
  const fsh=clamp(pituitaryDrive*(1-inhibinSetting/160),0,150);
- const lh=clamp(pituitaryDrive*(.82+inhibinSetting/550),0,150);
+ const lh=clamp(pituitaryDrive*.82,0,150);
  const steroidCapacity=gonad/100;
  const estradiol=clamp(fsh*.62*steroidCapacity,0,150);
  const progesterone=clamp(lh*.24*steroidCapacity,0,150);
