@@ -100,7 +100,7 @@ if (!idSet.has("reproductive-lab") || !idSet.has("reproGnRH") || !idSet.has("cyc
 if (!fs.existsSync(path.join(root, "reproductive-physiology-engine.js"))) errors.push("Missing reproductive physiology engine.");
 if (!fs.existsSync(path.join(root, "reproductive-physiology-lab.js"))) errors.push("Missing reproductive physiology renderer.");
 if (!fs.existsSync(path.join(root, "tests/reproductive-physiology.test.mjs"))) errors.push("Missing reproductive physiology tests.");
-if (!fs.existsSync(path.join(root, "physiology-endocrine-engine.js")) errors.push("Missing endocrine glucose regulation engine.");
+if (!fs.existsSync(path.join(root, "physiology-endocrine-engine.js"))) errors.push("Missing endocrine glucose regulation engine.");
 if (!fs.existsSync(path.join(root, "physiology-endocrine-lab.js"))) errors.push("Missing endocrine physiology renderer.");
 if (!fs.existsSync(path.join(root, "tests/physiology-endocrine.test.mjs"))) errors.push("Missing endocrine physiology tests.");
 if (!idSet.has("endoGlucose") || !idSet.has("endoBeta") || !idSet.has("endoSensitivity") || !idSet.has("endoGlucagon") || !idSet.has("endoExercise") || !idSet.has("endoCarbs") || !idSet.has("endoInsulin") || !idSet.has("endoHepatic") || !idSet.has("endoUptake") || !idSet.has("endoNext")) errors.push("Missing endocrine experiment controls or outputs.");
