@@ -58,6 +58,8 @@ jobs:
           node --check digestive-physiology-lab.js
           node --check immune-physiology-engine.js
           node --check immune-physiology-lab.js
+          node --check gastrointestinal-physiology-engine.js
+          node --check gastrointestinal-physiology-lab.js
           node --check cosmos-explorer.js
           node --check learning-pathways.js
           node --check plant-cell.js
