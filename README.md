@@ -474,3 +474,14 @@ The Digestive Physiology Lab introduces two connected experiments:
 - **Transport and organ function explainers:** SGLT1/GLUT2 glucose transport, GLUT5 fructose transport, amino-acid uptake, chylomicron/lymph transport, bile, urea-cycle function and fed/fasted physiology.
 
 These are qualitative teaching models, not enzyme-kinetic simulations, patient-specific predictions or clinical measurements. The digestion model uses a single-pass approximation; the hepatic model represents relative pathway activity at a selected hormonal state, not a dynamic fasting time course.
+
+
+## BioVerse 8.5 — Immune physiology, inflammation and memory
+
+The Immune Physiology Lab adds two interactive conceptual experiments:
+
+- **Host defence and inflammation:** vary pathogen challenge, barrier integrity, innate capacity, antigen presentation, adaptive capacity, pre-existing memory and response stage. Explore relative pathogen entry, phagocyte and NK-cell activity, antigen presentation, T-cell and antibody responses, inflammatory signalling, complement and residual pathogen pressure.
+- **Vaccination and immunological memory:** vary antigen dose, innate/adjuvant activation, time after priming and re-exposure challenge. Compare primary priming and the modelled recall response.
+- **Mechanistic explainers:** MHC class I versus class II, dendritic-cell antigen presentation, clonal selection, CD4+ and CD8+ T cells, B-cell antibody responses, cytokines, complement activation, opsonisation, membrane attack complex and inflammatory resolution.
+
+These deterministic models use relative teaching indices. They are not validated infection or vaccine-effectiveness models, clinical immune-function tests, treatment guides or predictions of individual protection. Real immune responses depend on pathogen identity, tissue, age, prior exposure, genetics, medications and many interacting pathways.
