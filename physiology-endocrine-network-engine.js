@@ -8,19 +8,23 @@ export function calculateEndocrineNetwork({hypothalamicDrive=60,pituitaryRespons
  const stress=clamp(stressLoad,0,100,25),phase=clamp(circadianPhase,0,100,50),adrenal=clamp(adrenalCapacity,0,150,100);
  const ca=clamp(calcium,1.5,3.2,2.4),intake=clamp(calciumIntake,0,100,60),renal=clamp(renalConservation,0,100,60);
  // Thyroid axis: T3/T4 output is limited by gland capacity and iodine supply.
- const tsh=clamp((trh/60)*(pit/100)*100,0,180);
- const thyroidOutput=clamp((tsh/100)*(thy/100)*(iod/100)*100,0,180);
- // Negative thyroid feedback suppresses hypothalamic/pituitary drive.
- const feedback=clamp(100/(1+Math.max(0,thyroidOutput-70)/65),15,110,100);
- const effectiveTSH=round(tsh*(feedback/100));
+ const tshDrive=clamp((trh/60)*(pit/100)*100,0,180);
+ const initialThyroidOutput=clamp((tshDrive/100)*(thy/100)*(iod/100)*100,0,180);
+ // A second pass applies thyroid-hormone negative feedback to pituitary TSH drive.
+ const feedback=clamp(100/(1+Math.max(0,initialThyroidOutput-70)/65),15,110,100);
+ const effectiveTSH=round(tshDrive*(feedback/100));
+ const thyroidOutput=clamp((effectiveTSH/100)*(thy/100)*(iod/100)*100,0,180);
  const t3t4=round(thyroidOutput);
  // HPA axis: stress stimulates ACTH/cortisol; circadian drive is highest around phase 0.
  const circadian=1.25-.5*(phase/100);
- const crh=clamp(18+stress*.72,0,100);
- const acth=clamp(crh*(adrenal/100)*.92,0,130);
+ const crhDrive=clamp(18+stress*.72,0,100);
+ const initialACTH=clamp(crhDrive*.92,0,130);
+ const initialCortisol=clamp((initialACTH*.72+stress*.18)*circadian*(adrenal/100),0,150);
+ // Apply cortisol feedback to upstream CRH/ACTH drive in a compact second pass.
+ const hpaFeedback=clamp(100/(1+initialCortisol/115),35,100);
+ const crh=clamp(crhDrive*(hpaFeedback/100),0,100);
+ const acth=clamp(crh*.92,0,130);
  const cortisol=clamp((acth*.72+stress*.18)*circadian*(adrenal/100),0,150);
- // Cortisol negative feedback is shown as reduced upstream drive.
- const hpaFeedback=clamp(100/(1+cortisol/115),35,100);
  // Calcium axis: falling ionised calcium stimulates PTH; PTH conserves renal calcium and supports calcitriol-mediated absorption.
  const pth=clamp((2.4/ca)**3*55,0,150);
  const calcitonin=clamp(Math.max(0,ca-2.4)*95,0,80);
