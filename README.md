@@ -557,3 +557,11 @@ The Pulmonary Mechanics Lab adds an interactive teaching experiment for the mech
 - **Mechanistic explainers:** surfactant secretion by type II pneumocytes, surface tension and the idealised Laplace relation, airway dynamic compression, medullary/pontine respiratory networks, phrenic motor output and chemoreflex feedback.
 
 The model is deterministic and intended for qualitative teaching. Its indices are not measured physiological values, validated respiratory mechanics, a clinical ventilatory-control model or patient-specific predictions. The pressure–volume trace is schematic; real lung behaviour includes recruitment, regional heterogeneity, tissue viscoelasticity and complex surfactant dynamics. The ideal Poiseuille radius relationship applies to idealised laminar flow and is not a complete description of branching, deformable airways.
+
+
+## New experiments — 31 December 2026
+
+- **Genetics 3.3 — Gene regulation:** adjustable activator, chromatin accessibility, DNA methylation and repressor inputs with a qualitative relative-transcription readout and explicit context caveats.
+- **Cosmos 7.2 — Stellar evolution:** adjustable initial stellar mass and evolutionary progress, with a stage timeline, approximate main-sequence lifetime and carefully qualified remnant outcomes.
+
+Both modules are separate from the existing experiments and include deterministic engine tests. Their outputs are educational abstractions, not observational or astrophysical predictions.
