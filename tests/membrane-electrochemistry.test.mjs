@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {membraneElectrochemistry} from "../membrane-electrochemistry-engine.js";
+test("typical K-dominant resting gradients produce a negative voltage",()=>{assert.ok(membraneElectrochemistry().voltage<0)});
+test("increasing sodium permeability shifts voltage positively",()=>{assert.ok(membraneElectrochemistry({pNa:1}).voltage>membraneElectrochemistry({pNa:0}).voltage)});
+test("increasing potassium permeability shifts voltage toward potassium equilibrium",()=>{const low=membraneElectrochemistry({pK:.01}),high=membraneElectrochemistry({pK:1});assert.ok(high.voltage<low.voltage)});
+test("chloride term uses the anion-reversed GHK arrangement",()=>{const low=membraneElectrochemistry({pCl:0}),high=membraneElectrochemistry({pCl:1});assert.notEqual(low.voltage,high.voltage)});
+test("zero permeability produces a finite neutral fallback",()=>{const r=membraneElectrochemistry({pK:0,pNa:0,pCl:0});assert.equal(r.voltage,0)});
+test("pump activity describes gradient maintenance without changing instantaneous GHK voltage",()=>{const off=membraneElectrochemistry({pump:0}),on=membraneElectrochemistry({pump:100});assert.equal(off.voltage,on.voltage);assert.notEqual(off.pumpExplanation,on.pumpExplanation)});
+test("all inputs are clamped and voltage remains finite",()=>{const r=membraneElectrochemistry({kOutside:-5,kInside:999,pNa:500,pump:-2});assert.ok(Number.isFinite(r.voltage));assert.equal(r.kOutside,.1);assert.equal(r.kInside,200);assert.equal(r.pNa,1);assert.equal(r.pump,0)});
+test("reports electrochemical driving forces for three ions",()=>{const r=membraneElectrochemistry();for(const k of ["kDrive","naDrive","clDrive"])assert.ok(Number.isFinite(r[k]))});
