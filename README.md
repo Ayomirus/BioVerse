@@ -4,6 +4,10 @@
 
 BioVerse is an open-source science learning platform designed to make biology and the wider sciences easier to explore through clear explanations, interactive learning and visual experiences.
 
+## Five-pillar structure
+
+BioVerse is organised around five major scientific pillars: **Cell Lab**, **Genetics Laboratory**, **Physiology**, **Cosmos** and **Neuroscience**. Evolution, Microbiology and Ecology remain connected learning worlds. The homepage includes a dedicated entry hub for the five pillars. See the [five-pillar repository audit](docs/FIVE_PILLAR_AUDIT_2026-12-31.md) for the verified implementation snapshot and balanced next development cycle.
+
 ## Current features
 
 - Responsive dark scientific interface
