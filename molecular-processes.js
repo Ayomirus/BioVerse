@@ -23,12 +23,13 @@ export function translateRNA(input){
  const protein=codons.filter(c=>c.amino!=="STOP").map(c=>c.amino);
  return {rna,startFound:true,codons,protein,stopped:codons.some(c=>c.amino==="STOP"),message:codons.some(c=>c.amino==="STOP")?"A stop codon ended translation.":"No in-frame stop codon occurs before the supplied RNA ends."};
 }
-export function compareMutation(input,{kind="substitution",position=1,base="A"}={}){
+export function compareMutation(input,{kind="substitution",position=1,base="A",length=1}={}){
  const original=clean(input,3,300),i=Math.max(0,Math.min(original.length-1,Number(position)-1||0));
+ const span=Math.max(1,Math.min(30,Number.isFinite(+length)?Math.trunc(+length):1));
  let changed=original;
  if(kind==="substitution"){if(!/^[ACGT]$/.test(base))throw Error("Replacement base must be A, C, G or T.");changed=original.slice(0,i)+base+original.slice(i+1);}
- else if(kind==="insertion"){if(!/^[ACGT]$/.test(base))throw Error("Inserted base must be A, C, G or T.");changed=original.slice(0,i)+base+original.slice(i);}
- else if(kind==="deletion")changed=original.slice(0,i)+original.slice(i+1);
+ else if(kind==="insertion"){if(!/^[ACGT]$/.test(base))throw Error("Inserted base must be A, C, G or T.");changed=original.slice(0,i)+base.repeat(span)+original.slice(i);}
+ else if(kind==="deletion")changed=original.slice(0,i)+original.slice(i+span);
  else throw Error("Choose substitution, insertion or deletion.");
  const toRNA=s=>s.replace(/T/g,"U"),before=translateRNA(toRNA(original)),after=translateRNA(toRNA(changed));
  let effect="No protein-level comparison is possible because the original sequence has no AUG in the selected frame.";
@@ -39,6 +40,6 @@ export function compareMutation(input,{kind="substitution",position=1,base="A"}=
   else if(after.codons.some(c=>c.amino==="STOP")&&(!before.codons.some(c=>c.amino==="STOP")||after.codons.findIndex(c=>c.amino==="STOP")<before.codons.findIndex(c=>c.amino==="STOP")))effect="A premature stop codon may truncate the protein (nonsense outcome).";
   else effect="The amino-acid sequence changed; this is a missense or other coding-sequence consequence.";
  }
- return {original,mutated:changed,kind,position:i+1,before,after,effect};
+ return {original,mutated:changed,kind,position:i+1,length:span,before,after,effect};
 }
 export const geneticCode=CODONS;
