@@ -1,0 +1,10 @@
+import test from "node:test";import assert from "node:assert/strict";import {calculateIntegratedHomeostasis as calc} from "../integrated-homeostasis-engine.js";
+test("baseline outputs are finite and bounded",()=>{const x=calc();for(const [k,v] of Object.entries(x))if(typeof v==="number")assert.ok(Number.isFinite(v)&&v>=0&&v<=350,k);});
+test("low hydration raises ADH and RAAS",()=>{const x=calc({hydration:10}),y=calc({hydration:100});assert.ok(x.adh>y.adh&&x.raas>y.raas);});
+test("cardiac reserve supports output and oxygen delivery",()=>{const x=calc({cardiacReserve:140}),y=calc({cardiacReserve:10});assert.ok(x.cardiacOutput>y.cardiacOutput&&x.oxygenDelivery>y.oxygenDelivery);});
+test("ventilation increases CO2 clearance",()=>assert.ok(calc({ventilation:140}).co2Clearance>calc({ventilation:10}).co2Clearance));
+test("activity raises cardiac output and CO2 load",()=>{const x=calc({activity:140}),y=calc({activity:0});assert.ok(x.cardiacOutput>y.cardiacOutput&&x.co2Load>y.co2Load);});
+test("renal response influences filtration index",()=>assert.ok(calc({renalResponse:140}).filtration>calc({renalResponse:0}).filtration));
+test("glucose and insulin influence turnover",()=>{const x=calc({mealGlucose:140,insulin:120}),y=calc({mealGlucose:10,insulin:10});assert.ok(x.glucoseAppearance>y.glucoseAppearance&&x.glucoseUtilisation>y.glucoseUtilisation);});
+test("outputs are immutable and finite for extreme inputs",()=>{const x=calc({activity:1e9,hydration:-1e9,insulin:NaN});assert.ok(Object.isFrozen(x));for(const v of Object.values(x))if(typeof v==="number")assert.ok(Number.isFinite(v));});
+test("heat dissipation responds to hydration and ventilation",()=>assert.ok(calc({hydration:120,ventilation:120}).heatDissipation>calc({hydration:10,ventilation:10}).heatDissipation));
