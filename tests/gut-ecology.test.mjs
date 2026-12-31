@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {calculateBileAcidCycle,calculateMicrobialFermentation} from "../gut-ecology-engine.js";
+test("bile cycle returns most acid to portal circulation",()=>{const x=calculateBileAcidCycle();assert.ok(x.portal>x.fecal);});
+test("ileal transport reduces faecal bile loss",()=>assert.ok(calculateBileAcidCycle({ilealTransport:100}).fecal<calculateBileAcidCycle({ilealTransport:10}).fecal));
+test("ileal loss increases compensatory synthesis drive",()=>assert.ok(calculateBileAcidCycle({ilealTransport:10}).synthesisDrive>calculateBileAcidCycle({ilealTransport:100}).synthesisDrive));
+test("gallbladder contraction changes bile release",()=>assert.ok(calculateBileAcidCycle({gallbladder:100}).release>calculateBileAcidCycle({gallbladder:0}).release));
+test("microbial conversion changes secondary bile acid index",()=>assert.ok(calculateBileAcidCycle({microbialConversion:140}).secondary>calculateBileAcidCycle({microbialConversion:0}).secondary));
+test("fermentable fibre increases SCFA output",()=>assert.ok(calculateMicrobialFermentation({fibre:140}).fermentable>calculateMicrobialFermentation({fibre:0}).fermentable));
+test("butyrate output tracks fermentable substrate",()=>assert.ok(calculateMicrobialFermentation({fibre:140,resistantStarch:120}).butyrate>calculateMicrobialFermentation({fibre:0,resistantStarch:0}).butyrate));
+test("colonocyte fuel depends on SCFA availability",()=>assert.ok(calculateMicrobialFermentation({fibre:140}).colonocyteFuel>calculateMicrobialFermentation({fibre:0}).colonocyteFuel));
+test("protein fermentation is represented separately",()=>assert.ok(calculateMicrobialFermentation({protein:130}).proteinFermentation>calculateMicrobialFermentation({protein:0}).proteinFermentation));
+test("all outputs remain bounded and immutable",()=>{for(const fn of [calculateBileAcidCycle,calculateMicrobialFermentation]){const x=fn({fibre:1e9,ilealTransport:-1e9});assert.ok(Object.isFrozen(x));for(const v of Object.values(x))if(typeof v==="number")assert.ok(Number.isFinite(v)&&v>=0&&v<=150);}});
