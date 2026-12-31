@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15.2.0">
+  <link rel="stylesheet" href="styles.css?v=15.3.0">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -752,6 +752,33 @@
         <div class="endocrine-balance"><div class="endocrine-balance-label"><span>NET GLUCOSE BALANCE</span><b id="endoBalanceState">—</b></div><div class="endocrine-balance-track"><i id="endoBalanceBar"></i></div><p id="endoInsight" class="acidbase-insight" aria-live="polite">Adjust the controls to explore endocrine feedback.</p></div>
         <small class="cell-model-note">Conceptual teaching model only. Flux units and the 30-minute estimate are illustrative, not measured physiological rates. Real glucose regulation includes insulin and glucagon pulsatility, incretins, hepatic glycogenolysis and gluconeogenesis, renal glucose handling, counter-regulatory hormones, tissue-specific transport and dynamic feedback. Not for diagnosis, treatment or dietary/medication decisions.</small>
       </div>
+      <div class="endocrine-network" id="endocrine-network-lab">
+        <div class="physiology-sim-heading"><div><span class="molecular-kicker">ENDOCRINE EXPERIMENT / NETWORK 003</span><h3>Explore the hormone control network</h3><p>Trace three major endocrine axes: hypothalamus–pituitary–thyroid, hypothalamus–pituitary–adrenal, and parathyroid control of calcium balance.</p></div><button class="lab-tool-button" id="enReset" type="button">Reset network</button></div>
+        <div class="endocrine-axis-grid">
+          <section class="endocrine-axis-card thyroid-axis"><div class="endocrine-axis-title"><span>AXIS 01</span><b>Thyroid regulation</b></div><div class="axis-flow"><span>HYPOTHALAMUS<br><b>TRH</b></span><i>↓</i><span>ANTERIOR PITUITARY<br><b>TSH</b></span><i>↓</i><span>THYROID GLAND<br><b>T₃ / T₄</b></span></div><p>Thyroid hormones feed back to restrain hypothalamic and pituitary signalling. Iodine availability and thyroid capacity constrain hormone synthesis.</p></section>
+          <section class="endocrine-axis-card hpa-axis"><div class="endocrine-axis-title"><span>AXIS 02</span><b>Stress response</b></div><div class="axis-flow"><span>HYPOTHALAMUS<br><b>CRH</b></span><i>↓</i><span>ANTERIOR PITUITARY<br><b>ACTH</b></span><i>↓</i><span>ADRENAL CORTEX<br><b>CORTISOL</b></span></div><p>Stress-related input activates the HPA axis. Cortisol provides negative feedback, while circadian timing changes the baseline drive.</p></section>
+          <section class="endocrine-axis-card calcium-axis"><div class="endocrine-axis-title"><span>AXIS 03</span><b>Calcium regulation</b></div><div class="axis-flow calcium-flow"><span>LOWER BLOOD Ca²⁺<br><b>PARATHYROID</b></span><i>→</i><span><b>PTH</b><small>Kidney · bone · calcitriol</small></span><i>→</i><span>RESTORE Ca²⁺<br><b>FEEDBACK</b></span></div><p>Falling calcium stimulates PTH. PTH promotes renal calcium conservation, supports calcitriol production and influences bone turnover. Calcitonin is shown as a counter-signal when calcium is elevated.</p></section>
+        </div>
+        <div class="physiology-controls endocrine-network-controls">
+          <div class="phys-control"><label for="enTRH">Hypothalamic TRH drive <output id="enTRHValue">60%</output></label><input id="enTRH" type="range" min="0" max="100" value="60"><small>Upstream thyroid-axis signal</small></div>
+          <div class="phys-control"><label for="enPituitary">Pituitary responsiveness <output id="enPituitaryValue">100%</output></label><input id="enPituitary" type="range" min="0" max="150" value="100"><small>TSH response capacity</small></div>
+          <div class="phys-control"><label for="enThyroid">Thyroid gland capacity <output id="enThyroidValue">100%</output></label><input id="enThyroid" type="range" min="0" max="150" value="100"><small>Hormone synthesis capacity</small></div>
+          <div class="phys-control"><label for="enIodine">Iodine availability <output id="enIodineValue">100%</output></label><input id="enIodine" type="range" min="0" max="100" value="100"><small>Required substrate for thyroid hormone synthesis</small></div>
+          <div class="phys-control"><label for="enStress">Stress input <output id="enStressValue">25%</output></label><input id="enStress" type="range" min="0" max="100" value="25"><small>Illustrative HPA-axis activating signal</small></div>
+          <div class="phys-control"><label for="enCircadian">Circadian phase <output id="enCircadianValue">50%</output></label><input id="enCircadian" type="range" min="0" max="100" value="50"><small>0 = morning-like peak; 100 = evening-like trough</small></div>
+          <div class="phys-control"><label for="enAdrenal">Adrenal cortex capacity <output id="enAdrenalValue">100%</output></label><input id="enAdrenal" type="range" min="0" max="150" value="100"><small>Cortisol production capacity</small></div>
+          <div class="phys-control"><label for="enCalcium">Plasma calcium <output id="enCalciumValue">2.40 mmol/L</output></label><input id="enCalcium" type="range" min="1.5" max="3.2" step=".01" value="2.4"><small>Illustrative total-calcium-like input; ionised calcium is regulated separately</small></div>
+          <div class="phys-control"><label for="enCalciumIntake">Calcium availability <output id="enCalciumIntakeValue">60%</output></label><input id="enCalciumIntake" type="range" min="0" max="100" value="60"><small>Abstract dietary supply input</small></div>
+          <div class="phys-control"><label for="enRenal">Renal conservation response <output id="enRenalValue">60%</output></label><input id="enRenal" type="range" min="0" max="100" value="60"><small>Kidney calcium reabsorption tendency</small></div>
+        </div>
+        <div class="endocrine-output-grid endocrine-network-outputs">
+          <div class="phys-output-group"><span>THYROID AXIS / HORMONE SIGNALS</span><div class="phys-output"><small>TSH signal</small><b id="enTSH">—</b></div><div class="phys-output"><small>Thyroid output (T₃/T₄ index)</small><b id="enThyroidOutput">—</b></div><div class="endocrine-feedback-track"><span>Negative feedback</span><i><b id="enThyroidFeedbackBar"></b></i></div><p id="enThyroidInsight" aria-live="polite"></p></div>
+          <div class="phys-output-group"><span>HPA AXIS / STRESS SIGNALS</span><div class="phys-output"><small>CRH signal</small><b id="enCRH">—</b></div><div class="phys-output"><small>ACTH signal</small><b id="enACTH">—</b></div><div class="phys-output"><small>Cortisol signal</small><b id="enCortisol">—</b></div><div class="endocrine-feedback-track"><span>Cortisol feedback</span><i><b id="enHPAFeedbackBar"></b></i></div><p id="enHPAInsight" aria-live="polite"></p></div>
+          <div class="phys-output-group"><span>CALCIUM AXIS / PTH</span><div class="phys-output"><small>Parathyroid hormone (PTH)</small><b id="enPTH">—</b></div><div class="phys-output"><small>Calcitonin signal</small><b id="enCalcitonin">—</b></div><div class="phys-output"><small>Renal calcium handling</small><b id="enRenalCalcium">—</b></div><div class="phys-output"><small>Intestinal absorption support</small><b id="enAbsorbedCalcium">—</b></div><div class="endocrine-feedback-track"><span>Calcium position</span><i><b id="enCalciumBar"></b></i></div><div class="phys-output"><small>Net teaching balance index</small><b id="enCalciumBalance">—</b></div><p id="enCalciumInsight" aria-live="polite"></p></div>
+        </div>
+        <div class="endocrine-lesson-grid"><article><b>Why thyroid hormones matter</b><p>T₃ and T₄ influence basal metabolic rate, thermogenesis, cardiovascular responsiveness, growth and nervous-system development. TSH is regulated by hypothalamic TRH and thyroid-hormone negative feedback.</p></article><article><b>Why cortisol is rhythmic</b><p>Cortisol supports metabolic adaptation and helps coordinate responses to stress. Its secretion follows a circadian rhythm and ultradian pulses; the single phase control here compresses that complex pattern.</p></article><article><b>Why calcium is tightly controlled</b><p>PTH acts on kidney and bone and stimulates renal activation of vitamin D (calcitriol), which increases intestinal calcium absorption. Calcitonin can inhibit osteoclast activity, but is not the dominant day-to-day regulator in most adults.</p></article></div>
+        <small class="cell-model-note">Conceptual feedback model. Hormone values are dimensionless indices, not blood concentrations, reference intervals or diagnostic results. The thyroid and HPA equations compress pulsatile, multi-step physiology into steady-state relationships. The calcium panel is a qualitative teaching abstraction, not a mass-balance model: it omits phosphate, magnesium, albumin binding, ionised calcium sensing, vitamin D synthesis kinetics, bone remodelling and intestinal/renal transport detail. No output is suitable for diagnosis, treatment or medication decisions.</small>
+      </div>
  
       </div>
    <section class="cosmos-section" id="cosmos-explorer">
@@ -991,5 +1018,6 @@
   <script type="module" src="physiology-acidbase-lab.js?v=6.5.0"></script>
   <script type="module" src="physiology-cardiorespiratory-lab.js?v=7.0.0"></script>
   <script type="module" src="physiology-endocrine-lab.js?v=8.0.0"></script>
+  <script type="module" src="physiology-endocrine-network-lab.js?v=8.1.0"></script>
 </body>
 </html>
