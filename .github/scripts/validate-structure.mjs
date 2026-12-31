@@ -110,6 +110,11 @@ if (!html.includes("gut-ecology-lab.js?v=8.7.0")) errors.push("Gut ecology rende
 if (!fs.existsSync(path.join(root, "gut-ecology-engine.js"))) errors.push("Missing gut ecology engine.");
 if (!fs.existsSync(path.join(root, "gut-ecology-lab.js"))) errors.push("Missing gut ecology renderer.");
 if (!fs.existsSync(path.join(root, "tests/gut-ecology.test.mjs"))) errors.push("Missing gut ecology tests.");
+if (!html.includes("cardiovascular-regulation-lab.js?v=8.9.0")) errors.push("Cardiovascular regulation renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "cardiovascular-regulation-engine.js"))) errors.push("Missing cardiovascular regulation engine.");
+if (!fs.existsSync(path.join(root, "cardiovascular-regulation-lab.js"))) errors.push("Missing cardiovascular regulation renderer.");
+if (!fs.existsSync(path.join(root, "tests/cardiovascular-regulation.test.mjs"))) errors.push("Missing cardiovascular regulation tests.");
+if (!idSet.has("cardiovascular-regulation-lab") || !idSet.has("cvPressure") || !idSet.has("cvBaro") || !idSet.has("cvResistanceOut") || !idSet.has("cvLymphOut") || !idSet.has("cvInterpretation")) errors.push("Missing cardiovascular regulation controls or outputs.");
 if (!html.includes("integrated-homeostasis-lab.js?v=8.8.0")) errors.push("Integrated homeostasis renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "integrated-homeostasis-engine.js"))) errors.push("Missing integrated homeostasis engine.");
 if (!fs.existsSync(path.join(root, "integrated-homeostasis-lab.js"))) errors.push("Missing integrated homeostasis renderer.");
