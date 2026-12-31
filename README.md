@@ -586,3 +586,8 @@ The calculation is a simplified steady-state approximation at 37 °C, not a comp
 ## BioVerse Neuroscience 6.0 — Dynamic action-potential simulation
 
 The Neuroscience Lab now includes a time-resolved, single-compartment action-potential experiment. Learners can vary injected current and pulse duration and inspect the simulated membrane-voltage trace, peak voltage, and sodium activation/inactivation and potassium activation gate states. The model uses Hodgkin–Huxley-inspired equations and classical squid giant-axon conductance parameters to illustrate regenerative depolarisation, sodium-channel inactivation and delayed potassium-mediated repolarisation. It is not parameterised as a human neuron, does not model spatial propagation along an axon, and is not a clinical or patient-specific predictor. Automated tests cover subthreshold and suprathreshold responses, bounded inputs and finite traces.
+
+
+## BioVerse Genetics 3.4 — Coding variant interpretation
+
+The Genetics Laboratory includes a coding-variant consequence interpreter for substitutions, insertions and deletions. It compares reference and altered coding sequences, reports affected codons and amino-acid changes, distinguishes synonymous, missense, nonsense, stop-loss, in-frame and frameshift outcomes, and displays translated peptide lengths. It is a sequence-level educational annotation only, not a clinical variant classifier; it does not establish pathogenicity or assess transcript choice, splicing, protein structure, functional evidence or population frequency.
