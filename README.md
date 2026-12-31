@@ -420,3 +420,14 @@ The models expose their assumptions in the interface and are deterministic teach
 The Physiology Lab adds an interactive glucose-regulation experiment. Learners can vary starting glucose, pancreatic beta-cell function, insulin sensitivity, glucagon signalling, muscle activity and carbohydrate appearance. The model compares an insulin secretion index, hepatic glucose output, meal-derived glucose appearance and peripheral uptake, then displays the net flux direction and an illustrative short-horizon glucose estimate.
 
 This is a deliberately simplified systems-biology teaching model. Its flux units and 30-minute estimate are illustrative rather than measured physiological quantities. It omits hormone pulsatility, incretins, detailed hepatic glycogen and gluconeogenic pathways, renal glucose handling, counter-regulatory hormones and tissue-specific transport. It is not a diagnostic, treatment, medication or dietary decision tool.
+
+
+## BioVerse 8.1 — Integrated endocrine feedback network
+
+The Physiology Lab now compares three endocrine control systems in one experiment:
+
+- **Hypothalamus–pituitary–thyroid (HPT) axis:** TRH drive, pituitary responsiveness, thyroid capacity and iodine availability shape a thyroid-output index. A negative-feedback term represents thyroid-hormone restraint of upstream signalling.
+- **Hypothalamus–pituitary–adrenal (HPA) axis:** stress input and a simplified circadian phase shape CRH, ACTH and cortisol indices. Cortisol feeds back to restrain upstream drive.
+- **Calcium regulation:** plasma calcium controls the direction of PTH and calcitonin signals; renal conservation and calcium availability alter illustrative kidney and intestinal handling indices.
+
+The diagrams and controls are responsive and designed for small screens. All hormone outputs are dimensionless teaching indices, not measured concentrations. The calcium panel is not a complete mass-balance or ionised-calcium model. The equations omit pulsatile secretion, receptor dynamics, binding proteins, detailed organ transport, vitamin D kinetics and many interacting pathways. This is not a diagnostic or treatment tool.
