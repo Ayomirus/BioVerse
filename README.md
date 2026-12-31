@@ -574,3 +574,10 @@ Both modules are separate from the existing experiments and include deterministi
 The Neuroscience Lab adds an interactive teaching experiment for the broad stages of memory: encoding, consolidation and retrieval. Learners can vary attention, novelty, synaptic-plasticity support, sleep-supported consolidation, interference and retrieval-cue match to compare relative stage indices. The model makes the distinction between forming an initial representation, stabilising it over time and later accessing it explicit.
 
 The indices are conceptual, not measurements or predictions of human memory. Memory systems differ by type and depend on distributed brain networks, prior knowledge, timing, emotion, sleep architecture and other factors not represented by this small deterministic model. It is not a clinical or sleep recommendation tool.
+
+
+## BioVerse Cell Lab 2.6 — Membrane electrochemistry
+
+The Cell Lab now includes an interactive Goldman–Hodgkin–Katz (GHK) membrane-potential teaching experiment. It varies extracellular and intracellular potassium, sodium and chloride concentrations, relative permeabilities, and Na⁺/K⁺ ATPase activity. Outputs include the estimated membrane voltage, dominant permeability and ion-specific driving-force indices. The pump control explains long-term gradient maintenance separately from the instantaneous passive GHK voltage calculation.
+
+The calculation is a simplified steady-state approximation at 37 °C, not a complete excitable-cell model or measured cell voltage. It omits channel gating, dynamic ion accumulation, electrogenic pump current, ion activity coefficients and additional conductances. Dedicated tests cover voltage sign, permeability shifts, chloride handling, pump separation and input bounds.
