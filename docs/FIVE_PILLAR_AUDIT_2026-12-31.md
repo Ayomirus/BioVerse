@@ -57,3 +57,5 @@ The next milestone should deliver visible progress in more than one pillar and s
 - Both engines have dedicated automated tests and are included in the validation workflow. Their new controls are responsive and the existing labs remain intact.
 
 These additions do not mark Genetics or Cosmos complete; they address two roadmap gaps while the Cell Lab, Neuroscience and Physiology remain part of the next coordinated development cycle.
+
+- **Cell Lab 2.5:** an interactive ATP supply experiment now compares glycolytic and oxidative contributions under changing glucose, oxygen, mitochondrial capacity and ATP demand. It explicitly discloses its simplified yield assumptions and omissions.
