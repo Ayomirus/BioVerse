@@ -567,3 +567,10 @@ The model is deterministic and intended for qualitative teaching. Its indices ar
 Both modules are separate from the existing experiments and include deterministic engine tests. Their outputs are educational abstractions, not observational or astrophysical predictions.
 
 - **Cell Lab 2.5 — Cellular energy:** an interactive relative ATP supply experiment exposes glucose availability, oxygen, mitochondrial capacity and ATP demand. It separates glycolytic and oxidative ATP contributions and clearly labels its simplified assumptions.
+
+
+## BioVerse 5.9 — Learning and memory
+
+The Neuroscience Lab adds an interactive teaching experiment for the broad stages of memory: encoding, consolidation and retrieval. Learners can vary attention, novelty, synaptic-plasticity support, sleep-supported consolidation, interference and retrieval-cue match to compare relative stage indices. The model makes the distinction between forming an initial representation, stabilising it over time and later accessing it explicit.
+
+The indices are conceptual, not measurements or predictions of human memory. Memory systems differ by type and depend on distributed brain networks, prior knowledge, timing, emotion, sleep architecture and other factors not represented by this small deterministic model. It is not a clinical or sleep recommendation tool.
