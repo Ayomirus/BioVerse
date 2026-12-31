@@ -284,6 +284,31 @@
         </article>
       </div>
 
+    <section class="cell-energy-section" id="cell-energy-lab" aria-labelledby="cellEnergyTitle">
+      <div class="section-wrap">
+        <div class="cell-energy-heading"><div><div class="eyebrow">CELL LAB 2.5 / EXPERIMENT 003</div><h2 id="cellEnergyTitle">How cells make <span class="gradient-text">usable energy.</span></h2><p>Explore how glucose availability, oxygen, mitochondrial capacity and ATP demand influence the balance between glycolysis and oxidative phosphorylation.</p></div><div class="cell-energy-principle"><b>ATP supply is coupled to cellular demand.</b><span>Glycolysis occurs in the cytosol; pyruvate oxidation, the citric acid cycle and oxidative phosphorylation are linked to mitochondria in eukaryotic cells.</span></div></div>
+        <div class="cell-energy-card">
+          <div class="cell-energy-controls">
+            <div class="cell-energy-control"><label for="cellGlucose">Glucose availability <output id="cellGlucoseValue">75%</output></label><input id="cellGlucose" type="range" min="0" max="100" value="75"><small>Relative substrate availability</small></div>
+            <div class="cell-energy-control"><label for="cellOxygen">Oxygen availability <output id="cellOxygenValue">90%</output></label><input id="cellOxygen" type="range" min="0" max="100" value="90"><small>Oxygen supports the electron transport chain</small></div>
+            <div class="cell-energy-control"><label for="cellMitoCapacity">Mitochondrial capacity <output id="cellMitoCapacityValue">85%</output></label><input id="cellMitoCapacity" type="range" min="0" max="100" value="85"><small>Illustrative respiratory capacity</small></div>
+            <div class="cell-energy-control"><label for="cellATPDemand">ATP demand <output id="cellATPDemandValue">55%</output></label><input id="cellATPDemand" type="range" min="0" max="100" value="55"><small>Relative cellular energy requirement</small></div>
+          </div>
+          <div class="cell-energy-results">
+            <div><span>GLYCOLYTIC ATP</span><b id="cellGlycolyticATP">—</b><small>Net 2 ATP per glucose in glycolysis</small></div>
+            <div><span>OXIDATIVE ATP</span><b id="cellOxidativeATP">—</b><small>Simplified aerobic ATP contribution</small></div>
+            <div><span>MODELLED ATP SUPPLY</span><b id="cellATPSupply">—</b><small>Relative ATP-equivalent units</small></div>
+            <div><span>SUPPLY − DEMAND</span><b id="cellATPBalance">—</b><small>Positive or negative modelled balance</small></div>
+          </div>
+          <div class="cell-energy-status"><div><b id="cellATPStatus">Calculating…</b><span id="cellATPPathway"></span></div><div class="cell-energy-track"><i id="cellATPBar"></i></div><p>Relative ATP supply against the modelled demand</p></div>
+          <div class="cell-energy-bottom"><div><b>Alternative pathway signal</b><span id="cellLactateTendency">—</span><small>Qualitative tendency when oxidative capacity is constrained; not a lactate concentration.</small></div><button class="lab-tool-button" id="cellEnergyReset" type="button">Reset experiment</button></div>
+          <p class="cell-energy-caveat" id="cellEnergyExplanation"></p>
+          <p class="cell-energy-caveat">This is a dimensionless teaching model, not a biochemical flux simulation. It omits fatty-acid and amino-acid oxidation, glycogen, substrate-level phosphorylation in the citric acid cycle, shuttle-dependent ATP yields, tissue-specific metabolism and regulatory feedback. Actual ATP yield per glucose varies; the model's 28 oxidative ATP equivalents are an illustrative assumption.</p>
+        </div>
+        <p class="cell-energy-crosslink">Cellular energy connects the <a href="#genetics-lab">genetic instructions</a> for metabolic enzymes to <a href="#physiology-lab">whole-body oxygen delivery</a> and the <a href="#neuroscience-lab">energy demands of neural signalling</a>.</p>
+      </div>
+    </section>
+
     <section class="genetics-section" id="genetics-lab">
       <div class="section-wrap genetics-layout">
         <div class="genetics-intro">
