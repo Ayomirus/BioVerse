@@ -623,3 +623,11 @@
 .gut-ecology-section .phys-output b{overflow-wrap:anywhere}
 @media(max-width:760px){.gut-ecology-section .physiology-controls{grid-template-columns:1fr}.gut-ecology-section .repro-axis-flow{flex-wrap:wrap;gap:7px}.gut-ecology-section .repro-axis-flow>span{flex:1 1 40%;min-width:110px}.gut-ecology-section .repro-axis-flow>i{display:none}}
 @media(max-width:390px){.gut-ecology-section .phys-output{gap:8px}.gut-ecology-section .phys-output small{max-width:68%}}
+
+/* BioVerse 8.8 — integrated homeostasis */
+.integrated-homeostasis-section{padding:clamp(58px,8vw,100px) 0;background:linear-gradient(180deg,rgba(12,27,39,.68),rgba(5,13,24,.9));border-top:1px solid rgba(111,177,190,.16)}
+.integrated-homeostasis-section .physiology-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.integrated-homeostasis-section .phys-output-group{min-width:0}
+.integrated-homeostasis-section .phys-output b{overflow-wrap:anywhere}
+@media(max-width:760px){.integrated-homeostasis-section .physiology-controls{grid-template-columns:1fr}.integrated-homeostasis-section .repro-axis-flow{flex-wrap:wrap;gap:7px}.integrated-homeostasis-section .repro-axis-flow>span{flex:1 1 40%;min-width:110px}.integrated-homeostasis-section .repro-axis-flow>i{display:none}}
+@media(max-width:390px){.integrated-homeostasis-section .phys-output{gap:8px}.integrated-homeostasis-section .phys-output small{max-width:68%}}
