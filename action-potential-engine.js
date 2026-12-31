@@ -21,7 +21,7 @@ export function simulateActionPotential({stimulus=12,duration=1.2,dt=.025,totalT
  const count=Math.ceil(end/step);
  for(let i=0;i<=count;i++){
   const t=i*step; const current=t>=5&&t<5+pulse?I:0;
-  const gNa=120*m*m*m*h,gK=36*n*n,gL=.3;
+  const gNa=120*m*m*m*h,gK=36*n*n*n*n,gL=.3;
   const INa=gNa*(V-50),IK=gK*(V+77),IL=gL*(V+54.4);
   const dV=current-INa-IK-IL;
   const rr=rates(V);
