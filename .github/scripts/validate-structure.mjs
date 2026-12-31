@@ -86,6 +86,9 @@ if (!fs.existsSync(path.join(root, "evolution-advanced-lab.js"))) errors.push("M
 if (!fs.existsSync(path.join(root, "evolution-advanced-engine.js"))) errors.push("Missing advanced population genetics engine.");
 if (!fs.existsSync(path.join(root, "tests/evolution-advanced.test.mjs"))) errors.push("Missing advanced Evolution tests.");
 if (!html.includes("neuroscience-lab.js?v=5.8.0")) errors.push("Neuroscience renderer cache version is stale.");
+if (!html.includes("learning-memory-lab.js?v=5.9.0")) errors.push("Learning and memory renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "learning-memory-engine.js")) || !fs.existsSync(path.join(root, "learning-memory-lab.js")) || !fs.existsSync(path.join(root, "tests/learning-memory.test.mjs"))) errors.push("Missing learning and memory module or tests.");
+if (!idSet.has("learning-memory-lab") || !idSet.has("memoryAttention") || !idSet.has("memorySleep") || !idSet.has("memoryInterference") || !idSet.has("memoryCues") || !idSet.has("memoryConsolidation")) errors.push("Missing learning and memory experiment controls or outputs.");
 if (!html.includes("physiology-cardiorespiratory-lab.js?v=7.0.0")) errors.push("Cardiorespiratory physiology renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "physiology-cardiorespiratory-engine.js"))) errors.push("Missing cardiorespiratory calculation engine.");
 if (!fs.existsSync(path.join(root, "physiology-cardiorespiratory-lab.js"))) errors.push("Missing cardiorespiratory renderer.");
