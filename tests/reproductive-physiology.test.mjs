@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {calculateHPGAxis,calculateOvarianCycle,getDevelopmentalMilestone} from "../reproductive-physiology-engine.js";
+test("reference HPG state returns finite bounded hormone indices",()=>{const r=calculateHPGAxis();for(const k of ["lh","fsh","estradiol","progesterone","testosterone","inhibin"])assert.ok(Number.isFinite(r[k])&&r[k]>=0&&r[k]<=150);});
+test("low GnRH drive reduces pituitary gonadotropin signals",()=>{const a=calculateHPGAxis({gnrhDrive:80}),b=calculateHPGAxis({gnrhDrive:10});assert.ok(b.lh<a.lh&&b.fsh<a.fsh);});
+test("reduced pituitary responsiveness reduces LH and FSH",()=>{const a=calculateHPGAxis({pituitaryResponsiveness:100}),b=calculateHPGAxis({pituitaryResponsiveness:20});assert.ok(b.lh<a.lh&&b.fsh<a.fsh);});
+test("reduced gonadal capacity lowers steroid output",()=>{const a=calculateHPGAxis({gonadalCapacity:100}),b=calculateHPGAxis({gonadalCapacity:20});assert.ok(b.estradiol<a.estradiol&&b.testosterone<a.testosterone);});
+test("inhibin feedback restrains FSH more than LH",()=>{const a=calculateHPGAxis({inhibinFeedback:0}),b=calculateHPGAxis({inhibinFeedback:100});assert.ok(b.fsh<a.fsh);assert.ok(b.lh>=a.lh);});
+test("extreme HPG inputs are clamped and finite",()=>{const r=calculateHPGAxis({gnrhDrive:999,pituitaryResponsiveness:-10,gonadalCapacity:999,inhibinFeedback:999});for(const v of Object.values(r))if(typeof v==="number")assert.ok(Number.isFinite(v));assert.equal(r.gnrhDrive,100);assert.equal(r.inhibin,100);});
+test("cycle begins with menstruation and low ovarian steroid indices",()=>{const r=calculateOvarianCycle({day:1,cycleLength:28});assert.equal(r.phase,"Menstruation");assert.ok(r.progesterone<r.estradiol);});
+test("28-day teaching cycle places ovulation near day 14",()=>{const r=calculateOvarianCycle({day:14,cycleLength:28});assert.equal(r.ovulationDay,14);assert.equal(r.phase,"Ovulation");assert.ok(r.lh>90&&r.lhSurge);});
+test("ovulatory estradiol is high and surge is represented",()=>{const r=calculateOvarianCycle({day:14,cycleLength:28});assert.ok(r.estradiol>80&&r.lhSurge);});
+test("luteal phase has corpus luteum and higher progesterone",()=>{const r=calculateOvarianCycle({day:21,cycleLength:28});assert.equal(r.phase,"Luteal");assert.equal(r.corpusLuteum,"Active corpus luteum");assert.ok(r.progesterone>r.estradiol);});
+test("cycle length shifts estimated ovulation about 14 days before next period",()=>{assert.equal(calculateOvarianCycle({day:21,cycleLength:35}).ovulationDay,21);assert.equal(calculateOvarianCycle({day:7,cycleLength:21}).ovulationDay,7);});
+test("cycle inputs remain within supported teaching range",()=>{const r=calculateOvarianCycle({day:999,cycleLength:999});assert.equal(r.cycleLength,35);assert.equal(r.day,35);assert.equal(r.ovulationDay,21);});
+test("development timeline distinguishes zygote, implantation, embryo and fetus",()=>{assert.equal(getDevelopmentalMilestone(0).stage,"Zygote");assert.equal(getDevelopmentalMilestone(8).stage,"Implantation");assert.equal(getDevelopmentalMilestone(30).stage,"Embryonic period");assert.equal(getDevelopmentalMilestone(70).stage,"Fetal period");});
+test("development time is bounded to the educational timeline",()=>{assert.equal(getDevelopmentalMilestone(-1).stage,"Zygote");assert.equal(getDevelopmentalMilestone(500).stage,"Fetal period");});
