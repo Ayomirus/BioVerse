@@ -29,6 +29,7 @@
       <a class="nav-link" href="#digestive-lab">Digestion & liver</a>
       <a class="nav-link" href="#immune-physiology-lab">Immune physiology</a>
       <a class="nav-link" href="#gi-advanced-lab">Advanced GI</a>
+      <a class="nav-link" href="#gut-ecology-lab">Gut microbiome</a>
       <a class="nav-link" href="#reproductive-lab">Reproductive biology</a>
       <a class="nav-link" href="#pregnancy-lab">Pregnancy & development</a>
       <a class="nav-link" href="#microbiology-lab">Microbiology</a>
@@ -1128,6 +1129,50 @@
       </div>
     </section>
 
+    <section class="gut-ecology-section" id="gut-ecology-lab">
+      <div class="section-wrap">
+        <div class="reproductive-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 014</div><h2>Bile-acid cycling &amp; the <span class="gradient-text">gut microbiome.</span></h2><p>Explore how the liver, gallbladder, ileum and microbial community recycle bile acids and transform fermentable food into metabolites.</p></div><div class="reproductive-principle"><b>The gut is an ecosystem.</b><span>Host transporters and microbial metabolism interact to shape bile-acid pools, short-chain fatty-acid production and intestinal physiology.</span></div></div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 001 / ENTEROHEPATIC CIRCULATION</span><h3>Follow bile acids through the recycling loop</h3><p>Vary hepatic synthesis, meal fat, gallbladder contraction, ileal reclamation and microbial conversion. Compare portal return with faecal loss and compensatory synthesis.</p></div><button class="lab-tool-button" id="beReset" type="button">Reset bile cycle</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="beSynthesis">Hepatic synthesis <output id="beSynthesisValue">55%</output></label><input id="beSynthesis" type="range" min="0" max="150" value="55"></div>
+            <div class="phys-control"><label for="beFat">Meal fat / CCK stimulus <output id="beFatValue">65%</output></label><input id="beFat" type="range" min="0" max="150" value="65"></div>
+            <div class="phys-control"><label for="beGallbladder">Gallbladder contraction <output id="beGallbladderValue">75%</output></label><input id="beGallbladder" type="range" min="0" max="100" value="75"></div>
+            <div class="phys-control"><label for="beIleum">Terminal ileal reclamation <output id="beIleumValue">85%</output></label><input id="beIleum" type="range" min="0" max="100" value="85"><small>ASBT-mediated uptake is a major route for bile-acid recovery</small></div>
+            <div class="phys-control"><label for="beMicrobes">Microbial bile-acid conversion <output id="beMicrobesValue">45%</output></label><input id="beMicrobes" type="range" min="0" max="150" value="45"><small>Illustrative deconjugation and secondary bile-acid transformation</small></div>
+          </div>
+          <div class="repro-axis-flow"><span>LIVER<br><b>Bile synthesis</b></span><i>→</i><span>GALLBLADDER<br><b>Concentration · release</b></span><i>→</i><span>ILEUM<br><b>Active reclamation</b></span><i>→</i><span>PORTAL VEIN<br><b>Hepatic return</b></span></div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>BILE-ACID MOVEMENT</span><div class="phys-output"><small>Bile released</small><b id="beRelease">—</b></div><div class="phys-output"><small>Ileal reabsorption</small><b id="beReabsorbed">—</b></div><div class="phys-output"><small>Portal return</small><b id="bePortal">—</b></div></div>
+            <div class="phys-output-group"><span>MICROBIAL &amp; FAECAL</span><div class="phys-output"><small>Secondary bile-acid index</small><b id="beSecondary">—</b></div><div class="phys-output"><small>Faecal loss</small><b id="beFecal">—</b></div></div>
+            <div class="phys-output-group"><span>HEPATIC COMPENSATION</span><div class="phys-output"><small>Replacement synthesis</small><b id="beReplacement">—</b></div><div class="phys-output"><small>Pool balance index</small><b id="beBalance">—</b></div><div class="phys-output"><small>Synthesis drive</small><b id="beDrive">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>Enterohepatic interpretation</b><p id="beInsight">Adjust ileal reclamation and microbial conversion to follow bile-acid recycling.</p></div>
+        </div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 002 / MICROBIAL FERMENTATION</span><h3>Turn dietary substrates into microbial metabolites</h3><p>Explore how fibre, resistant starch, protein, transit and microbial capacity influence acetate, propionate, butyrate and colonocyte fuel.</p></div><button class="lab-tool-button" id="mfReset" type="button">Reset fermentation</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="mfFibre">Fermentable fibre <output id="mfFibreValue">65%</output></label><input id="mfFibre" type="range" min="0" max="150" value="65"></div>
+            <div class="phys-control"><label for="mfStarch">Resistant starch <output id="mfStarchValue">35%</output></label><input id="mfStarch" type="range" min="0" max="150" value="35"></div>
+            <div class="phys-control"><label for="mfProtein">Protein substrate <output id="mfProteinValue">30%</output></label><input id="mfProtein" type="range" min="0" max="150" value="30"></div>
+            <div class="phys-control"><label for="mfTransit">Colonic residence <output id="mfTransitValue">65%</output></label><input id="mfTransit" type="range" min="20" max="150" value="65"></div>
+            <div class="phys-control"><label for="mfCapacity">Microbial fermentation capacity <output id="mfCapacityValue">75%</output></label><input id="mfCapacity" type="range" min="0" max="150" value="75"></div>
+          </div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>FERMENTATION PRODUCTS</span><div class="phys-output"><small>Total fermentation index</small><b id="mfFermentable">—</b></div><div class="phys-output"><small>Acetate</small><b id="mfAcetate">—</b></div><div class="phys-output"><small>Propionate</small><b id="mfPropionate">—</b></div><div class="phys-output"><small>Butyrate</small><b id="mfButyrate">—</b></div></div>
+            <div class="phys-output-group"><span>COLON FUNCTION</span><div class="phys-output"><small>Colonocyte fuel index</small><b id="mfFuel">—</b></div><div class="phys-output"><small>Acidification index</small><b id="mfAcid">—</b></div></div>
+            <div class="phys-output-group"><span>OTHER METABOLITES</span><div class="phys-output"><small>Gas production index</small><b id="mfGas">—</b></div><div class="phys-output"><small>Protein fermentation</small><b id="mfProteinOut">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>Microbiome interpretation</b><p id="mfInsight">Change fermentable substrate to explore microbial metabolism.</p></div>
+          <small class="cell-model-note">This model represents broad substrate-to-metabolite relationships only. Real microbiomes differ in species, genes, cross-feeding, diet, host physiology and spatial organisation. It does not predict an individual's microbiome, symptoms, disease risk or dietary response.</small>
+        </div>
+        <div class="reproductive-grid">
+          <article class="reproductive-info-card"><span class="molecular-kicker">HOST TRANSPORT</span><h3>Reclaiming bile acids</h3><p>Most bile acids are recycled rather than synthesised anew for every meal.</p><div class="placenta-facts"><div><b>ASBT uptake</b><span>The apical sodium-dependent bile-acid transporter in terminal ileal enterocytes recovers conjugated bile acids from the lumen.</span></div><div><b>Portal export</b><span>Basolateral OSTα/OSTβ exports bile acids toward portal blood for hepatic uptake and resecretion.</span></div><div><b>FXR–FGF19 feedback</b><span>Ileal FXR activation induces FGF19, which signals to the liver and suppresses CYP7A1, a rate-limiting enzyme in the classical bile-acid synthesis pathway.</span></div><div><b>Faecal loss</b><span>Unreclaimed bile acids leave in stool; hepatic synthesis replaces the lost pool.</span></div></div></article>
+          <article class="reproductive-info-card"><span class="molecular-kicker">MICROBIAL METABOLISM</span><h3>SCFAs and bile-acid transformation</h3><p>Microbial chemistry changes both nutrient availability and host signalling.</p><div class="development-timeline"><div><b>Acetate</b><span>A major fermentation product used by peripheral tissues and involved in metabolic signalling.</span></div><div><b>Propionate</b><span>Can be taken up by the liver and contribute carbon to gluconeogenic pathways.</span></div><div><b>Butyrate</b><span>A major oxidative fuel for colonocytes and a regulator of epithelial and immune functions.</span></div><div><b>Secondary bile acids</b><span>Microbial enzymes deconjugate and transform primary bile acids; products can signal through host receptors, but effects depend on molecular species and context.</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
     <section class="reproductive-section" id="reproductive-lab">
       <div class="section-wrap">
         <div class="reproductive-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 009</div><h2>From hormones to <span class="gradient-text">new life.</span></h2><p>Explore reproductive endocrinology, ovarian-cycle timing, spermatogenesis and early development as connected biological processes.</p></div><div class="reproductive-principle"><b>Reproduction is coordinated biology.</b><span>The hypothalamus, pituitary, gonads and reproductive tissues communicate through hormones, local signals and changing feedback relationships.</span></div></div>
@@ -1290,5 +1335,6 @@
   <script type="module" src="digestive-physiology-lab.js?v=8.4.0"></script>
   <script type="module" src="immune-physiology-lab.js?v=8.5.0"></script>
   <script type="module" src="gastrointestinal-physiology-lab.js?v=8.6.0"></script>
+  <script type="module" src="gut-ecology-lab.js?v=8.7.0"></script>
 </body>
 </html>
