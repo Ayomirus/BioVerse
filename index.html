@@ -703,6 +703,21 @@
             <div class="cell-experiment-result" aria-live="polite"><b id="integrationResult">Postsynaptic integration</b><p id="integrationDetail">Adjust excitatory and inhibitory input to explore summation.</p></div>
             <small class="cell-model-note">EPSPs depolarise; IPSPs oppose depolarisation or can shunt excitatory current. Real neurons integrate graded synaptic conductances across dendrites and the soma; this linear teaching model is not a compartmental simulation.</small>
           </article>
+        <article class="neuroscience-experiment-card memory-lab-card" id="learning-memory-lab">
+          <span class="molecular-kicker">EXPERIMENT 017 · LEARNING &amp; MEMORY</span><h3>From experience to lasting memory</h3>
+          <p>Explore how attention and novelty support encoding, how sleep and interference influence consolidation, and how retrieval cues affect access to stored information.</p>
+          <div class="memory-stage-flow" aria-label="Memory stages: encoding, consolidation, retrieval"><span>01 · ENCODING</span><i>→</i><span>02 · CONSOLIDATION</span><i>→</i><span>03 · RETRIEVAL</span></div>
+          <div class="cell-range-row"><label for="memoryAttention">Attention <output id="memoryAttentionValue">70%</output></label><input id="memoryAttention" type="range" min="0" max="100" value="70"></div>
+          <div class="cell-range-row"><label for="memoryNovelty">Novelty / meaningfulness <output id="memoryNoveltyValue">55%</output></label><input id="memoryNovelty" type="range" min="0" max="100" value="55"></div>
+          <div class="cell-range-row"><label for="memoryPlasticity">Synaptic plasticity support <output id="memoryPlasticityValue">65%</output></label><input id="memoryPlasticity" type="range" min="0" max="100" value="65"></div>
+          <div class="cell-range-row"><label for="memorySleep">Sleep-supported consolidation <output id="memorySleepValue">70%</output></label><input id="memorySleep" type="range" min="0" max="100" value="70"></div>
+          <div class="cell-range-row"><label for="memoryInterference">Interference <output id="memoryInterferenceValue">25%</output></label><input id="memoryInterference" type="range" min="0" max="100" value="25"></div>
+          <div class="cell-range-row"><label for="memoryCues">Retrieval cue match <output id="memoryCuesValue">60%</output></label><input id="memoryCues" type="range" min="0" max="100" value="60"></div>
+          <div class="memory-readouts"><div><span>ENCODING</span><b id="memoryEncoding">—</b><i><em id="memoryEncodingBar"></em></i></div><div><span>CONSOLIDATION</span><b id="memoryConsolidation">—</b><i><em id="memoryConsolidationBar"></em></i></div><div><span>RETRIEVAL</span><b id="memoryRetrieval">—</b><i><em id="memoryRetrievalBar"></em></i></div></div>
+          <div class="cell-experiment-result" aria-live="polite"><b id="memoryState">Memory formation conditions</b><p id="memoryDetail">Adjust the conditions to explore the three broad stages of memory.</p></div>
+          <button class="lab-tool-button" id="memoryReset" type="button">Reset experiment</button>
+          <small class="cell-model-note">A conceptual teaching model, not a cognitive or clinical predictor. Memory types use partly different networks and mechanisms; sleep architecture, timing, emotion and prior knowledge are not represented by these simple indices.</small>
+        </article>
         </div>
       </div>
     </section>
@@ -1512,6 +1527,7 @@
   <script type="module" src="evolution-lab.js?v=4.1.0"></script>
   <script type="module" src="evolution-advanced-lab.js?v=4.4.0"></script>
   <script type="module" src="neuroscience-lab.js?v=5.8.0"></script>
+  <script type="module" src="learning-memory-lab.js?v=5.9.0"></script>
   <script type="module" src="physiology-lab.js?v=6.2.0"></script>
   <script type="module" src="cosmos-explorer.js?v=7.1.0"></script>
   <script type="module" src="learning-pathways.js?v=8.0.0"></script>
