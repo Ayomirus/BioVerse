@@ -309,6 +309,36 @@
       </div>
     </section>
 
+    <section class="cell-energy-section membrane-section" id="membrane-electrochemistry-lab" aria-labelledby="membraneLabTitle">
+      <div class="section-wrap">
+        <div class="cell-energy-heading"><div><div class="eyebrow">CELL LAB 2.6 / EXPERIMENT 004</div><h2 id="membraneLabTitle">The electrical life of a <span class="gradient-text">cell membrane.</span></h2><p>Investigate how potassium, sodium and chloride concentration gradients combine with selective membrane permeability to shape membrane voltage.</p></div><div class="cell-energy-principle"><b>Gradients store electrochemical potential.</b><span>Ion channels provide selective pathways; the Na⁺/K⁺ ATPase uses ATP to maintain sodium and potassium gradients over time.</span></div></div>
+        <div class="cell-energy-card">
+          <h3 class="membrane-subheading">Ion concentrations · illustrative mM</h3>
+          <div class="cell-energy-controls">
+            <div class="cell-energy-control"><label for="memKOut">K⁺ outside <output id="memKOutValue">5 mM</output></label><input id="memKOut" type="range" min="1" max="80" value="5"></div>
+            <div class="cell-energy-control"><label for="memKIn">K⁺ inside <output id="memKInValue">140 mM</output></label><input id="memKIn" type="range" min="20" max="200" value="140"></div>
+            <div class="cell-energy-control"><label for="memNaOut">Na⁺ outside <output id="memNaOutValue">145 mM</output></label><input id="memNaOut" type="range" min="20" max="200" value="145"></div>
+            <div class="cell-energy-control"><label for="memNaIn">Na⁺ inside <output id="memNaInValue">12 mM</output></label><input id="memNaIn" type="range" min="1" max="100" value="12"></div>
+            <div class="cell-energy-control"><label for="memClOut">Cl⁻ outside <output id="memClOutValue">120 mM</output></label><input id="memClOut" type="range" min="1" max="180" value="120"></div>
+            <div class="cell-energy-control"><label for="memClIn">Cl⁻ inside <output id="memClInValue">10 mM</output></label><input id="memClIn" type="range" min="1" max="120" value="10"></div>
+          </div>
+          <h3 class="membrane-subheading">Relative membrane permeability</h3>
+          <div class="cell-energy-controls">
+            <div class="cell-energy-control"><label for="memPK">K⁺ permeability <output id="memPKValue">100%</output></label><input id="memPK" type="range" min="0" max="100" value="100"></div>
+            <div class="cell-energy-control"><label for="memPNa">Na⁺ permeability <output id="memPNaValue">4%</output></label><input id="memPNa" type="range" min="0" max="100" value="4"></div>
+            <div class="cell-energy-control"><label for="memPCl">Cl⁻ permeability <output id="memPClValue">45%</output></label><input id="memPCl" type="range" min="0" max="100" value="45"></div>
+            <div class="cell-energy-control"><label for="memPump">Na⁺/K⁺ pump activity <output id="memPumpValue">80%</output></label><input id="memPump" type="range" min="0" max="100" value="80"><small>Long-term gradient maintenance, not a direct voltage control in this calculation.</small></div>
+          </div>
+          <div class="membrane-voltage-panel"><span>GHK ESTIMATED MEMBRANE POTENTIAL</span><b id="memVoltage">—</b><i><em id="memVoltageBar"></em></i><small id="memDominant">Calculating dominant permeability…</small></div>
+          <div class="cell-energy-results membrane-ion-results"><div><span>K⁺ DRIVING FORCE</span><b id="memKDrive">—</b><small>Voltage relative to K⁺ equilibrium</small></div><div><span>Na⁺ DRIVING FORCE</span><b id="memNaDrive">—</b><small>Voltage relative to Na⁺ equilibrium</small></div><div><span>Cl⁻ DRIVING FORCE</span><b id="memClDrive">—</b><small>Voltage relative to Cl⁻ equilibrium</small></div><div><span>PUMP ROLE</span><b>ATP → gradients</b><small>3 Na⁺ out / 2 K⁺ in per cycle</small></div></div>
+          <div class="cell-experiment-result"><b>What maintains the gradients?</b><p id="memPumpDetail"></p></div>
+          <button class="lab-tool-button" id="membraneReset" type="button">Reset membrane conditions</button>
+          <p class="cell-energy-caveat" id="membraneExplanation"></p>
+          <p class="cell-energy-caveat">The GHK equation is a simplified steady-state approximation at 37 °C. It is not a complete neuron or excitable-cell model: channel gating, action potentials, dynamic ion accumulation, electrogenic pump current and additional ions are omitted.</p>
+        </div>
+        <p class="cell-energy-crosslink">Membrane voltage links cell biology to <a href="#neuroscience-lab">neuronal action potentials and synapses</a>, and to <a href="#physiology-lab">muscle and organ function</a>.</p>
+      </div>
+    </section>
     <section class="genetics-section" id="genetics-lab">
       <div class="section-wrap genetics-layout">
         <div class="genetics-intro">
@@ -1564,5 +1594,6 @@
   <script type="module" src="gene-regulation-lab.js?v=3.3.0"></script>
   <script type="module" src="stellar-evolution-lab.js?v=7.2.0"></script>
   <script type="module" src="cell-energy-lab.js?v=2.5.0"></script>
+  <script type="module" src="membrane-electrochemistry-lab.js?v=2.6.0"></script>
 </body>
 </html>
