@@ -46,6 +46,8 @@ jobs:
           node --check physiology-acidbase-lab.js
           node --check physiology-cardiorespiratory-engine.js
           node --check physiology-cardiorespiratory-lab.js
+          node --check physiology-endocrine-engine.js
+          node --check physiology-endocrine-lab.js
           node --check cosmos-explorer.js
           node --check learning-pathways.js
           node --check plant-cell.js
