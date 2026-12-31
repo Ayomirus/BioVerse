@@ -97,6 +97,11 @@ if (!fs.existsSync(path.join(root, "physiology-endocrine-network-lab.js"))) erro
 if (!fs.existsSync(path.join(root, "tests/physiology-endocrine-network.test.mjs"))) errors.push("Missing endocrine network tests.");
 if (!idSet.has("enTRH") || !idSet.has("enThyroid") || !idSet.has("enStress") || !idSet.has("enAdrenal") || !idSet.has("enCalcium") || !idSet.has("enPTH") || !idSet.has("enCortisol") || !idSet.has("enThyroidOutput")) errors.push("Missing endocrine feedback network controls or outputs.");
 if (!idSet.has("reproductive-lab") || !idSet.has("reproGnRH") || !idSet.has("cycleDay") || !idSet.has("cycleLH") || !idSet.has("cycleP4")) errors.push("Missing reproductive physiology experiment controls or outputs.");
+if (!idSet.has("pregnancy-lab") || !idSet.has("gestationWeek") || !idSet.has("gestationHcg") || !idSet.has("gestationCO")) errors.push("Missing gestational physiology controls or outputs.");
+if (!html.includes("gestational-physiology-lab.js?v=8.3.0")) errors.push("Gestational physiology renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "gestational-physiology-engine.js"))) errors.push("Missing gestational physiology engine.");
+if (!fs.existsSync(path.join(root, "gestational-physiology-lab.js"))) errors.push("Missing gestational physiology renderer.");
+if (!fs.existsSync(path.join(root, "tests/gestational-physiology.test.mjs"))) errors.push("Missing gestational physiology tests.");
 if (!fs.existsSync(path.join(root, "reproductive-physiology-engine.js"))) errors.push("Missing reproductive physiology engine.");
 if (!fs.existsSync(path.join(root, "reproductive-physiology-lab.js"))) errors.push("Missing reproductive physiology renderer.");
 if (!fs.existsSync(path.join(root, "tests/reproductive-physiology.test.mjs"))) errors.push("Missing reproductive physiology tests.");
