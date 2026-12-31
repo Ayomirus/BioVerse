@@ -74,6 +74,8 @@ jobs:
           node --check stellar-evolution-lab.js
           node --check gene-regulation-engine.js
           node --check gene-regulation-lab.js
+          node --check cell-energy-engine.js
+          node --check cell-energy-lab.js
           node --check cosmos-explorer.js
           node --check learning-pathways.js
           node --check plant-cell.js
