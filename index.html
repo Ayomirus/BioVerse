@@ -594,6 +594,17 @@
             <div class="cell-experiment-result" aria-live="polite"><b id="synapseResult">Ready to investigate</b><p id="synapseDetail">Trigger a presynaptic event to follow calcium entry, vesicle release and postsynaptic receptor activation.</p></div>
             <small class="cell-model-note">Simplified chemical synapse model. It does not represent a specific neurotransmitter, receptor subtype, reuptake pathway or real release probability.</small>
           </article>
+        <article class="neuroscience-experiment-card action-potential-dynamic" id="action-potential-dynamics">
+          <span class="molecular-kicker">EXPERIMENT 002 · DYNAMIC MEMBRANE ELECTROPHYSIOLOGY</span>
+          <h3>Generate a neural impulse</h3><p>Change the injected current and pulse duration. Watch voltage-dependent sodium and potassium gates shape the membrane response over time.</p>
+          <div class="action-potential-dynamic-chart"><svg viewBox="0 0 620 190" role="img" aria-label="Simulated membrane voltage trace over 35 milliseconds"><g id="apVoltagePlot"></g></svg></div>
+          <div class="cell-range-row"><label for="apStimulus">Stimulus current <output id="apStimulusValue">12 µA/cm²</output></label><input id="apStimulus" type="range" min="0" max="30" step="0.5" value="12"></div>
+          <div class="cell-range-row"><label for="apDuration">Pulse duration <output id="apDurationValue">1.2 ms</output></label><input id="apDuration" type="range" min=".25" max="4" step=".05" value="1.2"></div>
+          <div class="action-potential-readout"><div><span>PEAK MEMBRANE VOLTAGE</span><b id="apPeak">—</b></div><h4 id="apState">Ready</h4><p id="apPhase">Adjust the stimulus to run the model.</p><small id="apChannels">Na⁺ activation · Na⁺ inactivation · K⁺ activation</small></div>
+          <div class="cell-experiment-result" aria-live="polite"><b>What happened?</b><p id="apInsight">A short current pulse begins at 5 ms in this simulation.</p></div>
+          <div class="neuroscience-actions"><button class="lab-tool-button" id="apReset" type="button">Reset experiment</button></div>
+          <small class="cell-model-note">Hodgkin–Huxley-inspired single-compartment teaching simulation using classical squid giant-axon conductances. It is not a human-neuron prediction or a spatial axon-propagation model.</small>
+        </article>
         <div class="neuroscience-advanced-grid">
           <article class="neuroscience-experiment-card">
             <span class="molecular-kicker">EXPERIMENT 003 · TRANSMITTER IDENTITY</span><h3>Different chemical messengers</h3>
@@ -1595,5 +1606,6 @@
   <script type="module" src="stellar-evolution-lab.js?v=7.2.0"></script>
   <script type="module" src="cell-energy-lab.js?v=2.5.0"></script>
   <script type="module" src="membrane-electrochemistry-lab.js?v=2.6.0"></script>
+  <script type="module" src="action-potential-lab.js?v=6.0.0"></script>
 </body>
 </html>
