@@ -66,6 +66,8 @@ jobs:
           node --check integrated-homeostasis-lab.js
           node --check cardiovascular-regulation-engine.js
           node --check cardiovascular-regulation-lab.js
+          node --check respiratory-gas-exchange-engine.js
+          node --check respiratory-gas-exchange-lab.js
           node --check cosmos-explorer.js
           node --check learning-pathways.js
           node --check plant-cell.js
