@@ -595,3 +595,9 @@
 .gestation-bar-row{display:grid;grid-template-columns:90px minmax(40px,1fr) 48px;gap:8px;align-items:center;margin:12px 0}.gestation-bar-row label{color:#9bb2c0;font-size:10px}.gestation-bar{height:8px;border-radius:10px;overflow:hidden;background:rgba(127,157,174,.15)}.gestation-bar span{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#65b6ad,#9a9be2);transition:width .25s ease}.gestation-bar-row b{text-align:right;color:#d2e7e7;font:11px var(--display)}
 @media(max-width:760px){.gestation-summary{grid-template-columns:1fr}.gestation-detail-grid{grid-template-columns:1fr}.gestation-detail-card:nth-child(3){grid-column:auto}.gestation-trimesters span{font-size:7px;letter-spacing:0}.gestation-bar-row{grid-template-columns:78px minmax(35px,1fr) 44px;gap:6px}}
 @media(max-width:390px){.gestation-bar-row{grid-template-columns:70px minmax(30px,1fr) 42px}.gestation-detail-card{padding:12px}}
+
+/* BioVerse 8.4 — gastrointestinal and hepatic physiology */
+.digestive-section{padding:clamp(58px,8vw,100px) 0;background:linear-gradient(180deg,rgba(9,23,37,.5),rgba(5,13,24,.78));border-top:1px solid rgba(111,177,190,.16)}
+.digestive-section .physiology-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.digestive-section .phys-output-group{min-width:0}
+@media(max-width:760px){.digestive-section .physiology-controls{grid-template-columns:1fr}.digestive-section .repro-axis-flow{flex-wrap:wrap;gap:7px}.digestive-section .repro-axis-flow>span{flex:1 1 40%;min-width:110px}.digestive-section .repro-axis-flow>i{display:none}}
