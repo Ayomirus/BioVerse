@@ -30,6 +30,7 @@
       <a class="nav-link" href="#immune-physiology-lab">Immune physiology</a>
       <a class="nav-link" href="#gi-advanced-lab">Advanced GI</a>
       <a class="nav-link" href="#gut-ecology-lab">Gut microbiome</a>
+      <a class="nav-link" href="#integrated-homeostasis-lab">Whole-body homeostasis</a>
       <a class="nav-link" href="#reproductive-lab">Reproductive biology</a>
       <a class="nav-link" href="#pregnancy-lab">Pregnancy & development</a>
       <a class="nav-link" href="#microbiology-lab">Microbiology</a>
@@ -957,6 +958,39 @@
 
 
 
+    <section class="integrated-homeostasis-section" id="integrated-homeostasis-lab">
+      <div class="section-wrap">
+        <div class="reproductive-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 015</div><h2>Whole-body <span class="gradient-text">homeostasis.</span></h2><p>Connect cardiovascular delivery, ventilation, renal regulation, fluid balance, metabolism and thermoregulation in one integrated experiment.</p></div><div class="reproductive-principle"><b>Homeostasis is coordinated, not isolated.</b><span>Changes in activity, hydration or nutrient availability recruit multiple organs and feedback systems at the same time.</span></div></div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 001 / INTEGRATED ORGAN SYSTEMS</span><h3>Challenge the homeostatic network</h3><p>Change physiological demands and regulatory capacity to see how circulation, lungs, kidneys and metabolic tissues interact.</p></div><button class="lab-tool-button" id="ihReset" type="button">Reset homeostasis</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="ihActivity">Activity demand <output id="ihActivityValue">35%</output></label><input id="ihActivity" type="range" min="0" max="150" value="35"><small>Raises cardiac, ventilatory and fuel demand</small></div>
+            <div class="phys-control"><label for="ihHydration">Hydration / available fluid <output id="ihHydrationValue">70%</output></label><input id="ihHydration" type="range" min="0" max="150" value="70"></div>
+            <div class="phys-control"><label for="ihSodium">Sodium load <output id="ihSodiumValue">55%</output></label><input id="ihSodium" type="range" min="0" max="150" value="55"></div>
+            <div class="phys-control"><label for="ihGlucose">Meal glucose availability <output id="ihGlucoseValue">60%</output></label><input id="ihGlucose" type="range" min="0" max="150" value="60"></div>
+            <div class="phys-control"><label for="ihInsulin">Insulin signal <output id="ihInsulinValue">65%</output></label><input id="ihInsulin" type="range" min="0" max="150" value="65"></div>
+            <div class="phys-control"><label for="ihCardiac">Cardiac reserve <output id="ihCardiacValue">75%</output></label><input id="ihCardiac" type="range" min="0" max="150" value="75"></div>
+            <div class="phys-control"><label for="ihVentilation">Ventilatory response <output id="ihVentilationValue">60%</output></label><input id="ihVentilation" type="range" min="0" max="150" value="60"></div>
+            <div class="phys-control"><label for="ihRenal">Renal regulatory response <output id="ihRenalValue">70%</output></label><input id="ihRenal" type="range" min="0" max="150" value="70"></div>
+            <div class="phys-control"><label for="ihTemperature">Thermal demand <output id="ihTemperatureValue">25%</output></label><input id="ihTemperature" type="range" min="0" max="150" value="25"></div>
+          </div>
+          <div class="repro-axis-flow"><span>HEART &amp; VESSELS<br><b>Perfusion</b></span><i>↔</i><span>LUNGS<br><b>O₂ · CO₂</b></span><i>↔</i><span>KIDNEYS<br><b>Water · filtration</b></span><i>↔</i><span>LIVER &amp; TISSUES<br><b>Fuel turnover</b></span></div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>CIRCULATION &amp; DELIVERY</span><div class="phys-output"><small>Relative plasma-volume index</small><b id="ihVolumeOut">—</b></div><div class="phys-output"><small>Venous-return index</small><b id="ihReturnOut">—</b></div><div class="phys-output"><small>Cardiac-output index</small><b id="ihCOOut">—</b></div><div class="phys-output"><small>Oxygen-delivery index</small><b id="ihO2Out">—</b></div></div>
+            <div class="phys-output-group"><span>RENAL &amp; FLUID CONTROL</span><div class="phys-output"><small>Renal-perfusion index</small><b id="ihPerfusionOut">—</b></div><div class="phys-output"><small>Filtration index</small><b id="ihGFRout">—</b></div><div class="phys-output"><small>ADH signal</small><b id="ihADHout">—</b></div><div class="phys-output"><small>RAAS signal</small><b id="ihRAASout">—</b></div></div>
+            <div class="phys-output-group"><span>METABOLISM &amp; FUEL</span><div class="phys-output"><small>Glucose appearance</small><b id="ihAppearanceOut">—</b></div><div class="phys-output"><small>Glucose utilisation</small><b id="ihUseOut">—</b></div><div class="phys-output"><small>Hepatic fuel support</small><b id="ihHepaticOut">—</b></div><div class="phys-output"><small>Renal gluconeogenesis</small><b id="ihRenalGlucoseOut">—</b></div></div>
+            <div class="phys-output-group"><span>RESPIRATION &amp; THERMAL</span><div class="phys-output"><small>CO₂ production load</small><b id="ihCO2LoadOut">—</b></div><div class="phys-output"><small>CO₂ clearance</small><b id="ihCO2ClearOut">—</b></div><div class="phys-output"><small>Acid–base balance index</small><b id="ihPHOut">—</b></div><div class="phys-output"><small>Thermal load / dissipation</small><b id="ihHeatOut">—</b> / <b id="ihDissipationOut">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>Integrated network state</b><p id="ihState">Adjust the inputs to explore whole-body feedback.</p><p id="ihInsight">Modelled system interpretation appears here.</p></div>
+          <small class="cell-model-note">This is a deterministic, relative teaching model, not a physiologically calibrated simulation or medical assessment. It does not calculate real blood pressure, oxygen content, GFR, serum electrolytes, blood glucose, blood gases, body temperature or clinical risk. The simplified relationships are illustrative and omit many neural, vascular, hormonal, tissue and time-dependent feedback mechanisms.</small>
+        </div>
+        <div class="reproductive-grid">
+          <article class="reproductive-info-card"><span class="molecular-kicker">INTEGRATION / CIRCULATION &amp; KIDNEY</span><h3>Perfusion links organs together</h3><p>The cardiovascular system transports oxygen, nutrients, hormones and metabolic products. The kidneys regulate extracellular fluid, electrolytes and acid–base balance while depending on adequate renal perfusion.</p><div class="placenta-facts"><div><b>Venous return and cardiac output</b><span>Venous return influences ventricular filling; stroke volume and heart rate determine cardiac output. Exercise recruits changes in autonomic tone, venous return and vascular distribution.</span></div><div><b>Renal autoregulation</b><span>Myogenic responses and tubuloglomerular feedback help stabilise renal blood flow and filtration across a range of perfusion pressures.</span></div><div><b>ADH and RAAS</b><span>Osmotic and volume signals regulate vasopressin release and renin–angiotensin–aldosterone activity, coordinating water conservation, sodium handling and vascular tone.</span></div></div></article>
+          <article class="reproductive-info-card"><span class="molecular-kicker">INTEGRATION / LUNGS &amp; METABOLISM</span><h3>Gas exchange and fuel demand</h3><p>Ventilation removes carbon dioxide while circulation transports oxygen to tissues. Fuel availability and hormonal state influence substrate use and metabolic CO₂ production.</p><div class="development-timeline"><div><b>Oxygen delivery</b><span>Systemic oxygen delivery depends on cardiac output and arterial oxygen content; this model uses a relative ventilation-linked proxy, not actual oxygen content.</span></div><div><b>CO₂ and pH</b><span>CO₂ hydration contributes to the bicarbonate buffer system. Ventilation changes PaCO₂, while kidneys regulate bicarbonate and net acid excretion over longer time scales.</span></div><div><b>Liver and kidney fuel support</b><span>The liver is central to glycogen storage and glucose production; renal gluconeogenesis contributes during prolonged fasting and selected physiological states.</span></div><div><b>Thermoregulation</b><span>Heat production, skin blood flow, sweating and evaporation interact with hydration and environmental demand. The model compresses these into illustrative indices.</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
     <section class="immune-physiology-section" id="immune-physiology-lab">
       <div class="section-wrap">
         <div class="reproductive-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 012</div><h2>Immune defence &amp; <span class="gradient-text">inflammatory response.</span></h2><p>Explore how barriers, innate immune cells, antigen presentation, lymphocytes and immune memory coordinate to detect and control infection.</p></div><div class="reproductive-principle"><b>Recognition shapes the response.</b><span>Innate immunity responds rapidly to conserved danger signals. Adaptive immunity uses antigen-specific B- and T-cell receptors, clonal expansion and memory to improve later responses.</span></div></div>
@@ -1336,5 +1370,6 @@
   <script type="module" src="immune-physiology-lab.js?v=8.5.0"></script>
   <script type="module" src="gastrointestinal-physiology-lab.js?v=8.6.0"></script>
   <script type="module" src="gut-ecology-lab.js?v=8.7.0"></script>
+  <script type="module" src="integrated-homeostasis-lab.js?v=8.8.0"></script>
 </body>
 </html>
