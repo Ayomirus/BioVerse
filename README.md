@@ -532,3 +532,10 @@ The Cardiovascular Regulation Lab connects rapid neural feedback with cardiac an
 - **Mechanistic explainers:** carotid sinus and aortic arch afferents (CN IX/X), nucleus tractus solitarius, β₁ and α₁ adrenergic effects, NO–cGMP signalling, endothelin, metabolic vasodilation and the revised Starling principle.
 
 This is a deterministic relative teaching abstraction, not a calibrated haemodynamic or clinical model. The capillary exchange explanation emphasises the endothelial glycocalyx and lymphatic return; it does not assume universal sustained reabsorption at the venous end of capillaries.
+
+
+## BioVerse 9.0 — Respiratory mechanics and gas exchange
+
+The Respiratory Gas Exchange Lab links alveolar ventilation, dead space, CO₂ production, pulmonary perfusion, V/Q matching, diffusion limitation, shunt and haemoglobin-dependent oxygen transport. Interactive outputs include alveolar ventilation and CO₂ indices, alveolar oxygen, V/Q ratio and matching, exchange efficiency, oxygen saturation/content and delivery indices. Explanations cover lung compliance, elastic recoil, surfactant, airway resistance, hypoxic pulmonary vasoconstriction, gas transport and brainstem/chemoreceptor control.
+
+The calculation is an illustrative deterministic teaching abstraction, not a clinical blood-gas or lung mechanics simulator. It does not produce patient-specific PaO₂, PaCO₂, treatment targets or diagnoses.
