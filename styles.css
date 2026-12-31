@@ -545,3 +545,29 @@
 .endocrine-simulation .physiology-sim-heading{align-items:flex-start}.endocrine-controls{margin-top:18px}.endocrine-output-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.endocrine-output-grid .phys-output-group{min-width:0;padding:13px;border:1px solid rgba(110,172,213,.14);border-radius:5px;background:rgba(5,13,24,.5)}.endocrine-output-grid .phys-output-group>span{display:block;margin-bottom:8px;color:#8da8bd;font:9px var(--display);letter-spacing:.8px}.endocrine-output-grid .phys-output{min-width:0;padding:8px 0;border-bottom:1px solid rgba(110,172,213,.1)}.endocrine-output-grid .phys-output:last-child{border:0}.endocrine-output-grid .phys-output b{overflow-wrap:anywhere;color:#d6eee8;font-size:13px}.endocrine-balance{margin-top:16px}.endocrine-balance-label{display:flex;justify-content:space-between;gap:10px;color:#8da8bd;font:9px var(--display);letter-spacing:.8px}.endocrine-balance-label b{color:#cce7e3;font-size:10px;text-align:right}.endocrine-balance-track{height:9px;margin:9px 0 13px;overflow:hidden;border-radius:8px;background:rgba(110,172,213,.13)}.endocrine-balance-track i{display:block;width:0;height:100%;border-radius:8px;background:linear-gradient(90deg,#63d7c3,#a5c7ff);transform-origin:center;transition:width .18s}.endocrine-balance .acidbase-insight{margin-top:12px}
 @media(max-width:700px){.endocrine-output-grid{grid-template-columns:1fr 1fr}.endocrine-output-grid .phys-output-group:last-child{grid-column:1/-1}.endocrine-simulation .physiology-sim-heading{flex-direction:column;gap:12px}}
 @media(max-width:390px){.endocrine-output-grid{grid-template-columns:1fr}.endocrine-output-grid .phys-output-group:last-child{grid-column:auto}.endocrine-balance-label{align-items:flex-start;flex-direction:column}}
+
+/* BioVerse 8.1 — connected endocrine axes */
+.endocrine-network{margin-top:24px;padding:clamp(14px,2.5vw,24px);border:1px solid rgba(151,116,238,.24);border-radius:7px;background:linear-gradient(145deg,rgba(19,18,43,.76),rgba(7,15,27,.94))}
+.endocrine-axis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.endocrine-axis-card{min-width:0;padding:14px;border:1px solid rgba(120,160,210,.18);border-radius:6px;background:rgba(5,13,24,.55)}
+.endocrine-axis-title{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}.endocrine-axis-title span{color:#7d9bb7;font:9px var(--display);letter-spacing:1px}.endocrine-axis-title b{color:#d6e9f7;font-size:12px}
+.axis-flow{display:flex;align-items:center;justify-content:space-between;gap:5px}.axis-flow>span{flex:1;min-width:0;padding:9px 5px;text-align:center;border:1px solid rgba(110,172,213,.2);border-radius:4px;color:#8da8bd;font:8px var(--display);line-height:1.55;letter-spacing:.35px}.axis-flow>span b{color:#c6e9ed;font-size:10px}.axis-flow>i{color:#8b9ee8;font-style:normal;font-size:15px}.axis-flow small{display:block;font-size:8px}
+.thyroid-axis{border-top:2px solid #7f9eea}.hpa-axis{border-top:2px solid #d59a76}.calcium-axis{border-top:2px solid #69c9b5}
+.endocrine-axis-card p{margin:12px 0 0;color:#93a9bd;font-size:11px;line-height:1.6}
+.endocrine-network-controls{margin-top:20px}
+.endocrine-network-outputs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.endocrine-network-outputs .phys-output-group{padding:14px}
+.endocrine-network-outputs .phys-output{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.endocrine-network-outputs .phys-output small{max-width:70%}
+.endocrine-network-outputs .phys-output b{white-space:nowrap}
+.endocrine-network-outputs .phys-output-group>p{margin:12px 0 0;color:#9db2c5;font-size:11px;line-height:1.6}
+.endocrine-feedback-track{margin:12px 0 6px}
+.endocrine-feedback-track>span{display:block;margin-bottom:6px;color:#89a1b8;font:9px var(--display);letter-spacing:.7px}
+.endocrine-feedback-track>i{display:block;height:7px;overflow:hidden;border-radius:6px;background:rgba(110,172,213,.14)}
+.endocrine-feedback-track>i>b{display:block;width:0;height:100%;border-radius:6px;background:linear-gradient(90deg,#8c82e9,#65d7c8);transition:width .2s}
+.endocrine-lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.endocrine-lesson-grid article{padding:13px;border:1px solid rgba(110,172,213,.13);border-radius:5px;background:rgba(5,13,24,.35)}
+.endocrine-lesson-grid article b{color:#c9e3ef;font-size:12px}
+.endocrine-lesson-grid article p{margin:7px 0 0;color:#91a8bd;font-size:11px;line-height:1.65}
+@media(max-width:760px){.endocrine-axis-grid,.endocrine-network-outputs,.endocrine-lesson-grid{grid-template-columns:1fr}.axis-flow{max-width:520px}.endocrine-network-outputs .phys-output-group{padding:11px}.endocrine-network .physiology-sim-heading{flex-direction:column;gap:12px}}
+@media(max-width:390px){.axis-flow{gap:3px}.axis-flow>span{padding:7px 3px;font-size:7px}.axis-flow>span b{font-size:9px}.endocrine-network-outputs .phys-output b{font-size:12px}}
