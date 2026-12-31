@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {calculateGestation,getGestationalAgeFromLmpWeeks} from "../gestational-physiology-engine.js";
+test("gestation defaults to second trimester at 20 weeks",()=>{const r=calculateGestation();assert.equal(r.week,20);assert.equal(r.trimester,"Second");});
+test("trimester boundaries follow obstetric gestational weeks",()=>{assert.equal(calculateGestation(13).trimester,"First");assert.equal(calculateGestation(14).trimester,"Second");assert.equal(calculateGestation(28).trimester,"Third");});
+test("week four describes early embryonic development",()=>{const r=calculateGestation(4);assert.match(r.stage,/embryonic/i);assert.ok(r.hcg>0);});
+test("early hCG index peaks around the first trimester",()=>{const peak=calculateGestation(9).hcg;assert.ok(peak>calculateGestation(4).hcg);assert.ok(peak>calculateGestation(20).hcg);});
+test("placental progesterone index increases across early gestation",()=>{assert.ok(calculateGestation(20).progesterone>calculateGestation(8).progesterone);});
+test("hPL and estrogen indices rise across gestation",()=>{const early=calculateGestation(8),late=calculateGestation(36);assert.ok(late.hpl>early.hpl);assert.ok(late.estrogen>early.estrogen);});
+test("maternal adaptation indices rise with gestational progression",()=>{const early=calculateGestation(8),late=calculateGestation(34);for(const k of ["bloodVolume","cardiacOutput","heartRate","gfr"])assert.ok(late[k]>early[k]);});
+test("all hormone indices remain finite and bounded",()=>{for(let w=4;w<=40;w++){const r=calculateGestation(w);for(const k of ["hcg","progesterone","hpl","estrogen"])assert.ok(Number.isFinite(r[k])&&r[k]>=0&&r[k]<=100);}});
+test("gestation inputs clamp to the supported timeline",()=>{assert.equal(calculateGestation(-4).week,4);assert.equal(calculateGestation(100).week,40);});
+test("term description is used at 39 weeks",()=>{const r=calculateGestation(39);assert.equal(r.stage,"Term pregnancy");assert.match(r.milestone,/Full term/);});
+test("LMP gestational age separates completed weeks and days",()=>{const r=getGestationalAgeFromLmpWeeks(143);assert.equal(r.completedWeeks,20);assert.equal(r.remainingDays,3);assert.equal(r.approxDaysSinceFertilisation,129);});
+test("LMP age input is bounded",()=>{assert.equal(getGestationalAgeFromLmpWeeks(-1).completedWeeks,0);assert.equal(getGestationalAgeFromLmpWeeks(999).completedWeeks,40);});
