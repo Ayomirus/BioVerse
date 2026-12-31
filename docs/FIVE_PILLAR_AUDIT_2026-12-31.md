@@ -69,3 +69,12 @@ Added a learning-and-memory experiment to the Neuroscience pillar. It separates 
 ## Balanced development update — Cell Lab 2.6
 
 Added a membrane electrochemistry experiment based on a simplified Goldman–Hodgkin–Katz voltage approximation. Learners can vary K⁺, Na⁺ and Cl⁻ gradients and relative membrane permeabilities, while a separate Na⁺/K⁺ ATPase control illustrates the pump's long-term role in maintaining gradients. The experiment reports membrane potential and ion-specific driving-force indices and links directly to Neuroscience and Physiology. It is explicitly labelled as a steady-state teaching approximation rather than a complete excitable-cell or clinical model.
+
+
+## Balanced development update — Neuroscience 6.0
+
+Added a dynamic, single-compartment action-potential experiment. It numerically integrates voltage-dependent sodium activation/inactivation and potassium activation, with adjustable injected current and pulse duration, a membrane-voltage trace, peak voltage and channel-gate readouts. The equations are Hodgkin–Huxley-inspired and use classical squid giant-axon conductance parameters; they are not a human-neuron parameterisation and do not model spatial propagation along an axon. Automated tests cover subthreshold and suprathreshold responses, finite traces and bounded inputs.
+
+## Balanced development update — Genetics 3.4
+
+Added a coding-variant consequence interpreter for substitutions, insertions and deletions. It compares codons and translated peptides, identifies synonymous, missense, nonsense, stop-loss, in-frame and frameshift outcomes, and reports reading-frame and peptide-length changes. Multi-base insertion/deletion lengths are supported. This is a coding-sequence teaching annotation only; it does not establish pathogenicity or clinical significance and does not replace transcript-aware expert variant interpretation. Dedicated tests and structural validation are included.
