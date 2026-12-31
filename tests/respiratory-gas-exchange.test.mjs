@@ -1,0 +1,10 @@
+import test from "node:test";import assert from "node:assert/strict";import {calculateRespiratoryGasExchange as calc} from "../respiratory-gas-exchange-engine.js";
+test("baseline model returns finite bounded outputs",()=>{const x=calc();assert.ok(Object.isFrozen(x));for(const v of Object.values(x))if(typeof v==="number")assert.ok(Number.isFinite(v)&&v>=0);});
+test("increased dead space reduces alveolar ventilation",()=>{assert.ok(calc({deadSpaceFraction:65}).alveolarVentilation<calc({deadSpaceFraction:10}).alveolarVentilation);});
+test("increased minute ventilation improves CO2 clearance",()=>{assert.ok(calc({minuteVentilation:16}).co2Clearance>calc({minuteVentilation:4}).co2Clearance);});
+test("greater CO2 production increases model CO2 index",()=>{assert.ok(calc({co2Production:180}).co2Index>calc({co2Production:60}).co2Index);});
+test("VQ mismatch reduces matching score",()=>{assert.ok(calc({perfusion:160,minuteVentilation:3}).matching<calc({perfusion:100,minuteVentilation:8}).matching);});
+test("larger shunt reduces exchange efficiency",()=>{assert.ok(calc({shuntFraction:35}).exchangeEfficiency<calc({shuntFraction:0}).exchangeEfficiency);});
+test("reduced diffusion capacity reduces exchange efficiency",()=>{assert.ok(calc({diffusionCapacity:20}).exchangeEfficiency<calc({diffusionCapacity:140}).exchangeEfficiency);});
+test("haemoglobin changes oxygen content independently of saturation",()=>{assert.ok(calc({haemoglobin:18}).oxygenContent>calc({haemoglobin:8}).oxygenContent);});
+test("extreme and invalid inputs remain finite",()=>{for(const v of Object.values(calc({fio2:NaN,minuteVentilation:1e8,deadSpaceFraction:-1e9,haemoglobin:Infinity})))if(typeof v==="number")assert.ok(Number.isFinite(v));});
