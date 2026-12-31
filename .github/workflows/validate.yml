@@ -52,6 +52,8 @@ jobs:
           node --check physiology-endocrine-network-lab.js
           node --check reproductive-physiology-engine.js
           node --check reproductive-physiology-lab.js
+          node --check gestational-physiology-engine.js
+          node --check gestational-physiology-lab.js
           node --check cosmos-explorer.js
           node --check learning-pathways.js
           node --check plant-cell.js
