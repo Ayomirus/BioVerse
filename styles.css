@@ -656,3 +656,26 @@
 .pm-curve-wrap small{display:block;margin-top:8px;color:#8299ae;font-size:9px;line-height:1.5}
 @media(max-width:760px){.pulmonary-mechanics-section .physiology-controls,.pulmonary-mechanics-section .integrated-output-grid,.pulmonary-mechanics-section .reproductive-grid{grid-template-columns:1fr}}
 @media(max-width:390px){.pulmonary-mechanics-section .phys-output{gap:8px}.pulmonary-mechanics-section .phys-output small{max-width:68%}.pm-pv-curve{height:82px}}
+
+
+/* BioVerse five-pillar hub — shared entry points across the scientific worlds */
+.pillar-hub{padding-top:clamp(46px,6vw,76px);padding-bottom:clamp(42px,5vw,64px);border-top:1px solid rgba(111,177,190,.14)}
+.pillar-hub-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:24px}
+.pillar-hub-heading h2{margin:8px 0 0;font:600 clamp(27px,4vw,42px)/1.12 var(--display);letter-spacing:-1.2px;color:#e4f0f2}
+.pillar-hub-heading>p{max-width:390px;margin:0;color:#91a9b8;font-size:12px;line-height:1.7}
+.pillar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.pillar-card{position:relative;display:flex;min-width:0;min-height:238px;flex-direction:column;padding:17px 15px;border:1px solid rgba(113,174,190,.18);border-radius:7px;background:linear-gradient(155deg,rgba(18,39,57,.82),rgba(7,17,30,.9));text-decoration:none;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.pillar-card:hover,.pillar-card:focus-visible{transform:translateY(-3px);border-color:rgba(111,211,204,.55);background:linear-gradient(155deg,rgba(22,49,68,.92),rgba(7,17,30,.96));outline:none}
+.pillar-number{color:#83a6b6;font:9px var(--display);letter-spacing:.7px;line-height:1.5}
+.pillar-symbol{display:block;margin:13px 0 9px;color:#79d3ca;font:34px/1 var(--display)}
+.pillar-genetics .pillar-symbol{color:#a9a0ed}.pillar-physiology .pillar-symbol{color:#e28f9b}.pillar-cosmos .pillar-symbol{color:#a4b5f2}.pillar-neuro .pillar-symbol{color:#d4a5e8}
+.pillar-card h3{margin:0 0 8px;color:#e0edf0;font:600 16px/1.25 var(--display)}
+.pillar-card p{margin:0;color:#94aab8;font-size:10px;line-height:1.65}
+.pillar-link{margin-top:auto;padding-top:15px;color:#83d4cb;font:10px var(--display);letter-spacing:.3px}
+.pillar-connected{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px;padding:12px 14px;border:1px solid rgba(113,174,190,.12);border-radius:5px;background:rgba(8,18,30,.5)}
+.pillar-connected>span{margin-right:5px;color:#6e91a3;font:9px var(--display);letter-spacing:.7px}
+.pillar-connected a{color:#b6c9d4;font-size:11px;text-decoration:none}.pillar-connected a:hover{text-decoration:underline;color:#83d4cb}
+.pillar-connected i{color:#567184;font-style:normal}.pillar-connected p{flex-basis:100%;margin:0;color:#7f99a9;font-size:10px;line-height:1.5}
+@media(max-width:1050px){.pillar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pillar-card{min-height:215px}}
+@media(max-width:760px){.pillar-hub-heading{display:block}.pillar-hub-heading>p{margin-top:12px}.pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pillar-card{min-height:220px;padding:14px 12px}.pillar-card h3{font-size:15px}.pillar-number{font-size:8px}}
+@media(max-width:390px){.pillar-grid{grid-template-columns:1fr}.pillar-card{min-height:175px}.pillar-symbol{margin:8px 0}.pillar-connected{gap:8px}}
