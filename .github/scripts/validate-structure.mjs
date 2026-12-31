@@ -53,6 +53,7 @@ if (!fs.existsSync(path.join(root, "microbiology-hgt-lab.js"))) errors.push("Mis
 if (!fs.existsSync(path.join(root, "tests/microbiology-hgt.test.mjs"))) errors.push("Missing horizontal gene transfer tests.");
 if (!fs.existsSync(path.join(root, "microbiology-immune-lab.js"))) errors.push("Missing immune response renderer.");
 if (!html.includes("script.js?v=12.2.0")) errors.push("Main JavaScript asset cache version is stale.");
+if (!html.includes("reproductive-physiology-lab.js?v=8.2.0")) errors.push("Reproductive physiology renderer is not loaded.");
 if (!html.includes("styles.css?v=15.3.0")) errors.push("Main stylesheet cache version is stale.");
 const evolutionModule = fs.readFileSync(path.join(root, "evolution-lab.js"), "utf8");
 const physiologyModule = fs.readFileSync(path.join(root, "physiology-lab.js"), "utf8");
@@ -95,7 +96,11 @@ if (!fs.existsSync(path.join(root, "physiology-endocrine-network-engine.js"))) e
 if (!fs.existsSync(path.join(root, "physiology-endocrine-network-lab.js"))) errors.push("Missing endocrine network renderer.");
 if (!fs.existsSync(path.join(root, "tests/physiology-endocrine-network.test.mjs"))) errors.push("Missing endocrine network tests.");
 if (!idSet.has("enTRH") || !idSet.has("enThyroid") || !idSet.has("enStress") || !idSet.has("enAdrenal") || !idSet.has("enCalcium") || !idSet.has("enPTH") || !idSet.has("enCortisol") || !idSet.has("enThyroidOutput")) errors.push("Missing endocrine feedback network controls or outputs.");
-if (!fs.existsSync(path.join(root, "physiology-endocrine-engine.js"))) errors.push("Missing endocrine glucose regulation engine.");
+if (!idSet.has("reproductive-lab") || !idSet.has("reproGnRH") || !idSet.has("cycleDay") || !idSet.has("cycleLH") || !idSet.has("cycleP4")) errors.push("Missing reproductive physiology experiment controls or outputs.");
+if (!fs.existsSync(path.join(root, "reproductive-physiology-engine.js"))) errors.push("Missing reproductive physiology engine.");
+if (!fs.existsSync(path.join(root, "reproductive-physiology-lab.js"))) errors.push("Missing reproductive physiology renderer.");
+if (!fs.existsSync(path.join(root, "tests/reproductive-physiology.test.mjs"))) errors.push("Missing reproductive physiology tests.");
+if (!fs.existsSync(path.join(root, "physiology-endocrine-engine.js")) errors.push("Missing endocrine glucose regulation engine.");
 if (!fs.existsSync(path.join(root, "physiology-endocrine-lab.js"))) errors.push("Missing endocrine physiology renderer.");
 if (!fs.existsSync(path.join(root, "tests/physiology-endocrine.test.mjs"))) errors.push("Missing endocrine physiology tests.");
 if (!idSet.has("endoGlucose") || !idSet.has("endoBeta") || !idSet.has("endoSensitivity") || !idSet.has("endoGlucagon") || !idSet.has("endoExercise") || !idSet.has("endoCarbs") || !idSet.has("endoInsulin") || !idSet.has("endoHepatic") || !idSet.has("endoUptake") || !idSet.has("endoNext")) errors.push("Missing endocrine experiment controls or outputs.");
