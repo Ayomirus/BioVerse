@@ -87,6 +87,9 @@ if (!fs.existsSync(path.join(root, "evolution-advanced-engine.js"))) errors.push
 if (!fs.existsSync(path.join(root, "tests/evolution-advanced.test.mjs"))) errors.push("Missing advanced Evolution tests.");
 if (!html.includes("neuroscience-lab.js?v=5.8.0")) errors.push("Neuroscience renderer cache version is stale.");
 if (!html.includes("learning-memory-lab.js?v=5.9.0")) errors.push("Learning and memory renderer is not loaded.");
+if (!html.includes("membrane-electrochemistry-lab.js?v=2.6.0")) errors.push("Membrane electrochemistry renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "membrane-electrochemistry-engine.js")) || !fs.existsSync(path.join(root, "membrane-electrochemistry-lab.js")) || !fs.existsSync(path.join(root, "tests/membrane-electrochemistry.test.mjs"))) errors.push("Missing membrane electrochemistry module or tests.");
+if (!idSet.has("membrane-electrochemistry-lab") || !idSet.has("memVoltage") || !idSet.has("memPK") || !idSet.has("memPump")) errors.push("Missing membrane electrochemistry experiment controls or outputs.");
 if (!fs.existsSync(path.join(root, "learning-memory-engine.js")) || !fs.existsSync(path.join(root, "learning-memory-lab.js")) || !fs.existsSync(path.join(root, "tests/learning-memory.test.mjs"))) errors.push("Missing learning and memory module or tests.");
 if (!idSet.has("learning-memory-lab") || !idSet.has("memoryAttention") || !idSet.has("memorySleep") || !idSet.has("memoryInterference") || !idSet.has("memoryCues") || !idSet.has("memoryConsolidation")) errors.push("Missing learning and memory experiment controls or outputs.");
 if (!html.includes("physiology-cardiorespiratory-lab.js?v=7.0.0")) errors.push("Cardiorespiratory physiology renderer is not loaded.");
