@@ -631,3 +631,9 @@
 .integrated-homeostasis-section .phys-output b{overflow-wrap:anywhere}
 @media(max-width:760px){.integrated-homeostasis-section .physiology-controls{grid-template-columns:1fr}.integrated-homeostasis-section .repro-axis-flow{flex-wrap:wrap;gap:7px}.integrated-homeostasis-section .repro-axis-flow>span{flex:1 1 40%;min-width:110px}.integrated-homeostasis-section .repro-axis-flow>i{display:none}}
 @media(max-width:390px){.integrated-homeostasis-section .phys-output{gap:8px}.integrated-homeostasis-section .phys-output small{max-width:68%}}
+
+/* BioVerse 8.9 — cardiovascular regulation and microcirculation */
+.cardiovascular-regulation-section{padding:clamp(58px,8vw,100px) 0;background:linear-gradient(180deg,rgba(16,25,43,.72),rgba(5,13,24,.94));border-top:1px solid rgba(111,177,190,.16)}
+.cardiovascular-regulation-section .physiology-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.cardiovascular-regulation-section .integrated-output-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}.cardiovascular-regulation-section .phys-output-group{min-width:0}.cardiovascular-regulation-section .phys-output b{overflow-wrap:anywhere}
+@media(max-width:760px){.cardiovascular-regulation-section .physiology-controls,.cardiovascular-regulation-section .integrated-output-grid{grid-template-columns:1fr}.cardiovascular-regulation-section .reproductive-grid{grid-template-columns:1fr}}
+@media(max-width:390px){.cardiovascular-regulation-section .phys-output{gap:8px}.cardiovascular-regulation-section .phys-output small{max-width:68%}}
