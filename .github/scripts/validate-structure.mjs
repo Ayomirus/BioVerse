@@ -176,7 +176,7 @@ if (!fs.existsSync(path.join(root, "physiology-renal-lab.js"))) errors.push("Mis
 if (!fs.existsSync(path.join(root, "tests/physiology-renal.test.mjs"))) errors.push("Missing renal physiology tests.");
 if (!html.includes("variant-interpretation-lab.js?v=3.4.0")) errors.push("Variant interpretation renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "variant-interpretation-engine.js")) || !fs.existsSync(path.join(root, "variant-interpretation-lab.js")) || !fs.existsSync(path.join(root, "tests/variant-interpretation.test.mjs"))) errors.push("Missing variant interpretation module or tests.");
-if (!idSet.has("variant-interpretation-lab") || !idSet.has("variantDNA") || !idSet.has("variantKind") || !idSet.has("variantPosition") || !idSet.has("variantBase") || !idSet.has("variantConsequence") || !idSet.has("variantCodons")) errors.push("Missing variant interpretation controls or outputs.");
+if (!idSet.has("variant-interpretation-lab") || !idSet.has("variantDNA") || !idSet.has("variantKind") || !idSet.has("variantPosition") || !idSet.has("variantBase") || !idSet.has("variantLength") || !idSet.has("variantConsequence") || !idSet.has("variantCodons")) errors.push("Missing variant interpretation controls or outputs.");
 if (!html.includes("cosmos-explorer.js?v=7.1.0")) errors.push("Cosmos renderer cache version is stale.");
 
 if (errors.length) {
