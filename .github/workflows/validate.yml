@@ -62,6 +62,8 @@ jobs:
           node --check gastrointestinal-physiology-lab.js
           node --check gut-ecology-engine.js
           node --check gut-ecology-lab.js
+          node --check integrated-homeostasis-engine.js
+          node --check integrated-homeostasis-lab.js
           node --check cosmos-explorer.js
           node --check learning-pathways.js
           node --check plant-cell.js
