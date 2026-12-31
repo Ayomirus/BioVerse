@@ -80,6 +80,8 @@ jobs:
           node --check cell-energy-lab.js
           node --check membrane-electrochemistry-engine.js
           node --check membrane-electrochemistry-lab.js
+          node --check action-potential-engine.js
+          node --check action-potential-lab.js
           node --check cosmos-explorer.js
           node --check learning-pathways.js
           node --check plant-cell.js
