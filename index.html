@@ -26,6 +26,7 @@
       <a class="nav-link" href="#evolution-lab">Evolution Lab</a>
       <a class="nav-link" href="#neuroscience-lab">Neuroscience</a>
       <a class="nav-link" href="#physiology-lab">Physiology</a>
+      <a class="nav-link" href="#reproductive-lab">Reproductive biology</a>
       <a class="nav-link" href="#microbiology-lab">Microbiology</a>
       <a class="nav-link" href="#ecology-lab">Ecology</a>
       <a class="nav-link" href="#cosmos-explorer">Cosmos</a>
@@ -948,6 +949,54 @@
         </div>
       </div>
     </section>
+
+    <section class="reproductive-section" id="reproductive-lab">
+      <div class="section-wrap">
+        <div class="reproductive-heading"><div><div class="eyebrow"><span class="pulse"></span> INTERACTIVE EXPLORATION / LAB 009</div><h2>From hormones to <span class="gradient-text">new life.</span></h2><p>Explore reproductive endocrinology, ovarian-cycle timing, spermatogenesis and early development as connected biological processes.</p></div><div class="reproductive-principle"><b>Reproduction is coordinated biology.</b><span>The hypothalamus, pituitary, gonads and reproductive tissues communicate through hormones, local signals and changing feedback relationships.</span></div></div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 001 / HYPOTHALAMIC–PITUITARY–GONADAL AXIS</span><h3>Adjust the HPG control system</h3><p>Change hypothalamic drive, pituitary responsiveness and gonadal capacity. The model displays relative hormone signals, not blood concentrations.</p></div><button class="lab-tool-button" id="reproReset" type="button">Reset experiment</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="reproGnRH">GnRH drive <output id="reproGnRHValue">65%</output></label><input id="reproGnRH" type="range" min="0" max="100" value="65"><small>Pulsatile hypothalamic releasing signal, shown as a mean drive</small></div>
+            <div class="phys-control"><label for="reproPituitary">Pituitary responsiveness <output id="reproPituitaryValue">100%</output></label><input id="reproPituitary" type="range" min="0" max="150" value="100"><small>Gonadotroph response to GnRH</small></div>
+            <div class="phys-control"><label for="reproGonad">Gonadal capacity <output id="reproGonadValue">100%</output></label><input id="reproGonad" type="range" min="0" max="150" value="100"><small>Illustrative ovarian/testicular steroidogenic capacity</small></div>
+            <div class="phys-control"><label for="reproInhibin">Inhibin feedback <output id="reproInhibinValue">60%</output></label><input id="reproInhibin" type="range" min="0" max="100" value="60"><small>Selective restraint of pituitary FSH signalling</small></div>
+          </div>
+          <div class="repro-axis-flow" aria-label="Hypothalamic pituitary gonadal axis"><span>HYPOTHALAMUS<br><b>GnRH</b></span><i>→</i><span>ANTERIOR PITUITARY<br><b>LH · FSH</b></span><i>→</i><span>GONADS<br><b>Ovary / testis</b></span><i>→</i><span>HORMONES<br><b>E₂ · P₄ · T</b></span></div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>PITUITARY SIGNALS</span><div class="phys-output"><small>LH index</small><b id="reproLH">—</b></div><div class="phys-output"><small>FSH index</small><b id="reproFSH">—</b></div></div>
+            <div class="phys-output-group"><span>GONADAL SIGNALS</span><div class="phys-output"><small>Estradiol index</small><b id="reproE2">—</b></div><div class="phys-output"><small>Progesterone index</small><b id="reproP4">—</b></div><div class="phys-output"><small>Testosterone index</small><b id="reproT">—</b></div></div>
+            <div class="phys-output-group"><span>FEEDBACK</span><div class="phys-output"><small>Inhibin index</small><b id="reproInhibinOut">—</b></div><div class="phys-output"><small>Net gonadotropin drive</small><b id="reproDrive">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>Axis interpretation</b><p id="reproAxisInsight">Adjust the controls to investigate feedback between the hypothalamus, pituitary and gonads.</p></div>
+          <small class="cell-model-note">This is a conceptual, sex-agnostic HPG teaching model. LH and FSH are shown as dimensionless indices; it does not simulate GnRH pulse frequency, receptor desensitisation, sex-specific feedback in full detail, or clinical hormone ranges.</small>
+        </div>
+        <div class="reproductive-simulation">
+          <div class="physiology-sim-heading"><div><span class="molecular-kicker">EXPERIMENT 002 / OVARIAN CYCLE</span><h3>Explore the menstrual cycle</h3><p>Move through a model cycle and see how follicular development, estradiol feedback, the LH surge and corpus-luteum progesterone relate to cycle phase.</p></div><button class="lab-tool-button" id="cycleReset" type="button">Reset cycle</button></div>
+          <div class="physiology-controls">
+            <div class="phys-control"><label for="cycleDay">Cycle day <output id="cycleDayValue">1</output></label><input id="cycleDay" type="range" min="1" max="35" value="1"><small>Day 1 is the first day of menstrual bleeding</small></div>
+            <div class="phys-control"><label for="cycleLength">Illustrative cycle length <output id="cycleLengthValue">28 days</output></label><input id="cycleLength" type="range" min="21" max="35" value="28"><small>Ovulation is approximated as 14 days before the next period</small></div>
+          </div>
+          <div class="cycle-phase-track" aria-label="Menstrual cycle phases"><span>MENSTRUATION</span><span>FOLLICULAR</span><span>OVULATION</span><span>LUTEAL</span></div>
+          <div class="cycle-readouts">
+            <div><span>CURRENT PHASE</span><b id="cyclePhase">Menstruation</b></div><div><span>OVULATION ESTIMATE</span><b id="cycleOvulation">Day 14</b></div><div><span>FOLLICLE / CORPUS LUTEUM</span><b id="cycleStructure">Follicles recruited</b></div>
+          </div>
+          <div class="physiology-output-grid reproductive-output-grid">
+            <div class="phys-output-group"><span>HORMONE PATTERN / INDEX</span><div class="phys-output"><small>FSH</small><b id="cycleFSH">—</b></div><div class="phys-output"><small>LH</small><b id="cycleLH">—</b></div><div class="phys-output"><small>Estradiol</small><b id="cycleE2">—</b></div><div class="phys-output"><small>Progesterone</small><b id="cycleP4">—</b></div></div>
+            <div class="phys-output-group"><span>OVARIAN EVENTS</span><div class="phys-output"><small>Follicular development</small><b id="cycleFollicle">—</b></div><div class="phys-output"><small>Ovulatory signal</small><b id="cycleSurge">—</b></div><div class="phys-output"><small>Corpus luteum</small><b id="cycleLuteum">—</b></div></div>
+            <div class="phys-output-group"><span>UTERINE RESPONSE</span><div class="phys-output"><small>Endometrium</small><b id="cycleEndometrium">—</b></div><div class="phys-output"><small>Modelled state</small><b id="cycleState">—</b></div></div>
+          </div>
+          <div class="cell-experiment-result"><b>What is happening?</b><p id="cycleInsight">Move the cycle-day control to follow ovarian and uterine changes.</p></div>
+          <small class="cell-model-note">The 21–35 day control is a teaching timeline, not a prediction of an individual's ovulation or fertile window. Real cycle length and ovulation timing vary; hormone trajectories are schematic and not contraceptive or fertility guidance.</small>
+        </div>
+        <div class="reproductive-grid">
+          <article class="reproductive-info-card"><span class="molecular-kicker">EXPERIMENT 003 / SPERMATOGENESIS</span><h3>Build a sperm cell</h3><p>Spermatogenesis occurs in seminiferous tubules. Sertoli cells support developing germ cells; Leydig cells in the interstitial tissue produce testosterone in response to LH.</p><div class="sperm-sequence"><span>SPERMATOGONIUM</span><i>→</i><span>PRIMARY SPERMATOCYTE</span><i>→</i><span>SPERMATID</span><i>→</i><span>SPERMATOZOON</span></div><ul><li><b>FSH → Sertoli cells:</b> supports germ-cell development and promotes inhibin B secretion.</li><li><b>LH → Leydig cells:</b> stimulates testosterone synthesis.</li><li><b>Meiosis:</b> reduces chromosome sets from diploid to haploid.</li><li><b>Spermiogenesis:</b> remodels spermatids into spermatozoa; it is not another cell division.</li></ul></article>
+          <article class="reproductive-info-card"><span class="molecular-kicker">EXPERIMENT 004 / FERTILISATION + DEVELOPMENT</span><h3>From zygote to embryo</h3><p>Follow the broad sequence after fertilisation. Developmental ages are approximate and are conventionally described as days after fertilisation here.</p><div class="development-timeline"><div><b>Day 0</b><span>Fertilisation and zygote formation</span></div><div><b>Days 1–3</b><span>Cleavage divisions; morula develops</span></div><div><b>Days 4–5</b><span>Blastocyst forms</span></div><div><b>Days 6–10</b><span>Implantation begins and progresses</span></div><div><b>Weeks 3–8</b><span>Embryonic period; organogenesis</span></div><div><b>Week 9 onward</b><span>Fetal period; growth and maturation</span></div></div></article>
+          <article class="reproductive-info-card"><span class="molecular-kicker">EXPERIMENT 005 / PLACENTA + PREGNANCY</span><h3>Understand placental signalling</h3><p>After implantation, trophoblast-derived hCG helps maintain the corpus luteum early in pregnancy. The placenta progressively becomes the major source of progesterone and estrogens.</p><div class="placenta-facts"><div><b>hCG</b><span>Supports corpus-luteum progesterone production in early pregnancy.</span></div><div><b>Progesterone</b><span>Supports the endometrium and helps maintain uterine quiescence.</span></div><div><b>Estrogens</b><span>Support uterine growth, vascular adaptation and breast development.</span></div><div><b>Placental exchange</b><span>Transfers oxygen and nutrients and removes fetal carbon dioxide and wastes; maternal and fetal blood normally remain separate.</span></div></div></article>
+          <article class="reproductive-info-card"><span class="molecular-kicker">EXPERIMENT 006 / PUBERTY</span><h3>Activation of the reproductive axis</h3><p>Puberty involves reactivation and maturation of pulsatile GnRH secretion, increasing LH and FSH, gonadal steroid production and gametogenesis. Timing and sequence vary substantially among individuals.</p><div class="puberty-flow"><span>GnRH pulses increase</span><i>↓</i><span>LH + FSH secretion rises</span><i>↓</i><span>Gonadal maturation and sex-steroid production</span><i>↓</i><span>Secondary sexual characteristics and reproductive capability develop</span></div><small>Puberty is not a single event and does not proceed at an identical rate in everyone.</small></article>
+        </div>
+      </div>
+    </section>
+
     <section class="pathways-section" id="learning-pathways">
       <div class="section-wrap">
         <div class="pathways-heading"><div><div class="eyebrow"><span class="pulse"></span> CONNECTED LEARNING / PLATFORM 008</div><h2>Follow the <span class="gradient-text">connections.</span></h2><p>Science becomes more powerful when ideas connect. Follow guided routes between the laboratories, then look up concepts across biology and astronomy.</p></div><div class="pathways-principle"><b>One scientific world.</b><span>Genetic information shapes cells. Cells form tissues. Tissues build organs. Organisms interact, populations evolve and planets orbit stars.</span></div></div>
