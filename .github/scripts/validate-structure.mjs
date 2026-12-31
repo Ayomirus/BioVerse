@@ -97,6 +97,11 @@ if (!fs.existsSync(path.join(root, "physiology-endocrine-network-lab.js"))) erro
 if (!fs.existsSync(path.join(root, "tests/physiology-endocrine-network.test.mjs"))) errors.push("Missing endocrine network tests.");
 if (!idSet.has("enTRH") || !idSet.has("enThyroid") || !idSet.has("enStress") || !idSet.has("enAdrenal") || !idSet.has("enCalcium") || !idSet.has("enPTH") || !idSet.has("enCortisol") || !idSet.has("enThyroidOutput")) errors.push("Missing endocrine feedback network controls or outputs.");
 if (!idSet.has("reproductive-lab") || !idSet.has("reproGnRH") || !idSet.has("cycleDay") || !idSet.has("cycleLH") || !idSet.has("cycleP4")) errors.push("Missing reproductive physiology experiment controls or outputs.");
+if (!idSet.has("immune-physiology-lab") || !idSet.has("ipPathogen") || !idSet.has("ipInflammation") || !idSet.has("ipAntibodies") || !idSet.has("vaccineDose") || !idSet.has("vaccineRecall")) errors.push("Missing immune physiology controls and outputs.");
+if (!html.includes("immune-physiology-lab.js?v=8.5.0")) errors.push("Immune physiology renderer is not loaded.");
+if (!fs.existsSync(path.join(root, "immune-physiology-engine.js"))) errors.push("Missing immune physiology engine.");
+if (!fs.existsSync(path.join(root, "immune-physiology-lab.js"))) errors.push("Missing immune physiology renderer.");
+if (!fs.existsSync(path.join(root, "tests/immune-physiology.test.mjs"))) errors.push("Missing immune physiology tests.");
 if (!idSet.has("digestive-lab") || !idSet.has("digestCarbs") || !idSet.has("digestAbsFat") || !idSet.has("liverInsulin") || !idSet.has("liverKetones")) errors.push("Missing digestive or hepatic physiology controls and outputs.");
 if (!html.includes("digestive-physiology-lab.js?v=8.4.0")) errors.push("Digestive physiology renderer is not loaded.");
 if (!fs.existsSync(path.join(root, "digestive-physiology-engine.js"))) errors.push("Missing digestive physiology engine.");
